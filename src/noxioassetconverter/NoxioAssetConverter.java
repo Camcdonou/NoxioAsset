@@ -306,7 +306,13 @@ public class NoxioAssetConverter {
       }
       else if(lines.get(i).trim().startsWith("uniform")) {
         final String spl[] = lines.get(i).trim().split(" ");
-        uniforms.add(new Var(spl[1], spl[2].replaceAll(";", "")));
+        if(spl[2].contains("[") && spl[2].contains("]")) {
+          final String nspl[] = spl[2].split("\\[");
+          uniforms.add(new Var(spl[1]+"[]", nspl[0]));
+        }
+        else {
+          uniforms.add(new Var(spl[1], spl[2].replaceAll(";", "")));
+        }
       }
       
       sb.append(lines.get(i)); sb.append("\\n"); /* @FIXME debug */

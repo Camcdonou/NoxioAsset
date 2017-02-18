@@ -14,12 +14,14 @@ uniform mat4 Omatrix;
 
 uniform vec3 transform;
 
+varying vec3 vPos;
 varying vec3 vUV;
 varying vec3 vNormal;
 varying vec3 vLightPos;
 
 void main(void) {
-  vec4 cPos = vec4(position+transform, 1.0);
+  vPos = position+transform;
+  vec4 cPos = vec4(vPos, 1.0);
   vec4 lightPos = Lmatrix*Omatrix*cPos;
 
   lightPos=PmatrixLight*lightPos;
