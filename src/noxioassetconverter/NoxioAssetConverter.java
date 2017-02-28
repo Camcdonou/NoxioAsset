@@ -10,6 +10,7 @@ public class NoxioAssetConverter {
   public static void main(String[] args) {
     System.out.print("Noxio Asset Converter by InfernoPlus\n");
     switch(args[0]) {
+      case "maps" : { try { convertMaps(args[1]); } catch(Exception ex) { ex.printStackTrace(); } break; }
       case "models" : { try { convertModels(args[1]); } catch(Exception ex) { ex.printStackTrace(); } break; }
       case "materials" : { try { convertMaterials(args[1]); } catch(Exception ex) { ex.printStackTrace(); } break; }
       case "shaders" : { try { convertShaders(args[1]); } catch(Exception ex) { ex.printStackTrace(); } break; }
@@ -320,7 +321,41 @@ public class NoxioAssetConverter {
     return new ShaderData(file.getName().substring(0, file.getName().length()-5), sb.toString(), attributes, uniforms);
   }
   
+  private static void convertMaps(final String path) throws Exception {
+    File min = new File(path + "/min");
+    if(min.exists()) { System.err.println("'" + path + "/min" + "' already exists. Please remove it before compiling maps."); return; }
+    
+    File folder = new File(path);
+    if(!folder.isDirectory()) { System.out.print("'" + path + "' is not a folder."); return; }
+    File[] files = folder.listFiles();
+        
+    System.out.print("Found " + files.length + " files at " + path + "\n");
+    
+    min.mkdir();   
+    for(int i=0;i<files.length;i++) {
+      if(files[i].isFile() && files[i].getName().substring(files[i].getName().length()-4).equalsIgnoreCase(".map")) { //Lol
+        System.out.print("Compiling " + files[i].getName() + "...");
+        
+        final List<String> lines = Files.readAllLines(files[i].toPath(), Charset.defaultCharset());
+        final StringBuilder sb = new StringBuilder();
+        for(int j=0;j<lines.size();j++) {
+          sb.append(lines.get(j));
+        }
+        
+        File out = new File(path + "/min/" + files[i].getName());
+        if(out.exists()) { System.out.print(" Potential file name conflict. Overwriting!"); out.delete(); }
+        FileOutputStream fis = new FileOutputStream(out);
+        
+        fis.write((sb.toString()).getBytes(Charset.defaultCharset()));
+
+        System.out.print(" Done!\n");
+      }
+    }
+    System.out.print("\n");
+  }
+  
   private static void help() {
+    System.out.print(" - maps <path> : converts all .map files to compressed maps and write them to <path>/min/.\n");
     System.out.print(" - models <path> : converts all .obj models in the directory to opengl interleaved buffer format.\n");
     System.out.print(" - materials <path> : converts all .mat files into javascript material assets.\n");
     System.out.print(" - shaders <path> : converts all .vert & .frag files into javascript shader source assets with attribute and uniform lists.\n");
