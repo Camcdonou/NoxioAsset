@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=simpletrans
+shadow=true
+texture0=img/ui/grey.png
