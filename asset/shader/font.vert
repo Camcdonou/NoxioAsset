@@ -7,11 +7,12 @@ uniform mat4 Pmatrix;
 uniform mat4 Vmatrix;
 
 uniform vec3 transform;
+uniform float fontSize;
 
 varying vec3 vUV;
 
 void main(void) {
-  vec4 cPos = vec4(position+transform, 1.0);
+  vec4 cPos = vec4((position*fontSize)+transform, 1.0);
   vUV=texcoord;
   gl_Position = Pmatrix*Vmatrix*cPos;
 }
