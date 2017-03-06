@@ -6,8 +6,6 @@ attribute vec3 texcoord;
 uniform mat4 Pmatrix;
 uniform mat4 Vmatrix;
 
-uniform vec3 transform;
-
 uniform vec3 textureProp; //Proportions relative to FBO texture size
 uniform vec2 resolution;
 uniform float upscale;
@@ -33,13 +31,11 @@ void texcoords(vec2 fragCoord, vec2 resolution,
 }
 
 void main(void) {
-  vec4 cPos = vec4(position+transform, 1.0);
-
   vUV = vec2(texcoord.s, (-1.0*texcoord.t))*textureProp.st; /* @FIXME Unknown why we need to render inverse y coords */
   vUV.t -= textureProp.z;
   vUV = vUV*upscale;
 
   texcoords(vUV*resolution, resolution, v_rgbNW, v_rgbNE, v_rgbSW, v_rgbSE, v_rgbM);
 
-  gl_Position = Pmatrix*Vmatrix*cPos;
+  gl_Position = Pmatrix*Vmatrix*vec4(position,1.0);
 }

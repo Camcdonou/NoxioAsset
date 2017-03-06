@@ -16,8 +16,6 @@ varying vec2 vUVworld[3];
 varying vec2 vUVui;
 
 void main(void) {
-  vec4 cPos = vec4(position+transform, 1.0);
-
   vUVworld[0] = vec2(texcoord.s, (-1.0*texcoord.t))*textureProp[0].st; /* @FIXME Unknown why we need to render inverse y coords */
   vUVworld[0] = vUVworld[0]*upscale[0];
   vUVworld[0].t -= textureProp[0].z;
@@ -30,5 +28,5 @@ void main(void) {
   vUVui = vUVui*upscale[1];
   vUVui.t -= textureProp[1].z;
 
-  gl_Position = Pmatrix*Vmatrix*cPos;
+  gl_Position = Pmatrix*Vmatrix*vec4(position,1.0);
 }
