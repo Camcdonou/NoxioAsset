@@ -1,0 +1,19 @@
+precision mediump float;
+
+uniform sampler2D texture6;
+uniform sampler2D texture7;
+
+varying vec2 vUVworld[3];
+varying vec2 vUVui;
+
+void main(void) {
+  vec4 worldSampA = texture2D(texture6, vUVworld[0]);
+  vec4 worldSampB = texture2D(texture6, vUVworld[1]);
+  vec4 worldSampC = texture2D(texture6, vUVworld[2]);
+
+  vec4 world = (worldSampA+worldSampB+worldSampC)/3.0; /* @FIXME Great Value MSAA */
+
+  vec4 ui = texture2D(texture7, vUVui);
+  vec4 color = ((1.0 - ui.a) * world) + (ui * ui.a);
+  gl_FragColor = vec4(color.rgb, 1.0);
+}
