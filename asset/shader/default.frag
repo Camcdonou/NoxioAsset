@@ -8,33 +8,47 @@ varying vec3 vUV;
 varying vec3 vNormal;
 varying vec3 vLightPos;
 
-const vec3 sourceAmbientColor=vec3(0.8, 0.8, 0.8);
-const vec3 sourceDiffuseColor=vec3(1.0, 1.0, 1.0);
+uniform vec2 cameraCenter;
+
+const   vec3 sourceAmbientColor=vec3(0.8, 0.8, 0.8);
+const   vec3 sourceDiffuseColor=vec3(1.0, 1.0, 1.0); /* Rename all this crap? @FIXME */
 uniform vec3 sourceDirection;
 
-const vec3 matAmbientColor=vec3(0.3, 0.3, 0.3);
-const vec3 matDiffuseColor=vec3(1.0, 1.0, 1.0);
-const float matShininess=10.0;
+const   vec3 matAmbientColor=vec3(0.3, 0.3, 0.3);
+const   vec3 matDiffuseColor=vec3(1.0, 1.0, 1.0);
+const   float matShininess=10.0;
 
 uniform int pLightLength;
 uniform vec3 pLightPos[64];
 uniform vec3 pLightColor[64];
 uniform float pLightRadius[64];
 
-void main(void) {
-  vec2 uvShadowMap=vLightPos.xy;
+uniform float shadowMaxRadius; /* make const @FIXME */
+const   float shadowMaxRadiusBlend = 2.0;
 
-  /* PCF */
-  float sum=0.0;
-  vec2 duv;
-  for(float pcfX=-1.5; pcfX<=1.5; pcfX+=1.0) {
-    for(float pcfY=-1.5; pcfY<=1.5; pcfY+=1.0) {
-      duv=vec2(pcfX/512.0, pcfY/512.0);
-      sum+=texture2D(texture5, uvShadowMap+duv).r;
-    }
+void main(void) {  
+  /* Flat Distance to Shadow Max Radius */
+  vec2 fmag = cameraCenter - vPos.st;
+  float fdist = sqrt((fmag.x*fmag.x)+(fmag.y*fmag.y));
+  float shadowCoeff;
+  if(fdist >= shadowMaxRadius) {
+    shadowCoeff=0.0;
   }
-  sum/=16.0;
-  float shadowCoeff=1.0-smoothstep(0.003, 0.01, vLightPos.z-sum);
+  else {
+    /* Shadow Map PCF */
+    vec2 uvShadowMap=vLightPos.xy;
+    float sum=0.0;
+    vec2 duv;
+    for(float pcfX=-1.5; pcfX<=1.5; pcfX+=1.0) {
+      for(float pcfY=-1.5; pcfY<=1.5; pcfY+=1.0) {
+        duv=vec2(pcfX/512.0, pcfY/512.0);
+        sum+=texture2D(texture5, uvShadowMap+duv).r;
+      }
+    }
+    sum/=16.0;
+    shadowCoeff=1.0-smoothstep(0.003, 0.01, vLightPos.z-sum);
+    shadowCoeff*=1.0-(min(shadowMaxRadiusBlend, max(0.0, fdist-(shadowMaxRadius-shadowMaxRadiusBlend)))/shadowMaxRadiusBlend);
+  }
   /*float sum=0.0;
   vec2 duv;
   for(float pcfX=-1.5; pcfX<=1.5; pcfX+=1.0) {
