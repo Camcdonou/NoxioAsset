@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=test
 shadow=true
-texture0=img/test/banned.png
+texture0=test/banned

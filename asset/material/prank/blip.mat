@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=particle
 shadow=false
-texture0=img/prank/blip.png
+texture0=prank/blip

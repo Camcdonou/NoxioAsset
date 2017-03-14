@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=default
 shadow=true
-texture0=img/multi/default.png
+texture0=multi/default

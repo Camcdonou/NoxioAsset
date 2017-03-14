@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=font
 shadow=false
-texture0=img/multi/gulm_sdf.png
+texture0=multi/gulm_sdf

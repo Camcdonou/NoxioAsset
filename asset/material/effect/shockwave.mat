@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=particle
 shadow=false
-texture0=img/effect/shockwave.png
+texture0=effect/shockwave
