@@ -207,7 +207,7 @@ public class NoxioAssetConverter {
     if(shadow == null) { shadow="true"; }
     
     sb.append("  shader: \""); sb.append(shader); sb.append("\",\n");
-    sb.append("  shadow: \""); sb.append(shadow); sb.append("\",\n");
+    sb.append("  shadow: "); sb.append(shadow); sb.append(",\n");
     if(texture0 != null) { sb.append("  texture0: \""); sb.append(texture0); sb.append("\",\n"); }
     if(texture1 != null) { sb.append("  texture1: \""); sb.append(texture0); sb.append("\",\n"); }
     if(texture2 != null) { sb.append("  texture2: \""); sb.append(texture0); sb.append("\",\n"); }
