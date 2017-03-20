@@ -16,9 +16,8 @@ varying vec3 vPos;
 varying vec3 vUV;
 
 vec3 rotate(vec3 v, float r) {
-    float cDegrees = r;
-    float cosDegrees = cos(cDegrees);
-    float sinDegrees = sin(cDegrees);
+    float cosDegrees = cos(r);
+    float sinDegrees = sin(r);
 
     float x = (v.x * cosDegrees) + (v.y * sinDegrees);
     float y = (v.x * -sinDegrees) + (v.y * cosDegrees);
