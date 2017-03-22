@@ -209,10 +209,10 @@ public class NoxioAssetConverter {
     sb.append("  shader: \""); sb.append(shader); sb.append("\",\n");
     sb.append("  shadow: "); sb.append(shadow); sb.append(",\n");
     if(texture0 != null) { sb.append("  texture0: \""); sb.append(texture0); sb.append("\",\n"); }
-    if(texture1 != null) { sb.append("  texture1: \""); sb.append(texture0); sb.append("\",\n"); }
-    if(texture2 != null) { sb.append("  texture2: \""); sb.append(texture0); sb.append("\",\n"); }
-    if(texture3 != null) { sb.append("  texture3: \""); sb.append(texture0); sb.append("\",\n"); }
-    if(texture4 != null) { sb.append("  texture4: \""); sb.append(texture0); sb.append("\",\n"); }
+    if(texture1 != null) { sb.append("  texture1: \""); sb.append(texture1); sb.append("\",\n"); }
+    if(texture2 != null) { sb.append("  texture2: \""); sb.append(texture2); sb.append("\",\n"); }
+    if(texture3 != null) { sb.append("  texture3: \""); sb.append(texture3); sb.append("\",\n"); }
+    if(texture4 != null) { sb.append("  texture4: \""); sb.append(texture4); sb.append("\",\n"); }
     
     return sb.toString();
   }

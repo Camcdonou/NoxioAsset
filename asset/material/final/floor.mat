@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=final
+shadow=true
+texture0=final/stage
+texture1=final/edge_color

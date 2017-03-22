@@ -1,3 +1,4 @@
 ## Noxio Material Source
 shader=post_msaa
 shadow=false
+texture0=final/space
