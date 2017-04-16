@@ -66,8 +66,7 @@ void main(void) {
   vec3 I;
 
   vec3 iAmbient=sourceAmbientColor*matAmbientColor;
-  //vec3 iDiffuse=sourceDiffuseColor*matDiffuseColor*max(0., dot(vNormal, sourceDirection*-1.0));
-  vec3 iDiffuse=sourceDiffuseColor*matDiffuseColor*min(max(0., dot(vNormal, sourceDirection*-1.0)),1.0); /* @FIXME turned off due to model normals being weird */
+  vec3 iDiffuse=sourceDiffuseColor*matDiffuseColor*max(0., dot(vNormal, sourceDirection*-1.0));
 
   /* Dynamic Light */
   vec3 lightColor = vec3(0.1, 0.1, 0.1);
