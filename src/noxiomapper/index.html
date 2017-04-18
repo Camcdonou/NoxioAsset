@@ -21,8 +21,26 @@
       
       <!-- Game -->
       <div id="editor" class="unselectable" style="display:none">
-        <div id="panel-top" class="panel-top" oncontextmenu="return false">TOOLBAR</div>
-        <div id="panel-left" class="panel-left" oncontextmenu="return false">PROPERTIES</div>
+        <div id="panel-top" class="panel-top" oncontextmenu="return false">
+          <span class="toolbar-button-top" onclick="main.menu.editor.file.show()">File</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.properties.show()">Map Properties</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.tiles.show()">Edit Tiles</span>
+          <span class="toolbar-button-top">Edit Doodads</span>
+          <span class="toolbar-button-top">Edit Collision</span>
+          <span class="toolbar-button-top">Edit Player Spawns</span>
+          <span class="toolbar-button-top">Tile Pallete</span>
+          <span class="toolbar-button-top">Doodad Pallete</span>
+          <span class="toolbar-button-top">Resize Map</span>
+          <span class="toolbar-button-top">About</span>
+        </div>
+        <div id="panel-left" class="panel-left" oncontextmenu="return false">
+          <div id="tool-file">
+            <div class="tool-button">Save</div>
+            <div class="tool-button">Reload Editor</div>
+          </div>
+          <div id="tool-properties">PROPS N SHIT</div>
+          <div id="tool-tiles">TILE EDITOR BOYSZZZ</div>
+        </div>
         <div id="canvas-container" class="editor-window" oncontextmenu="return false">
           <canvas id="canvas" width="320" height="240">
             Your browser doesn't appear to support the <code>&lt;canvas&gt;</code> element.
@@ -42,6 +60,9 @@
       <script src="js/app/editor/menu/menu.js"></script>
       <script src="js/app/editor/menu/menu-file.js"></script>
       <script src="js/app/editor/menu/menu-editor.js"></script>
+      <script src="js/app/editor/menu/tool-file.js"></script>
+      <script src="js/app/editor/menu/tool-properties.js"></script>
+      <script src="js/app/editor/menu/tool-tiles.js"></script>
       
       <!-- IO -->
       <script src="js/app/editor/file.js"></script>
@@ -57,7 +78,10 @@
       <script src="js/app/editor/display/material.js"></script>
       <script src="js/app/editor/display/model.js"></script>
       <script src="js/app/editor/display/font.js"></script>
-      
+      <script src="js/app/editor/display/line.js"></script>
+      <script src="js/app/editor/display/grid.js"></script>
+      <script src="js/app/editor/input.js"></script>
+    
       <!-- Game Objects -->
       
       <!-- Game Assets -->

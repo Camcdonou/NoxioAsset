@@ -1,9 +1,7 @@
 precision mediump float;
 
-uniform sampler2D texture0;
-
-varying vec3 vUV;
+uniform vec3 color;
 
 void main(void) {
-  gl_FragColor = texture2D(texture0, vUV.st);
+  gl_FragColor = vec4(color, 1.0);
 }

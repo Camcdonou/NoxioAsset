@@ -38,7 +38,7 @@ File.prototype.parse = function(raw) {
   var map = {};
   
   try {
-    var fields = raw.split("\|");
+    var fields = raw.replace(/[\n\r]/g, "").split("\|");
 
     /* Field#0 - Info */
     var info = fields[0].split(";");

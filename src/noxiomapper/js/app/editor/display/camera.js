@@ -51,6 +51,10 @@ Camera.prototype.setRot = function(rot) {
   this.interp.rot = rot;
 };
 
+Camera.prototype.addPos = function(pos) {
+  this.interp.pos = util.vec3.add(this.interp.pos, pos);
+};
+
 Camera.prototype.addRot = function(rot) {
   this.interp.rot = util.vec3.add(this.interp.rot, rot);
 };
