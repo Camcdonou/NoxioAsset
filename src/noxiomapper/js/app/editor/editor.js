@@ -3,7 +3,7 @@
 /* global util */
 
 /* Define NoxioEditor Class */
-function NoxioEditor(map) {  
+function NoxioEditor(map) {
   this.window = document.getElementById("canvas");
   this.container = document.getElementById("canvas-container");
   
@@ -11,12 +11,29 @@ function NoxioEditor(map) {
   this.display = new Display(this); // Game rendering and general WebGL stuff
   this.input = new Input(this);     // Input handling
   
+  this.tool = undefined;            // The actual tool object currently being used. If undefined then no tool active.
+  
   this.loadMap(map);
   
+  this.cursor = undefined;                  // The point that the mouse is over.
   this.hover = undefined;                   // Tile the mouse is over, if any.
+  this.selection = undefined;               // Small selection circle to show if something is selected
   this.cameraScrollPoint = undefined;       // Point of camera scrolling
   this.cameraLastScrollPoint = undefined;   // Previuos point of camera scrolling
   this.cameraOriginScrollPoint = undefined; // Origin point of camera scrolling
+  
+  this.settings = {
+    grid: true,
+    snap: 0.25,
+    cursor: 1,
+    collision: {
+      draw: true,
+      floor: true,
+      wall: true
+    },
+    doodad: true,
+    spawn: true
+  };
   
   this.requestAnimFrameFunc = (function() {
     return window.requestAnimationFrame || 
@@ -48,7 +65,7 @@ NoxioEditor.prototype.step = function() {
   var kbimp = this.input.keyboard.popInputs();
   var mmov = this.input.mouse.popMovement();
   
-  /* Mouse Selection */
+  /* Mouse */
   var near = util.matrix.unprojection(this.window, this.display.camera, mpos, 0.0);
   var far = util.matrix.unprojection(this.window, this.display.camera, mpos, 1.0); /* @FIXME doing 2 unprojects is inefficent. Maybe calc camera center? */
   var floorPlane = {a: {x: 0.0, y: 0.0, z: 0.0}, b: {x: 1.0, y: 0.0, z: 0.0}, c: {x: 0.0, y: 1.0, z: 0.0}, n: {x: 0.0, y: 0.0, z: 1.0}};
@@ -56,6 +73,8 @@ NoxioEditor.prototype.step = function() {
   if(!result) { this.hover = undefined; } // Missed the floor plane.
   else {
     this.hover = {x: parseInt(Math.floor(result.intersection.x+0.5)), y: parseInt(Math.floor(result.intersection.y+0.5))}; // Tiles are centered so we offset
+    this.cursor = util.vec2.snap({x: result.intersection.x+0.5, y: result.intersection.y+0.5}, this.settings.snap);        // Actual point
+    if(this.tool) { this.tool.handleMouse(this.input.mouse, {x: this.cursor.x, y: this.cursor.y}); }
   }
   
   /* Camera */
@@ -83,6 +102,16 @@ NoxioEditor.prototype.step = function() {
   this.display.camera.setZoom(mmov.s);                                                               // Zoom
   
   /* Keyboard */
+  for(var i=0;i<kbimp.length;i++) {
+    switch(kbimp[i]) {
+      case 71 : { this.settings.grid = !this.settings.grid; break; }
+      case 67 : { this.settings.collision.draw = !this.settings.collision.draw; break; }
+      case 68 : { this.settings.doodad = !this.settings.doodad; break; }
+      case 83 : { this.settings.spawn = !this.settings.spawn; break; }
+      default : { break; }
+    }
+  }
+  if(this.tool) { this.tool.handleKeyboard(this.input.keyboard, kbimp); }
   
 };
 

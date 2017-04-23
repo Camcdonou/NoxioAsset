@@ -467,6 +467,9 @@ Display.prototype.draw = function() {
   /* ===================================================================================================================== */
   var blocks = [];
   var texts = [];
+  var selection;
+  var doodads = [];
+  var spawns = [];
   var grid = {
     border: [
       new Line(gl, {
@@ -488,7 +491,7 @@ Display.prototype.draw = function() {
     ],
     grid: new Grid(gl, this.game.map.size)
   };
-  if(this.game.hover) {
+  if(this.game.hover && this.game.settings.cursor === 0) {
     var hpc = this.game.hover;
     grid.hover = [
       new Line(gl, {
@@ -509,8 +512,96 @@ Display.prototype.draw = function() {
       })
     ];
   }
+  else if(this.game.hover && this.game.settings.cursor === 1) {
+    var hpc = this.game.cursor;
+    grid.hover = [
+      new Line(gl, {
+        a: {x: hpc.x-0.25, y: hpc.y+0.25},
+        b: {x: hpc.x+0.25, y: hpc.y-0.25}
+      }),
+      new Line(gl, {
+        a: {x: hpc.x-0.25, y: hpc.y-0.25},
+        b: {x: hpc.x+0.25, y: hpc.y+0.25}
+      })
+    ];
+  }
+  if(this.game.selection) {
+    var hpc = this.game.selection;
+    selection = [
+      new Line(gl, {
+        a: {x: hpc.x-0.1, y: hpc.y-0.1},
+        b: {x: hpc.x+0.1, y: hpc.y-0.1}
+      }),
+      new Line(gl, {
+        a: {x: hpc.x+0.1, y: hpc.y-0.1},
+        b: {x: hpc.x+0.1, y: hpc.y+0.1}
+      }),
+      new Line(gl, {
+        a: {x: hpc.x+0.1, y: hpc.y+0.1},
+        b: {x: hpc.x-0.1, y: hpc.y+0.1}
+      }),
+      new Line(gl, {
+        a: {x: hpc.x-0.1, y: hpc.y+0.1},
+        b: {x: hpc.x-0.1, y: hpc.y-0.1}
+      })
+    ];
+  }
+  if(this.game.settings.doodad) {
+    for(var i=0;i<this.game.map.doodads.length;i++) {
+      var dpos = this.game.map.doodads[i].pos;
+      doodads.push(new Line(gl, {
+        a: {x: dpos.x-0.25, y: dpos.y+0.25},
+        b: {x: dpos.x+0.25, y: dpos.y-0.25}
+      }));
+      doodads.push(new Line(gl, {
+        a: {x: dpos.x-0.25, y: dpos.y-0.25},
+        b: {x: dpos.x+0.25, y: dpos.y+0.25}
+      }));
+    }
+  }
+  if(this.game.settings.spawn) {
+    for(var i=0;i<this.game.map.spawns.length;i++) {
+      var spos = this.game.map.spawns[i].pos;
+      spawns.push(new Line(gl, {
+        a: {x: spos.x-0.25, y: spos.y-0.25},
+        b: {x: spos.x+0.25, y: spos.y-0.25}
+      }));
+      spawns.push(new Line(gl, {
+        a: {x: spos.x+0.25, y: spos.y-0.25},
+        b: {x: spos.x+0.25, y: spos.y+0.25}
+      }));
+      spawns.push(new Line(gl, {
+        a: {x: spos.x+0.25, y: spos.y+0.25},
+        b: {x: spos.x-0.25, y: spos.y+0.25}
+      }));
+      spawns.push(new Line(gl, {
+        a: {x: spos.x-0.25, y: spos.y+0.25},
+        b: {x: spos.x-0.25, y: spos.y-0.25}
+      }));
+    }
+  }
   if(this.game.cameraOriginScrollPoint) {
     grid.cammove = new Line(gl, {a: util.vec2.add(this.game.cameraScrollPoint, {x: 0.5, y: 0.5}), b: util.vec2.add(this.game.cameraOriginScrollPoint, {x: 0.5, y: 0.5})});
+  }
+  
+  var collision = {};
+  if(this.game.settings.collision.draw && this.game.settings.collision.floor) {
+    collision.floor = [];
+    for(var i=0;i<this.game.map.collision.floor.length;i++) {
+      for(var j=0;j<this.game.map.collision.floor[i].length-1;j++) {
+        collision.floor.push(new Line(gl, {a: this.game.map.collision.floor[i][j], b: this.game.map.collision.floor[i][j+1]}));
+      }
+      collision.floor.push(new Line(gl, {a: this.game.map.collision.floor[i][j], b: this.game.map.collision.floor[i][0]}));
+    }
+  }
+  if(this.game.settings.collision.draw && this.game.settings.collision.wall) {
+    collision.wall = [];
+    for(var i=0;i<this.game.map.collision.wall.length;i++) {
+      for(var j=0;j<this.game.map.collision.wall[i].length-1;j++) {
+        collision.wall.push(new Line(gl, {a: this.game.map.collision.wall[i][j], b: this.game.map.collision.wall[i][j+1]}));
+      }
+      collision.wall.push(new Line(gl, {a: this.game.map.collision.wall[i][j], b: this.game.map.collision.wall[i][0]}));
+    }
   }
   //this.game.ui.getDraw(blocks, texts, this.game.input.mouse.pos, {x: this.window.width, y: this.window.height}); //Get all UI elements to draw
   
@@ -530,31 +621,53 @@ Display.prototype.draw = function() {
     {name: "Mmatrix", data: MOVEMATRIX},
     {name: "transform", data: [-0.5, -0.5, 0.0]}         // Tiles are centered so to put lines on edges we need to offset slightly.
   ];
-  var lineRedUniformData = [
-    {name: "color", data: [1.0, 0.0, 0.0]}
-  ];
-  var lineGreenUniformData = [
-    {name: "color", data: [0.0, 1.0, 0.0]}
-  ];
-  var linePinkUniformData = [
-    {name: "color", data: [1.0, 0.0, 0.5]}
-  ];
-  var lineWhiteUniformData = [
-    {name: "color", data: [1.0, 1.0, 1.0]}
-  ];
+  var lineRedUniformData = [ {name: "color", data: [1.0, 0.0, 0.0]} ];
+  var lineGreenUniformData = [ {name: "color", data: [0.0, 1.0, 0.0]} ];
+  var linePinkUniformData = [ {name: "color", data: [1.0, 0.0, 0.5]} ];
+  var lineWhiteUniformData = [ {name: "color", data: [1.0, 1.0, 1.0]} ];
+  var lineBlueUniformData = [ {name: "color", data: [0.0, 0.0, 1.0]} ];
+  var lineYellowUniformData = [ {name: "color", data: [1.0, 1.0, 0.0]} ];
+  var lineOrangeUniformData = [ {name: "color", data: [1.0, 0.343, 0.277]} ];
   lineMat.shader.enable(gl);
   lineMat.shader.applyUniforms(gl, lineUniformData);
   lineMat.enable(gl);
-  lineMat.shader.applyUniforms(gl, lineWhiteUniformData);
-  grid.grid.draw(gl, lineMat.shader);
+  if(this.game.settings.grid) {
+    lineMat.shader.applyUniforms(gl, lineWhiteUniformData);
+    grid.grid.draw(gl, lineMat.shader);
+  }
   lineMat.shader.applyUniforms(gl, lineRedUniformData);
   for(var i=0;i<grid.border.length;i++) {
     grid.border[i].draw(gl, lineMat.shader);
   }
-  lineMat.shader.applyUniforms(gl, lineGreenUniformData);
-  if(this.game.hover) {
+  if(collision.floor) {
+    lineMat.shader.applyUniforms(gl, lineBlueUniformData);
+    for(var i=0;i<collision.floor.length;i++) {
+      collision.floor[i].draw(gl, lineMat.shader);
+    }
+  }
+  if(collision.wall) {
+    lineMat.shader.applyUniforms(gl, lineYellowUniformData);
+    for(var i=0;i<collision.wall.length;i++) {
+      collision.wall[i].draw(gl, lineMat.shader);
+    }
+  }
+  lineMat.shader.applyUniforms(gl, lineOrangeUniformData);
+  for(var i=0;i<doodads.length;i++) {
+    doodads[i].draw(gl, lineMat.shader);
+  }
+  for(var i=0;i<spawns.length;i++) {
+    spawns[i].draw(gl, lineMat.shader);
+  }
+  if(grid.hover) {
+    lineMat.shader.applyUniforms(gl, lineGreenUniformData);
     for(var i=0;i<grid.hover.length;i++) {
       grid.hover[i].draw(gl, lineMat.shader);
+    }
+  }
+  if(selection) {
+    lineMat.shader.applyUniforms(gl, lineGreenUniformData);
+    for(var i=0;i<selection.length;i++) {
+      selection[i].draw(gl, lineMat.shader);
     }
   }
   lineMat.shader.applyUniforms(gl, linePinkUniformData);

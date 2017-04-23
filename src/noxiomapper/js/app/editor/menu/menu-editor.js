@@ -8,7 +8,14 @@ function MenuEditor() {
   var m = [
     {id: "file", obj: new ToolFile(this)},
     {id: "properties", obj: new ToolProperties(this)},
-    {id: "tiles", obj: new ToolTiles(this)}
+    {id: "tiles", obj: new ToolTiles(this)},
+    {id: "collision", obj: new ToolCollision(this)},
+    {id: "doodad", obj: new ToolDoodad(this)},
+    {id: "spawn", obj: new ToolSpawn(this)},
+    {id: "palletetile", obj: new ToolPalleteTile(this)},
+    {id: "palletedoodad", obj: new ToolPalleteDoodad(this)},
+    {id: "options", obj: new ToolOptions(this)},
+    {id: "about", obj: new ToolAbout(this)}
   ];
   
   this.menus = [];

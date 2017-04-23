@@ -4,10 +4,22 @@
 
 function Map(display, data) {
   if(!display.gl) { return; } /* If no GL then no nothing */
+  this.name = data.name;
+  this.description = data.description;
+  this.gametypes = data.gametypes;
   this.pallete = this.loadPallete(display, data.tileSet);
   this.size = {x: data.bounds[0], y: data.bounds[1]};
   this.data = data.map;
-  this.collision = data.collision;
+  
+  this.collision = { floor: [], wall: [] };
+  
+  this.doodadPallete = [{model: "test", material: "test"}, {model: "test2", material: "test2"}, {model: "test3", material: "test3"}];
+  this.doodads = [];
+  
+  this.objectPallete = [];
+  this.objects = [];
+  
+  this.spawns = [];
 };
 
 /* index 0 is always treated as a blank space. in map files define it as undefined,undefined; */
