@@ -10,7 +10,15 @@ function ToolPalleteTile(menu) {
 }
 
 ToolPalleteTile.prototype.update = function() {
-  alert("stub2");
+    /* Field#1 - Tile Set */
+    var map = main.editor.map;
+    var ts = this.block.value.replace(/[\n\r]/g, "").split(";");
+    var tileSetData = [];
+    for(var i=0;i<ts.length;i++) {
+      var t = ts[i].split(",");
+      tileSetData.push({model: t[0], material: t[1]});
+    }
+    map.pallete = map.loadPallete(main.editor.display, tileSetData); // Reloads tile set
 };
 
 ToolPalleteTile.prototype.show = function() {
@@ -20,9 +28,9 @@ ToolPalleteTile.prototype.show = function() {
   main.editor.selection = undefined;
   
   var pal = main.editor.map.pallete;
-  this.block.value = "undefined,undefined\n";
+  this.block.value = "undefined,undefined;\n";
   for(var i=1;i<pal.length;i++) {
-    this.block.value += pal[i].model.name + "," + pal[i].material.name + ";\n";
+    this.block.value += pal[i].model.name + "," + pal[i].material.name + (i+1<pal.length?";\n":"");
   }
   
   this.menu.hideAll();
