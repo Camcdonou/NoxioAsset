@@ -9,6 +9,10 @@ function ToolPalleteDoodad(menu) {
   this.block = document.getElementById("tool-pallete-doodad-block");
 }
 
+ToolPalleteDoodad.prototype.update = function() {
+  alert("stub1");
+};
+
 ToolPalleteDoodad.prototype.show = function() {
   if(!main.editor) { this.element.innerHTML += "<div class='tool-header'>Error!</div>"; }
   main.editor.tool = undefined;

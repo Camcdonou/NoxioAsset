@@ -9,6 +9,10 @@ function ToolPalleteTile(menu) {
   this.block = document.getElementById("tool-pallete-tile-block");
 }
 
+ToolPalleteTile.prototype.update = function() {
+  alert("stub2");
+};
+
 ToolPalleteTile.prototype.show = function() {
   if(!main.editor) { this.element.innerHTML += "<div class='tool-header'>Error!</div>"; }
   main.editor.tool = undefined;

@@ -82,6 +82,11 @@ util.vec2.average = function(ary) {
   return util.vec2.scale(c, 1/ary.length);
 };
 
+util.vec2.snap = function(a, g) {
+  if(g === 0) { return a; }
+  return {x: (Math.floor((a.x+g*0.5)*(1.0/g))*g), y: (Math.floor((a.y+g*0.5)*(1.0/g))*g)};
+};
+
 util.vec2.toVec3 = function(a, z) {
   return {x: a.x, y: a.y, z: z};
 };

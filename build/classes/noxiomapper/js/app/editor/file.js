@@ -3,12 +3,13 @@
 
 /* Class that reads, parses, and writes map files for Noxio Mapper */
 function File() {
-  
+  this.lastFileName = "untitled.map";
 }
 
 File.prototype.open = function(e) {
   var file = e.target.files[0];
   var tmp = this; // Fucking javascript ugh...
+  this.lastFileName = file.name;
   if (!file) {
     return;
   }
@@ -38,7 +39,7 @@ File.prototype.parse = function(raw) {
   var map = {};
   
   try {
-    var fields = raw.split("\|");
+    var fields = raw.replace(/[\n\r]/g, "").split("\|");
 
     /* Field#0 - Info */
     var info = fields[0].split(";");
@@ -77,19 +78,55 @@ File.prototype.parse = function(raw) {
        map.map[map.bounds[1]-i-1][j] = parseInt(m[k++]); //Read map y backwards because GL renders from bottom not top
       }
     }
-
-    /* Field#4 - Collision Data */
-    var c = fields[4].split(",");
-    k = 0;
-    map.collision = [];
-    for(var i=0;i<map.bounds[1];i++) { //Fill 2D arary because javascript reasons
-      map.collision.push([]);
+    
+    /* Field#4 - Doodad Pallete */
+    var dp = fields[4].split(";");
+    map.doodadPallete = [];
+    for(var i=0;i<dp.length;i++) {
+      var d = dp[i].split(",");
+      map.doodadPallete.push({model: d[0], material: d[1]});
     }
-    for(var i=0;i<map.bounds[1];i++) {
-      for(var j=0;j<map.bounds[0];j++) {
-       map.collision[map.bounds[1]-i-1][j] = parseInt(c[k++]); //Read map y backwards because GL renders from bottom not top
+    
+    /* Field#5 - Doodads */
+    var dds = fields[5].split(";");
+    map.doodads = [];
+    for(var i=0;i<dds.length;i++) {
+      var dd = dds[i].split(",");
+      map.doodads.push({doodad: parseInt(dd[0]), pos: {x: parseFloat(dd[1]), y: parseFloat(dd[2])}, rot: parseFloat(dd[3])});
+    }
+    
+    map.collision = {floor: [], wall: []};
+    
+    /* Field#6 - Floor Collision */
+    var cf = fields[6].split(";");
+    for(var i=0;i<cf.length;i++) {
+      var c = cf[i].split(",");
+      var s = [];
+      for(var j=0;j<c.length;j+=2) {
+        s.push({x: parseFloat(c[j]), y: parseFloat(c[j+1])});
       }
+      map.collision.floor.push(s);
     }
+    
+    /* Field#7 - Wall Collision */
+    var cw = fields[7].split(";");
+    for(var i=0;i<cw.length;i++) {
+      var c = cw[i].split(",");
+      var s = [];
+      for(var j=0;j<c.length;j+=2) {
+        s.push({x: parseFloat(c[j]), y: parseFloat(c[j+1])});
+      }
+      map.collision.wall.push(s);
+    }
+    
+    /* Field#8 - Spawns */
+    var sps = fields[8].split(";");
+    map.doodads = [];
+    for(var i=0;i<dds.length;i++) {
+      var dd = dds[i].split(",");
+      map.doodads.push({doodad: parseInt(dd[0]), pos: {x: parseFloat(dd[1]), y: parseFloat(dd[2])}, rot: parseFloat(dd[3])});
+    }
+    
   }
   catch(ex) {
     /* main.menu.file.error(ex); */

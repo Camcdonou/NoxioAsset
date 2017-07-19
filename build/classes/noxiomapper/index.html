@@ -21,8 +21,89 @@
       
       <!-- Game -->
       <div id="editor" class="unselectable" style="display:none">
-        <div id="panel-top" class="panel-top" oncontextmenu="return false">TOOLBAR</div>
-        <div id="panel-left" class="panel-left" oncontextmenu="return false">PROPERTIES</div>
+        <div id="panel-top" class="panel-top" oncontextmenu="return false">
+          <span class="toolbar-button-top" onclick="main.menu.editor.file.show()">File</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.properties.show()">Map Properties</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.tiles.show()">Edit Tiles</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.collision.show()">Edit Collision</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.doodad.show()">Edit Doodads</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.spawn.show()">Edit Spawns</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.palletetile.show()">Tile Pallete</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.palletedoodad.show()">Doodad Pallete</span>
+          <span class="toolbar-button-top">Resize Map</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.options.show()">Options</span>
+          <span class="toolbar-button-top" onclick="main.menu.editor.about.show()">About</span>
+        </div>
+        <div id="panel-left" class="panel-left" oncontextmenu="return false">
+          <div id="tool-file">
+            <div class="tool-button" onclick="main.menu.editor.file.save()">Save</div>
+            <div class="tool-button" onclick="main.menu.editor.file.reload()">Reload Editor</div>
+          </div>
+          <div id="tool-properties">
+            <div class="tool-header">Map Properties [RAW]</div>
+            <textarea class="tool-block" id="tool-properties-block"></textarea>
+            <div class="tool-button" onclick="main.menu.editor.properties.update()">Apply</div>
+          </div>
+          <div id="tool-tiles">...</div>
+          <div id="tool-collision">
+          <div class="tool-header">Collision</div>
+            <input id="tool-collision-floor-edit" onchange="main.menu.editor.collision.update()" type="radio" name="collision" value=0> Floor <svg height="16" width="16" style="float: right; margin-right: 16px"> <circle cx="8" cy="8" r="7" stroke="black" stroke-width="3" fill="blue" /></svg><input type="checkbox" id="tool-collision-floor-visible" onchange="main.menu.editor.collision.update()" style="float: right; margin-right: 16px"><br>
+            <input id="tool-collision-wall-edit"  onchange="main.menu.editor.collision.update()" type="radio" name="collision" value=1> Wall  <svg height="16" width="16" style="float: right; margin-right: 16px"> <circle cx="8" cy="8" r="7" stroke="black" stroke-width="3" fill="yellow" /></svg><input type="checkbox" id="tool-collision-wall-visible" onchange="main.menu.editor.collision.update()"  style="float: right; margin-right: 16px"><br>
+          </div>
+          <div id="tool-doodad">
+            <div class='tool-header' id="tool-doodad-nam">Selected: </div>
+            <div><span style='float: left'>Index</span> <span><input type="text" id="tool-doodad-ind" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Position</span> <span><input type="text" id="tool-doodad-pos" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Rotation</span> <span><input type="text" id="tool-doodad-rot" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div class="tool-button" style="margin-top: 3px;" onclick="main.menu.editor.doodad.update()">Apply</div>
+            <div id="tool-doodad-block"></div>
+          </div>
+          <div id="tool-spawn">
+            <div class='tool-header' id="tool-spawn-name">Selected: </div>
+            <div><span style='float: left'>Type</span> <span><input type="text" id="tool-spawn-type" onchange="main.menu.editor.spawn.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Team</span> <span><input type="text" id="tool-spawn-team" onchange="main.menu.editor.spawn.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Position</span> <span><input type="text" id="tool-spawn-pos" onchange="main.menu.editor.spawn.update()" style='float: right; width: 100px'/></span></div><br/>
+            <textarea class="tool-block short" id="tool-spawn-block"></textarea>
+            <div class="tool-button" onclick="main.menu.editor.spawn.update()">Apply</div>
+          </div>
+          <div id="tool-pallete-tile">
+            <div class="tool-header">Tile Pallete [RAW]</div>
+            <textarea class="tool-block tall" id="tool-pallete-tile-block"></textarea>
+            <div class="tool-button">Apply</div>
+          </div>
+          <div id="tool-pallete-doodad">
+            <div class="tool-header">Doodad Pallete [RAW]</div>
+            <textarea class="tool-block tall" id="tool-pallete-doodad-block"></textarea>
+            <div class="tool-button">Apply</div>
+          </div>
+          <div id="tool-options">
+            <div class="tool-header">Grid Snap</div>
+            <input type="text" id="tool-options-snap" onchange="main.menu.editor.options.update()"/>
+          </div>
+          <div id="tool-about">
+            <div class="tool-header">About</div>
+            Main Hotkeys <br/>
+            g - Toggle Grid <br/>
+            c - Draw Collision <br/>
+            d - Draw Doodads <br/>
+            s - Draw Spawns <br/>
+            <br/>
+            Collision Hotkeys <br/>
+            rmb - Select Point <br/>
+            lmb - Move Point <br/>
+            shift+rmb - Create Collision <br/>
+            shift+lmb - Add Point <br/>
+            del - Delete Point <br/>
+            shift+del - Delete Collision <br/>
+            <br/>
+            Doodad Hotkeys <br/>
+            rmb - Select Doodad <br/>
+            lmb - Move Doodad <br/>
+            shift+rmb - Create Doodad <br/>
+            shift+lmb - Rotate Doodad <br/>
+            del - Delete Doodad <br/>
+          </div>
+        </div>
         <div id="canvas-container" class="editor-window" oncontextmenu="return false">
           <canvas id="canvas" width="320" height="240">
             Your browser doesn't appear to support the <code>&lt;canvas&gt;</code> element.
@@ -42,6 +123,16 @@
       <script src="js/app/editor/menu/menu.js"></script>
       <script src="js/app/editor/menu/menu-file.js"></script>
       <script src="js/app/editor/menu/menu-editor.js"></script>
+      <script src="js/app/editor/menu/tool-file.js"></script>
+      <script src="js/app/editor/menu/tool-properties.js"></script>
+      <script src="js/app/editor/menu/tool-tiles.js"></script>
+      <script src="js/app/editor/menu/tool-collision.js"></script>
+      <script src="js/app/editor/menu/tool-doodad.js"></script>
+      <script src="js/app/editor/menu/tool-spawn.js"></script>
+      <script src="js/app/editor/menu/tool-pallete-tile.js"></script>
+      <script src="js/app/editor/menu/tool-pallete-doodad.js"></script>
+      <script src="js/app/editor/menu/tool-options.js"></script>
+      <script src="js/app/editor/menu/tool-about.js"></script>
       
       <!-- IO -->
       <script src="js/app/editor/file.js"></script>
@@ -57,6 +148,8 @@
       <script src="js/app/editor/display/material.js"></script>
       <script src="js/app/editor/display/model.js"></script>
       <script src="js/app/editor/display/font.js"></script>
+      <script src="js/app/editor/display/line.js"></script>
+      <script src="js/app/editor/display/grid.js"></script>
       <script src="js/app/editor/input.js"></script>
     
       <!-- Game Objects -->

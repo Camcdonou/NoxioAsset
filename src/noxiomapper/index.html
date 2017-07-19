@@ -27,19 +27,17 @@
           <span class="toolbar-button-top" onclick="main.menu.editor.tiles.show()">Edit Tiles</span>
           <span class="toolbar-button-top" onclick="main.menu.editor.collision.show()">Edit Collision</span>
           <span class="toolbar-button-top" onclick="main.menu.editor.doodad.show()">Edit Doodads</span>
-          <span class="toolbar-button-top">Edit Objects</span>
           <span class="toolbar-button-top" onclick="main.menu.editor.spawn.show()">Edit Spawns</span>
           <span class="toolbar-button-top" onclick="main.menu.editor.palletetile.show()">Tile Pallete</span>
           <span class="toolbar-button-top" onclick="main.menu.editor.palletedoodad.show()">Doodad Pallete</span>
-          <span class="toolbar-button-top">Object Pallete</span>
           <span class="toolbar-button-top">Resize Map</span>
           <span class="toolbar-button-top" onclick="main.menu.editor.options.show()">Options</span>
           <span class="toolbar-button-top" onclick="main.menu.editor.about.show()">About</span>
         </div>
         <div id="panel-left" class="panel-left" oncontextmenu="return false">
           <div id="tool-file">
-            <div class="tool-button">Save</div>
-            <div class="tool-button">Reload Editor</div>
+            <div class="tool-button" onclick="main.menu.editor.file.save()">Save</div>
+            <div class="tool-button" onclick="main.menu.editor.file.reload()">Reload Editor</div>
           </div>
           <div id="tool-properties">
             <div class="tool-header">Map Properties [RAW]</div>
@@ -71,12 +69,12 @@
           <div id="tool-pallete-tile">
             <div class="tool-header">Tile Pallete [RAW]</div>
             <textarea class="tool-block tall" id="tool-pallete-tile-block"></textarea>
-            <div class="tool-button">Apply</div>
+            <div class="tool-button" onclick="main.menu.editor.palletetile.update()">Apply</div>
           </div>
           <div id="tool-pallete-doodad">
             <div class="tool-header">Doodad Pallete [RAW]</div>
             <textarea class="tool-block tall" id="tool-pallete-doodad-block"></textarea>
-            <div class="tool-button">Apply</div>
+            <div class="tool-button" onclick="main.menu.editor.palletedoodad.update()">Apply</div>
           </div>
           <div id="tool-options">
             <div class="tool-header">Grid Snap</div>
@@ -104,6 +102,13 @@
             shift+rmb - Create Doodad <br/>
             shift+lmb - Rotate Doodad <br/>
             del - Delete Doodad <br/>
+            <br/>
+            Spawn Hotkeys <br/>
+            rmb - Select Spawn <br/>
+            lmb - Move Spawn <br/>
+            shift+rmb - Create Spawn <br/>
+            shift+lmb - Rotate Spawn <br/>
+            del - Delete Spawn <br/>
           </div>
         </div>
         <div id="canvas-container" class="editor-window" oncontextmenu="return false">

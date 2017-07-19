@@ -1,4 +1,6 @@
-Final Destination;Box Only, No Items!;Deathmatch,Elimination,TeamDeathmatch,TeamElimination|undefined,undefined;model.final.floor,material.final.floor;
+Final Destination;Box Only, No Items!;Deathmatch,Elimination,TeamDeathmatch,TeamElimination|
+undefined,undefined;
+model.final.floor,material.final.floor;
 model.final.ceiling,material.final.ceiling;
 model.final.floorEdgeN,material.final.floor;
 model.final.floorEdgeS,material.final.floor;

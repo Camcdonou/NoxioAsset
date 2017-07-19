@@ -115,6 +115,63 @@ NoxioEditor.prototype.step = function() {
   
 };
 
+/* Converts currently open map project back into .map file for saving. Returns compiled map as text. */
+NoxioEditor.prototype.compile = function() {
+  var data = "";
+  data += this.map.name + ";" + this.map.description + ";";
+  for(var i=0;i<this.map.gametypes.length;i++) {
+    data += this.map.gametypes[i] + (i+1<this.map.gametypes.length?",":"");
+  }
+  data += "|\n";
+  data += "undefined,undefined;\n";
+  for(var i=1;i<this.map.pallete.length;i++) {
+    data += this.map.pallete[i].model.name + "," + this.map.pallete[i].material.name + (i+1<this.map.pallete.length?";\n":"");
+  }
+  data += "|\n";
+  data += this.map.size.x + "," + this.map.size.y;
+  data += "|\n";
+  for(var i=0;i<this.map.size.y;i++) {
+    for(var j=0;j<this.map.size.x;j++) {
+      data += this.map.data[this.map.size.y-1-i][j] + (i+1<this.map.size.y||j+1<this.map.size.x?",":"");
+    }
+    data += (i+1<this.map.size.y?"\n":"");;
+  }
+  data += "|\n";
+  for(var i=0;i<this.map.doodadPallete.length;i++) {
+    data += this.map.doodadPallete[i].model.name + "," + this.map.doodadPallete[i].material.name + (i+1<this.map.doodadPallete.length?";\n":"");
+  }
+  data += "|\n";
+  for(var i=0;i<this.map.doodads.length;i++) {
+    data += this.map.doodads[i].doodad + "," + this.map.doodads[i].pos.x + "," + this.map.doodads[i].pos.y + "," + this.map.doodads[i].rot + (i+1<this.map.doodads.length?";\n":"");
+  }
+  data += "|\n";
+  var f = this.map.collision.floor;
+  for(var i=0;i<f.length;i++) {
+    for(var j=0;j<f[i].length;j++) {
+      data += f[i][j].x + "," + f[i][j].y + (j+1<f[i].length?",":"");
+    }
+    data += (i+1<f.length?";\n":"");
+  }
+  data += "|\n";
+  var w = this.map.collision.wall;
+  for(var i=0;i<w.length;i++) {
+    for(var j=0;j<w[i].length;j++) {
+      data += w[i][j].x + "," + w[i][j].y + (j+1<w[i].length?",":"");
+    }
+    data += (i+1<w.length?";\n":"");
+  }
+  data += "|\n";
+  for(var i=0;i<this.map.spawns.length;i++) {
+    data += this.map.spawns[i].type + "," + this.map.spawns[i].team + "," + this.map.spawns[i].pos.x + "," + this.map.spawns[i].pos.y + ",";
+    for(var j=0;j<this.map.spawns[i].mode.length;j++) {
+      data += this.map.spawns[i].mode[j] + (j+1<this.map.spawns[i].mode.length?",":"");
+    }
+    data += (i+1<this.map.spawns.length?";\n":"");
+  }
+  data += "|\n";
+  return data;
+};
+
 NoxioEditor.prototype.draw = function() {
   this.step();                                                                                 // Handle user inputs
   this.display.draw();                                                                         // Draw game
