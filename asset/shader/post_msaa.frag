@@ -18,6 +18,7 @@ void main(void) {
   vec4 back = texture2D(texture0, vUVback);
 
   vec4 color = ((1.0 - ui.a) * world) + (ui * ui.a);
+  color.a = min(1.0, ui.a+world.a);
   
   gl_FragColor = vec4((color.a*color.rgb)+((1.0-color.a)*back.rgb), 1.0);
 }
