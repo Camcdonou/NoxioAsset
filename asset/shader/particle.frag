@@ -7,5 +7,6 @@ uniform vec4 color;
 varying vec3 vUV;
 
 void main(void) {
-  gl_FragColor = texture2D(texture0, vUV.st)*color;
+  vec4 tex = texture2D(texture0, vUV.st)*color;
+  gl_FragColor = tex;
 }

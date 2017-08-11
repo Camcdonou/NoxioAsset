@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=decal
 shadow=false
-texture0=multi/default
+texture0=effect/bloodsplat
