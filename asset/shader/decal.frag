@@ -97,11 +97,13 @@ void main(void) {
   float shadowCoeff=sum;*/
 
   vec3 rPos = dPos-vPos;
+  vec3 up = vec3(0.0, 0.0, 1.0);
+  vec3 nRot = dNormal - up;
+  rPos = rotateZ(nRot.z) * rPos;
+  rPos = rotateY(nRot.y) * rPos;
+  rPos = rotateX(nRot.x) * rPos;
   rPos = rotateZ(dAngle) * rPos;
-  /*rPos = rotateZ(dRot.z) * rPos;
-  rPos = rotateY(dRot.y) * rPos;
-  rPos = rotateX(dRot.x) * rPos;*/
-  vec3 dUVW = (rPos+vec3(0.5/dSize))*dSize;
+  vec3 dUVW = (rPos+vec3(0.5/dSize))*dSize; /* @TODO: Optimize this by moving it to vertex where possible, also clean up the dot check for transparency also! */
 
   vec4 color=vec4(texture2D(texture0, dUVW.st));
   vec3 iAmbient=sourceAmbientColor*matAmbientColor;
@@ -122,6 +124,6 @@ void main(void) {
 
   vec3 I=iAmbient+((iDiffuse*shadowCoeff)+lightColor);
 
-  if(dUVW.s > 0.0 && dUVW.s < 1.0 && dUVW.t > 0.0 && dUVW.t < 1.0 && dUVW.p > 0.0 && dUVW.p < 1.0) { gl_FragColor = vec4(I*color.rgb, color.a); }
+  if(dUVW.s > 0.0 && dUVW.s < 1.0 && dUVW.t > 0.0 && dUVW.t < 1.0 && dUVW.p > 0.0 && dUVW.p < 1.0 && dot(dNormal, vNormal) > 0.5) { gl_FragColor = vec4(I*color.rgb, color.a); }
   else { discard; }
 }

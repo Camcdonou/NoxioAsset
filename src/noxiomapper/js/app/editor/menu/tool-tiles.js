@@ -43,6 +43,10 @@ EditorToolTiles.prototype.handleMouse = function(mouse, selection) {
     var tile = {x: parseInt(Math.floor(selection.x)), y: parseInt(Math.floor(selection.y))};
     this.editor.map.data[tile.y][tile.x] = this.index;
   }
+  if(mouse.rmb) {
+    var tile = {x: parseInt(Math.floor(selection.x)), y: parseInt(Math.floor(selection.y))};
+    this.index = this.editor.map.data[tile.y][tile.x];
+  }
 };
 
 EditorToolTiles.prototype.handleKeyboard = function(keyboard, selection) {

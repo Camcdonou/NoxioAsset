@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=default
+shadow=true
+texture0=multi/default_red
