@@ -1,0 +1,8 @@
+## Noxio Material Source
+shader=final_space
+shadow=false
+texture0=sky/final/space_color
+texture1=sky/final/lines
+texture2=sky/final/multi_space
+texture3=sky/final/twink
+texture4=sky/final/multi_difference

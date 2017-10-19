@@ -137,13 +137,13 @@ NoxioEditor.prototype.compile = function() {
     data += (i+1<this.map.size.y?"\n":"");;
   }
   data += "|\n";
-  for(var i=0;i<this.map.doodadPallete.length;i++) {
-    data += this.map.doodadPallete[i].model.name + "," + this.map.doodadPallete[i].material.name + (i+1<this.map.doodadPallete.length?";\n":"");
-  }
+//  for(var i=0;i<this.map.doodadPallete.length;i++) {
+//    data += this.map.doodadPallete[i].model.name + "," + this.map.doodadPallete[i].material.name + (i+1<this.map.doodadPallete.length?";\n":"");
+//  }
   data += "|\n";
-  for(var i=0;i<this.map.doodads.length;i++) {
-    data += this.map.doodads[i].doodad + "," + this.map.doodads[i].pos.x + "," + this.map.doodads[i].pos.y + "," + this.map.doodads[i].rot + (i+1<this.map.doodads.length?";\n":"");
-  }
+//  for(var i=0;i<this.map.doodads.length;i++) {
+//    data += this.map.doodads[i].doodad + "," + this.map.doodads[i].pos.x + "," + this.map.doodads[i].pos.y + "," + this.map.doodads[i].rot + (i+1<this.map.doodads.length?";\n":"");
+//  }   // @TODO: doodads are like... completely unsupported. the field is reserved in the map file spec and they can be loaded but the implementation is not there...
   data += "|\n";
   var f = this.map.collision.floor;
   for(var i=0;i<f.length;i++) {

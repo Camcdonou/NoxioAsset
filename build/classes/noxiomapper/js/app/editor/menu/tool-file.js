@@ -7,7 +7,7 @@ function ToolFile(menu) {
   this.element = document.getElementById("tool-file");
 }
 
-ToolFile.prototype.save = function() {
+ToolFile.prototype.save = function() { //@TODO: Move to file.js where load functions are
     var type = "TEXT";
     var filename = main.file.lastFileName;
     var data = main.editor.compile();

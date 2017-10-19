@@ -121,10 +121,10 @@ File.prototype.parse = function(raw) {
     
     /* Field#8 - Spawns */
     var sps = fields[8].split(";");
-    map.doodads = [];
-    for(var i=0;i<dds.length;i++) {
-      var dd = dds[i].split(",");
-      map.doodads.push({doodad: parseInt(dd[0]), pos: {x: parseFloat(dd[1]), y: parseFloat(dd[2])}, rot: parseFloat(dd[3])});
+    map.spawns = [];
+    for(var i=0;i<sps.length;i++) {
+      var sp = sps[i].split(",");
+      map.spawns.push({type: sp[0], team: parseInt(sp[1]), pos: {x: parseFloat(sp[2]), y: parseFloat(sp[3])}, mode: sp.splice(4,sp.length-4)});
     }
     
   }

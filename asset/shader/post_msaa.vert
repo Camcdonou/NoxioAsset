@@ -8,13 +8,13 @@ uniform mat4 Vmatrix;
 
 uniform vec3 transform;
 
-uniform vec3 textureProp[2]; //Proportions relative to FBO texture size
+uniform vec3 textureProp[3]; //Proportions relative to FBO texture size
 uniform vec2 resolution;
-uniform float upscale[2];
+uniform float upscale[3];
 
 varying vec2 vUVworld[3];
 varying vec2 vUVui;
-varying vec2 vUVback;
+varying vec2 vUVsky;
 
 void main(void) {
   vUVworld[0] = vec2(texcoord.s, (-1.0*texcoord.t))*textureProp[0].st; /* @FIXME Unknown why we need to render inverse y coords */
@@ -29,7 +29,9 @@ void main(void) {
   vUVui = vUVui*upscale[1];
   vUVui.t -= textureProp[1].z;
   
-  vUVback = texcoord.st;
+  vUVsky = vec2(texcoord.s, (-1.0*texcoord.t))*textureProp[2].st; /* @FIXME Unknown why we need to render inverse y coords */
+  vUVsky = vUVsky*upscale[2];
+  vUVsky.t -= textureProp[2].z;
 
   gl_Position = Pmatrix*Vmatrix*vec4(position,1.0);
 }

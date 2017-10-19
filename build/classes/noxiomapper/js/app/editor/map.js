@@ -11,15 +11,12 @@ function Map(display, data) {
   this.size = {x: data.bounds[0], y: data.bounds[1]};
   this.data = data.map;
   
-  this.collision = { floor: [], wall: [] };
+  this.collision = data.collision;
   
-  this.doodadPallete = [{model: "test", material: "test"}, {model: "test2", material: "test2"}, {model: "test3", material: "test3"}];
-  this.doodads = [];
+  this.doodadPallete = data.doodadPallete;
+  this.doodads = data.doodads;
   
-  this.objectPallete = [];
-  this.objects = [];
-  
-  this.spawns = [];
+  this.spawns = data.spawns;
 };
 
 /* index 0 is always treated as a blank space. in map files define it as undefined,undefined; */

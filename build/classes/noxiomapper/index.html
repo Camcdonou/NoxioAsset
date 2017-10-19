@@ -69,12 +69,12 @@
           <div id="tool-pallete-tile">
             <div class="tool-header">Tile Pallete [RAW]</div>
             <textarea class="tool-block tall" id="tool-pallete-tile-block"></textarea>
-            <div class="tool-button">Apply</div>
+            <div class="tool-button" onclick="main.menu.editor.palletetile.update()">Apply</div>
           </div>
           <div id="tool-pallete-doodad">
             <div class="tool-header">Doodad Pallete [RAW]</div>
             <textarea class="tool-block tall" id="tool-pallete-doodad-block"></textarea>
-            <div class="tool-button">Apply</div>
+            <div class="tool-button" onclick="main.menu.editor.palletedoodad.update()">Apply</div>
           </div>
           <div id="tool-options">
             <div class="tool-header">Grid Snap</div>
@@ -102,6 +102,13 @@
             shift+rmb - Create Doodad <br/>
             shift+lmb - Rotate Doodad <br/>
             del - Delete Doodad <br/>
+            <br/>
+            Spawn Hotkeys <br/>
+            rmb - Select Spawn <br/>
+            lmb - Move Spawn <br/>
+            shift+rmb - Create Spawn <br/>
+            shift+lmb - Rotate Spawn <br/>
+            del - Delete Spawn <br/>
           </div>
         </div>
         <div id="canvas-container" class="editor-window" oncontextmenu="return false">

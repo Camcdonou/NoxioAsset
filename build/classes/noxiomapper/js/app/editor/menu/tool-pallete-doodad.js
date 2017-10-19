@@ -9,6 +9,16 @@ function ToolPalleteDoodad(menu) {
   this.block = document.getElementById("tool-pallete-doodad-block");
 }
 
+ToolPalleteDoodad.prototype.update = function() {
+  var dp = this.block.value.replace(/[\n\r]/g, "").split(";");
+  var map = main.editor.map;
+  map.doodadPallete = [];
+  for(var i=0;i<dp.length;i++) {
+    var d = dp[i].split(",");
+    map.doodadPallete.push({model: d[0], material: d[1]});
+  }
+};
+
 ToolPalleteDoodad.prototype.show = function() {
   if(!main.editor) { this.element.innerHTML += "<div class='tool-header'>Error!</div>"; }
   main.editor.tool = undefined;
@@ -18,7 +28,7 @@ ToolPalleteDoodad.prototype.show = function() {
   var pal = main.editor.map.doodadPallete;
   this.block.value = "";
   for(var i=0;i<pal.length;i++) {
-    this.block.value += pal[i].model.name + "," + pal[i].material.name + ";\n";
+    this.block.value += pal[i].model + "," + pal[i].material + (i+1<pal.length?";\n":"");
   }
   
   this.menu.hideAll();
