@@ -1,4 +1,4 @@
 ## Noxio Material Source
-shader=default
+shader=player
 shadow=true
 texture0=character/inferno/inferno
