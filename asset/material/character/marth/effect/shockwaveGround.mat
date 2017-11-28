@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=effect
+shadow=false
+texture0=character/marth/effect/shockwave

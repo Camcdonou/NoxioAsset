@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=effect_fire_plane
+shadow=false
+texture0=character/falco/effect/chargemask
+texture1=character/falco/effect/firecolor
