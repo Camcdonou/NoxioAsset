@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=effect
+shadow=false
+texture0=character/shiek/effect/shockwave
