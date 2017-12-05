@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=player
+shadow=true
+texture0=multi/default

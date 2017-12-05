@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=simpletrans
 shadow=false
-texture0=ui/cs_inferno
+texture0=character/falco/ui/icon_lg

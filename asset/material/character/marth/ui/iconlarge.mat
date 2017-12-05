@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=simpletrans
 shadow=false
-texture0=ui/cs_stub
+texture0=character/marth/ui/icon_lg
