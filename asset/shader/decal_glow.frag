@@ -9,6 +9,8 @@ uniform vec3 dNormal;
 uniform float dSize;
 uniform float dAngle;
 
+uniform vec4 color;
+
 mat3 rotateZ(float rad) {
     float c = cos(rad);
     float s = sin(rad);
@@ -24,8 +26,8 @@ void main(void) {
   rPos = rotateZ(dAngle) * rPos;
   vec3 dUVW = (rPos+vec3(0.5/dSize))*dSize;
 
-  vec4 color=vec4(texture2D(texture0, dUVW.st));
+  vec4 tex=vec4(texture2D(texture0, dUVW.st));
 
-  if(dUVW.s > 0.0 && dUVW.s < 1.0 && dUVW.t > 0.0 && dUVW.t < 1.0 && dUVW.p > 0.0 && dUVW.p < 1.0) { gl_FragColor = color; }
+  if(dUVW.s > 0.0 && dUVW.s < 1.0 && dUVW.t > 0.0 && dUVW.t < 1.0 && dUVW.p > 0.0 && dUVW.p < 1.0) { gl_FragColor = tex*color; }
   else { discard; }
 }
