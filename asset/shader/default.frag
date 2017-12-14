@@ -12,7 +12,7 @@ varying vec3 vNormal;
 varying vec3 vLightPos;
 
 /* Ambient Light & Shadow Settings */
-const float  specularity = 0.33;
+const float  specularity = 0.5;
 const vec3   aLightColor = vec3(0.98, 0.98, 0.98);
 const vec3   aShadowColor = vec3(0.35, 0.35, 0.35);
 uniform vec3 aLightDirection;
@@ -75,9 +75,15 @@ void main(void) {
   float shadowValue;  // Shadow value for this pixel < 0 - 1 >
   if(shadowDist >= shadowMaxRadius) { shadowValue=0.; }
   else {
-    float ssamp = texture2D(texture5, vLightPos.xy).r;
     float blend = 1.-min(1., max(0., (shadowDist+shadowMaxRadiusBlend)-shadowMaxRadius)/shadowMaxRadiusBlend);
-    shadowValue = (1.-(vLightPos.z-ssamp>0.005?1.:0.))*blend;
+    float sum = 0.;
+    float siz = float(shadowTextureSize);
+    for(float x=-2.5;x<=2.5;x+=1.25) {   // 4x4 (16) PCF shadow filtering
+      for(float y=-2.5;y<=2.5;y+=1.25) {
+        sum += vLightPos.z-texture2D(texture5, vLightPos.xy+vec2(x/siz,y/siz)).r>0.005?0.:1.;
+      }
+    }
+    shadowValue = (sum/16.)*blend;
   }
 
   /* Texture Samples */
@@ -112,5 +118,5 @@ void main(void) {
   }
 
   /* Finalize */
-  gl_FragColor = vec4(texDiffuse*((aLight+pLight)+(specular*specularity*aLightColor)), 1.);
+  gl_FragColor = vec4(texDiffuse*((aLight+pLight)+(shadowValue*specular*specularity*aLightColor)), 1.);
 }

@@ -2,3 +2,4 @@
 shader=decal
 shadow=false
 texture0=character/player/decal/bloodsplat
+texture1=character/player/decal/bloodsplatnormal
