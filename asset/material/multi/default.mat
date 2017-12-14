@@ -2,3 +2,4 @@
 shader=default
 shadow=true
 texture0=multi/default
+texture1=multi/normal

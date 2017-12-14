@@ -302,11 +302,11 @@ public class NoxioAssetConverter {
     final List<Var> uniforms = new ArrayList(), attributes = new ArrayList();
     for(int i=0;i<lines.size();i++) {
       if(lines.get(i).trim().startsWith("attribute")) {
-        final String spl[] = lines.get(i).trim().split(" ");
+        final String spl[] = lines.get(i).trim().split(" +");
         attributes.add(new Var(spl[1], spl[2].replaceAll(";", "")));
       }
       else if(lines.get(i).trim().startsWith("uniform")) {
-        final String spl[] = lines.get(i).trim().split(" ");
+        final String spl[] = lines.get(i).trim().split(" +");
         if(spl[2].contains("[") && spl[2].contains("]")) {
           final String nspl[] = spl[2].split("\\[");
           uniforms.add(new Var(spl[1]+"[]", nspl[0]));

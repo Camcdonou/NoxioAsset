@@ -25,7 +25,7 @@ uniform vec3 pLightPos[64];
 uniform vec3 pLightColor[64];
 uniform float pLightRadius[64];
 
-uniform float shadowMaxRadius; /* make const @FIXME */
+const   float shadowMaxRadius = 12.;
 const   float shadowMaxRadiusBlend = 2.0;
 
 void main(void) {  
