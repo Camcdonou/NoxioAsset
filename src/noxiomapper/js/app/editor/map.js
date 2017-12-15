@@ -17,6 +17,8 @@ function Map(display, data) {
   this.doodads = data.doodads;
   
   this.spawns = data.spawns;
+  
+  this.cache = data.cache;
 };
 
 /* index 0 is always treated as a blank space. in map files define it as undefined,undefined; */

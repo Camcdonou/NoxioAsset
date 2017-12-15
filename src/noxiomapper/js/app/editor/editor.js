@@ -74,7 +74,7 @@ NoxioEditor.prototype.step = function() {
   else {
     this.hover = {x: parseInt(Math.floor(result.intersection.x+0.5)), y: parseInt(Math.floor(result.intersection.y+0.5))}; // Tiles are centered so we offset
     this.cursor = util.vec2.snap({x: result.intersection.x+0.5, y: result.intersection.y+0.5}, this.settings.snap);        // Actual point
-    if(this.tool) { this.tool.handleMouse(this.input.mouse, {x: this.cursor.x, y: this.cursor.y}); }
+    if(this.tool) { this.tool.handleMouse(this.input.mouse, this.settings.cursor===0?{x: this.hover.x, y: this.hover.y}:{x: this.cursor.x, y: this.cursor.y}); }
   }
   
   /* Camera */
@@ -169,6 +169,7 @@ NoxioEditor.prototype.compile = function() {
     data += (i+1<this.map.spawns.length?";\n":"");
   }
   data += "|\n";
+  data += this.map.cache;
   return data;
 };
 

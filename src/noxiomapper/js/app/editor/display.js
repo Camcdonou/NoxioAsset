@@ -10,6 +10,8 @@ function Display(game) {
   this.container = this.game.container;   // DOM element containing the canvas
   this.window = this.game.window;         // The canvas we are going to render to
   
+    
+  this.frame = 0;                         // Used by some shaders as a uniform to animate things
   this.camera = new Camera();
   
   if(!this.initWebGL()) { this.initFallback(); }
@@ -52,7 +54,8 @@ Display.prototype.setupWebGL = function() {
     gl.getExtension("WEBKIT_OES_element_index_uint")
   )) { return false; }
   
-  this.upscale = {world: 2.0, ui: 1.0}; /* @FIXME */
+  this.shadow = {size: 2048};
+  this.upscale = {sky: 1.0, world: 1.0, ui: 1.0};
   
   this.textures = [];
   this.shaders = [];
@@ -70,14 +73,14 @@ Display.prototype.setupWebGL = function() {
   if(!this.createMaterial(this.game.asset.material.multi.default)) { return false; }
   if(!this.createMaterial(this.game.asset.material.multi.shadow)) { return false; }
   if(!this.createMaterial(this.game.asset.material.multi.post_msaa)) { return false; } /* @FIXME default post_msaa for testing */
-  if(!this.createMaterial(this.game.asset.material.multi.gulm)) { return false; }
   
   if(!this.createModel(this.game.asset.model.multi.box)) { return false; }
   if(!this.createModel(this.game.asset.model.multi.sheet)) { return false; }
   
-  if(!this.createShadowFramebuffer("shadow", 512)) { return false; }
-  if(!this.createFramebuffer("world", this.upscale.world)) { return false; }
-  if(!this.createFramebuffer("ui", this.upscale.ui)) { return false; }
+  if(!this.createShadowFramebuffer("shadow", this.shadow.size)) { return false; }
+  if(!this.createFramebuffer("sky", 512, this.upscale.sky)) { return false; }
+  if(!this.createFramebuffer("world", 512, this.upscale.world)) { return false; }
+  if(!this.createFramebuffer("ui", 512, this.upscale.ui)) { return false; }
   
   return true;
 };
@@ -185,6 +188,7 @@ Display.prototype.createModel = function(source) {
   return true;
 };
 
+
 /* Returns true if a shadow mapping framebuffer object is created */
 Display.prototype.createShadowFramebuffer = function(name, size) {
   var gl = this.gl; // Sanity Save
@@ -220,10 +224,8 @@ Display.prototype.createShadowFramebuffer = function(name, size) {
 };
 
 /* Returns true if a framebuffer object is created */
-Display.prototype.createFramebuffer = function(name, upscale) {
+Display.prototype.createFramebuffer = function(name, size, upscale) {
   var gl = this.gl; // Sanity Save
-  
-  var size = 512;
   
   var fb = gl.createFramebuffer();
   gl.bindFramebuffer(gl.FRAMEBUFFER, fb);
@@ -234,8 +236,7 @@ Display.prototype.createFramebuffer = function(name, upscale) {
   gl.bindTexture(gl.TEXTURE_2D, tex);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-  //gl.generateMipmap(gl.TEXTURE_2D); /* @FIXME why? Error? gl.LINEAR_MIPMAP_NEAREST */
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fb.width, fb.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, fb.width, fb.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);  // No mipmaps generated on FBOs
   
   var rb = gl.createRenderbuffer();
   gl.bindRenderbuffer(gl.RENDERBUFFER, rb);
@@ -286,10 +287,13 @@ Display.prototype.draw = function() {
   /* Check WebGL is OKAY */
   if(!this.gl) { this.drawFallback(); return; }
   var gl = this.gl; // Sanity Save
+  this.frame++;
   
   /* Update Framebuffers */
   this.updateFramebuffer("world");
   this.updateFramebuffer("ui");
+  this.updateFramebuffer("sky");
+  // @TODO: need to update shadow framebuffer possibly...
   
   /* Generate all matrices for the render */
   var PROJMATRIX = mat4.create(); mat4.perspective(PROJMATRIX, this.camera.fov, this.window.width/this.window.height, this.camera.near, this.camera.far); // Perspective
@@ -304,6 +308,9 @@ Display.prototype.draw = function() {
     mat4.rotate(DEROTATEMATRIX, DEROTATEMATRIX, this.camera.rot.x, [1.0, 0.0, 0.0]);
     mat4.rotate(DEROTATEMATRIX, DEROTATEMATRIX, this.camera.rot.y, [0.0, 1.0, 0.0]);
     mat4.rotate(DEROTATEMATRIX, DEROTATEMATRIX, this.camera.rot.z, [0.0, 0.0, 1.0]);
+  var eye = this.camera.getEye();
+  var EYEPOS = util.vec3.toArray(eye.pos);
+  var EYEDIR = util.vec3.toArray(eye.dir);
 
   // We basically place the center of the shadow proj on the ground of the map and put the near clip behind us. Allows for easier centering.
   var SHADOW_MAX_RADIUS = 12.0;                       // After this point everything is shadow. Prevents cheating via hacking camera around.
@@ -368,7 +375,7 @@ Display.prototype.draw = function() {
   gl.clearColor(1.0, 0.0, 0.0, 1.0);                                          // red -> Z=Zfar on the shadow map
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   
-  var shadowMaterial = this.getMaterial("material.multi.shadow");
+  var shadowMaterial = this.getMaterial("multi.shadow");
   var shadowUniformData = [
     {name: "Pmatrix", data: PROJMATRIX_SHADOW},
     {name: "Lmatrix", data: LIGHTMATRIX},
@@ -435,8 +442,11 @@ Display.prototype.draw = function() {
     {name: "PmatrixLight", data: PROJMATRIX_SHADOW},
     {name: "Omatrix", data: OFFSETMATRIX},
     {name: "cameraCenter", data: [-this.camera.pos.x, -this.camera.pos.y]},
-    {name: "sourceDirection", data: LIGHTDIR},
-    {name: "shadowMaxRadius", data: SHADOW_MAX_RADIUS},
+    {name: "eyeCenter", data: EYEPOS},
+    {name: "eyeDirection", data: EYEDIR},
+    {name: "aLightDirection", data: LIGHTDIR},
+    {name: "shadowTextureSize", data: this.fbo.shadow.fb.width},
+    {name: "frame", data: this.frame},
     {name: "texture5", data: 5}
   ];
   for(var i=0;i<geomSorted.length;i++) {
@@ -462,6 +472,45 @@ Display.prototype.draw = function() {
   gl.depthMask(true);                       // Enable writing to depth buffer
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); // Disable world framebuffer
   gl.disable(gl.BLEND);                     // Disable Transparency 
+  
+  /* === Draw Sky ======================================================================================================== */
+  /* ===================================================================================================================== */
+  gl.bindFramebuffer(gl.FRAMEBUFFER, this.fbo.sky.fb);                                                    // Enable menu framebuffer
+  gl.viewport(0, 0, (this.window.width*this.fbo.sky.upscale), (this.window.height*this.fbo.sky.upscale)); // Resize to canvas
+  gl.clearColor(0.0, 0.0, 0.0, 1.0);                                                                      // Transparent Black Background
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);                                                    // Clear Color and Depth from previous draw.
+  gl.depthMask(false);                                                                                    // Disable depth write for UI Draw
+  gl.disable(gl.DEPTH_TEST);                                                                              // Disable depth testing for UI Draw
+  gl.enable(gl.BLEND);                                                                                    // Enable Transparency 
+  
+  // @TODO: this isnt exactly right, doesnt scale correctly with aspect ratio and isnt centered right.
+  // Also I want to move sky definitions to the map file along with the ability to define 3d skys and use perspective and massive scale and stuff.
+  
+  var ASPECT = this.window.height/this.window.width;
+  var PROJMATRIX_SKY = mat4.create(); mat4.ortho(PROJMATRIX_SKY, 0.0, 1.0, 0.0, 1.0*ASPECT, 0.0, 1.0);
+  var VIEWMATRIX_SKY= mat4.create();
+  var uniformDataSky = [
+    {name: "Pmatrix", data: PROJMATRIX_SKY},
+    {name: "Vmatrix", data: VIEWMATRIX_SKY},
+    {name: "time", data: this.frame},
+    {name: "transform", data: [0.0, 0.0, -0.5]},
+    {name: "size", data: [1.0, 1.0]}
+  ];
+  
+  var skyMaterial = this.getMaterial("sky.final.sky");
+  var sheetModel = this.getModel("multi.sheet");
+  
+  skyMaterial.shader.enable(gl);
+  skyMaterial.enable(gl);
+  skyMaterial.shader.applyUniforms(gl, uniformDataSky);
+  sheetModel.draw(gl, skyMaterial.shader);
+  skyMaterial.shader.disable(gl);
+  skyMaterial.disable(gl);
+
+  gl.depthMask(true);                       // Reenable depth write after UI draw
+  gl.enable(gl.DEPTH_TEST);                 // Reenable after UI Draw
+  gl.disable(gl.BLEND);                     // Disable transparency
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); // Disable menu framebuffer
     
   /* === Draw UI ========================================================================================================= */
   /* ===================================================================================================================== */
@@ -614,7 +663,7 @@ Display.prototype.draw = function() {
   gl.enable(gl.BLEND);                                                                                  // Enable Transparency
 
   /* Draw the line overlays */
-  var lineMat = this.getMaterial("material.multi.debug");
+  var lineMat = this.getMaterial("multi.debug");
   var lineUniformData = [
     {name: "Pmatrix", data: PROJMATRIX},
     {name: "Vmatrix", data: VIEWMATRIX},
@@ -678,9 +727,7 @@ Display.prototype.draw = function() {
   lineMat.shader.disable(gl);
   
   /* Draw UI elements */
-  var fontMaterial = this.getMaterial("material.multi.gulm");
-  var fontShader = fontMaterial.shader;
-  var sheetModel = this.getModel("model.multi.sheet");
+  var sheetModel = this.getModel("multi.sheet");
   
   var ASPECT = this.window.height/this.window.width;
   var PROJMATRIX_DEBUG = mat4.create(); mat4.ortho(PROJMATRIX_DEBUG, 0.0, 100.0,0.0*ASPECT, 100.0*ASPECT, 0.0, 1.0);
@@ -705,33 +752,13 @@ Display.prototype.draw = function() {
     block.material.shader.disable(gl);
   }
   
-  fontShader.enable(gl);
-  fontShader.applyUniforms(gl, uniformDataDebug);
-  fontMaterial.enable(gl);
-  for(var j=0;j<texts.length;j++) {
-    var text = texts[j];
-    var characters = this.stringToIndices(text.text);
-    var uniformFontSize = [
-      {name: "fontSize", data: text.size},
-      {name: "color", data: text.color}
-    ];
-    fontShader.applyUniforms(gl, uniformFontSize);
-    for(var i=0;i<characters.length;i++) {
-      var uniformDataTextIndex = [
-        {name: "transform", data: [(text.size*(i*0.9))+text.pos.x, text.pos.y, -0.5]},
-        {name: "index", data: characters[i]}
-      ];
-      fontShader.applyUniforms(gl, uniformDataTextIndex);
-      sheetModel.draw(gl, fontShader);
-    }
-  }
-  fontShader.disable(gl);
-  fontMaterial.disable(gl);
   gl.depthMask(true);                       // Reenable depth write after UI draw
   gl.enable(gl.DEPTH_TEST);                 // Reenable after UI Draw
   gl.disable(gl.BLEND);                     // Disable transparency
   gl.bindFramebuffer(gl.FRAMEBUFFER, null); // Disable menu framebuffer
   
+  /* === Render to screen ================================================================================================ */
+  /* ===================================================================================================================== */
   /* === Render to screen ================================================================================================ */
   /* ===================================================================================================================== */
   gl.viewport(0, 0, this.window.width, this.window.height); // Resize to canvas
@@ -741,23 +768,26 @@ Display.prototype.draw = function() {
   gl.disable(gl.DEPTH_TEST);                                // Disable depth testing for post Draw
   this.fbo.world.tex.enable(gl, 6);                         // Enable world FBO render texture
   this.fbo.ui.tex.enable(gl, 7);                            // Enable ui FBO render texture
-  var renderMaterial = this.getMaterial("material.multi.post_msaa");
+  this.fbo.sky.tex.enable(gl, 8);                            // Enable sky FBO render texture
+  var renderMaterial = this.getMaterial("multi.post_msaa");
   var renderShader = renderMaterial.shader;
-  var sheetModel = this.getModel("model.multi.sheet");
+  var sheetModel = this.getModel("multi.sheet");
   
   var ASPECT = this.window.height/this.window.width;
-  var PROJMATRIX_DEBUG = mat4.create(); mat4.ortho(PROJMATRIX_DEBUG, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0);
-  var VIEWMATRIX_DEBUG= mat4.create();
+  var PROJMATRIX_POST = mat4.create(); mat4.ortho(PROJMATRIX_POST, 0.0, 1.0, 0.0, 1.0, 0.0, 1.0);
+  var VIEWMATRIX_POST = mat4.create();
   var TEXTURE_PROP = [this.window.width/this.fbo.world.fb.width, this.window.height/this.fbo.world.fb.height, (this.fbo.world.fb.height-(this.window.height*this.fbo.world.upscale))/this.fbo.world.fb.height,
-                      this.window.width/this.fbo.ui.fb.width, this.window.height/this.fbo.ui.fb.height, (this.fbo.ui.fb.height-(this.window.height*this.fbo.ui.upscale))/this.fbo.ui.fb.height];
+                      this.window.width/this.fbo.ui.fb.width, this.window.height/this.fbo.ui.fb.height, (this.fbo.ui.fb.height-(this.window.height*this.fbo.ui.upscale))/this.fbo.ui.fb.height,
+                      this.window.width/this.fbo.sky.fb.width, this.window.height/this.fbo.sky.fb.height, (this.fbo.sky.fb.height-(this.window.height*this.fbo.sky.upscale))/this.fbo.sky.fb.height];
   var uniformDataPost = [
-    {name: "Pmatrix", data: PROJMATRIX_DEBUG},
-    {name: "Vmatrix", data: VIEWMATRIX_DEBUG},
+    {name: "Pmatrix", data: PROJMATRIX_POST},
+    {name: "Vmatrix", data: VIEWMATRIX_POST},
     {name: "textureProp", data: TEXTURE_PROP},
     {name: "resolution", data: [(this.window.width*this.fbo.world.upscale), (this.window.width*this.fbo.world.upscale)]},
-    {name: "upscale", data: [this.fbo.world.upscale, this.fbo.ui.upscale]},
+    {name: "upscale", data: [this.fbo.world.upscale, this.fbo.ui.upscale, this.fbo.sky.upscale]},
     {name: "texture6", data: 6},
-    {name: "texture7", data: 7}
+    {name: "texture7", data: 7},
+    {name: "texture8", data: 8}
   ];
   
   renderShader.enable(gl);
@@ -770,28 +800,8 @@ Display.prototype.draw = function() {
   gl.enable(gl.DEPTH_TEST);           // Reenable depth testing after post draw
   this.fbo.world.tex.disable(gl, 6);  // Disable world FBO render texture
   this.fbo.ui.tex.disable(gl, 7);     // Disable ui FBO render texture
+  this.fbo.sky.tex.enable(gl, 8);     // Disable sky FBO render texture 
   
-  /* DEBUG DRAW */ //I DOUBT ANY OF THIS STILL WORKS !!! <-----------------------
-//  var debugTexture = {glTexture: this.fbo.shadow.tex, enable: Texture.prototype.enable, disable: Texture.prototype.disable}; /* Hackyyyy */
-//  var debugShader = this.getShader("debug");
-//  var debugMaterial = new Material("!DEBUG", debugShader, {texture0: debugTexture}); /* Even hackier */
-//  var debugModel = this.getModel("model.multi.sheet");
-//  
-//  var ASPECT = this.window.height/this.window.width;
-//  var PROJMATRIX_DEBUG = mat4.create(); mat4.ortho(PROJMATRIX_DEBUG, -1.0, 1.0,-1.0*ASPECT, 1.0*ASPECT, 0.0, 1.0);
-//  var VIEWMATRIX_DEBUG= mat4.create();
-//  var uniformDataDebug = [
-//    {name: "Pmatrix", data: PROJMATRIX_DEBUG},
-//    {name: "Vmatrix", data: VIEWMATRIX_DEBUG}
-//  ];
-//  
-//  debugShader.enable(gl);
-//  debugShader.applyUniforms(gl, uniformDataDebug);
-//  debugMaterial.enable(gl);
-//  debugModel.draw(gl, debugShader, {x: 0.5, y: 0, z: -0.5}, {x: 0, y: 0, z: 0, w: 0}, {pos: {x: 0, y: 0, z: 0}});
-//  debugMaterial.disable(gl);
-//  debugShader.disable(gl);
-
   gl.flush();
 };
 
@@ -807,6 +817,7 @@ Display.prototype.drawFallback = function() {
   context.fillText("Your browser does not support WebGL.", this.window.width/2, (this.window.height/2));
 };
 
+
 /* Returns a texture by path. If texture is not found then returns default. */
 Display.prototype.getTexture = function(path) {
   for(var i=0;i<this.textures.length;i++) {
@@ -817,7 +828,7 @@ Display.prototype.getTexture = function(path) {
   
   if(this.createTexture(path)) { return this.getTexture(path); }
   
-  /* main.menu.warning.show("Failed to load texture: '" + path + "'"); */
+  console.log("Failed to load texture: '" + path + "'");
   return this.getTexture("multi/default");
 };
 
@@ -832,7 +843,7 @@ Display.prototype.getShader = function(name) {
   var src = this.game.asset.shader[name];
   if(src !== undefined) { if(this.createShader(src)) { return this.getShader(name); } }
   
-  /* main.menu.warning.show("Failed to load shader: '" + name + "'"); */
+  console.log("Failed to load shader: '" + name + "'");
   return this.getShader("default");
 };
 
@@ -845,14 +856,14 @@ Display.prototype.getMaterial = function(name) {
   }
   
   var spl = name.split(".");
-  var src = this.game.asset;
+  var src = this.game.asset.material;
   for(var i=0;i<spl.length&&src!==undefined;i++) {
     src = src[spl[i]];
   }
   if(src !== undefined) { if(this.createMaterial(src)) { return this.getMaterial(name); } }
   
-  /* main.menu.warning.show("Failed to load material: '" + name + "'"); */
-  return this.getMaterial("material.multi.default");
+  console.log("Failed to load material: '" + name + "'");
+  return this.getMaterial("multi.default");
 };
 
 /* Returns a model by name. If it is not loaded then it attempts to load it. If model is not found then returns default. */
@@ -864,14 +875,14 @@ Display.prototype.getModel = function(name) {
   }
   
   var spl = name.split(".");
-  var src = this.game.asset;
+  var src = this.game.asset.model;
   for(var i=0;i<spl.length&&src!==undefined;i++) {
     src = src[spl[i]];
   }
   if(src !== undefined) { if(this.createModel(src)) { return this.getModel(name); } }
   
-  /* main.menu.warning.show("Failed to load model: '" + name + "'"); */
-  return this.getModel("model.multi.box");
+  console.log("Failed to load model: '" + name + "'");
+  return this.getModel("multi.box");
 };
 
 Display.prototype.destroy = function() {

@@ -89,6 +89,7 @@ File.prototype.parse = function(raw) {
     
     /* Field#5 - Doodads */
     var dds = fields[5].split(";");
+    if(dds[0].length < 1) { dds = []; }
     map.doodads = [];
     for(var i=0;i<dds.length;i++) {
       var dd = dds[i].split(",");
@@ -99,6 +100,7 @@ File.prototype.parse = function(raw) {
     
     /* Field#6 - Floor Collision */
     var cf = fields[6].split(";");
+    if(cf[0].length < 1) { cf = []; }
     for(var i=0;i<cf.length;i++) {
       var c = cf[i].split(",");
       var s = [];
@@ -110,6 +112,7 @@ File.prototype.parse = function(raw) {
     
     /* Field#7 - Wall Collision */
     var cw = fields[7].split(";");
+    if(cw[0].length < 1) { cw = []; }
     for(var i=0;i<cw.length;i++) {
       var c = cw[i].split(",");
       var s = [];
@@ -121,12 +124,15 @@ File.prototype.parse = function(raw) {
     
     /* Field#8 - Spawns */
     var sps = fields[8].split(";");
+    if(sps[0].length < 1) { sps = []; }
     map.spawns = [];
     for(var i=0;i<sps.length;i++) {
       var sp = sps[i].split(",");
       map.spawns.push({type: sp[0], team: parseInt(sp[1]), pos: {x: parseFloat(sp[2]), y: parseFloat(sp[3])}, mode: sp.splice(4,sp.length-4)});
     }
     
+    /* Field#9 - Cache */
+    map.cache = fields[9];
   }
   catch(ex) {
     /* main.menu.file.error(ex); */
