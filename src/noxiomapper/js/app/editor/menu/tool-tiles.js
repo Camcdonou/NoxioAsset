@@ -41,10 +41,12 @@ function EditorToolTiles(editor, index) {
 EditorToolTiles.prototype.handleMouse = function(mouse, selection) {
   if(mouse.lmb) {
     var tile = {x: parseInt(Math.floor(selection.x)), y: parseInt(Math.floor(selection.y))};
+    if(tile.x < 0 || tile.x >= this.editor.map.size.x || tile.y < 0 || tile.y >= this.editor.map.size.y) { return; }
     this.editor.map.data[tile.y][tile.x] = this.index;
   }
   if(mouse.rmb) {
     var tile = {x: parseInt(Math.floor(selection.x)), y: parseInt(Math.floor(selection.y))};
+    if(tile.x < 0 || tile.x >= this.editor.map.size.x || tile.y < 0 || tile.y >= this.editor.map.size.y) { return; }
     this.index = this.editor.map.data[tile.y][tile.x];
   }
 };

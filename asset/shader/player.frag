@@ -3,7 +3,7 @@ precision mediump float;
 /* Texture Samples */
 uniform sampler2D texture0;      // Diffuse + Specular
 uniform sampler2D texture1;      // Normal
-uniform sampler2D texture5;      // Shadowmap Depth Texture
+uniform sampler2D texture5;      // Shadowmap Depth
 
 /* General */
 uniform vec3 color;

@@ -82,6 +82,7 @@ File.prototype.parse = function(raw) {
     /* Field#4 - Doodad Pallete */
     var dp = fields[4].split(";");
     map.doodadPallete = [];
+    if(dp[0].length < 1) { dp = []; }
     for(var i=0;i<dp.length;i++) {
       var d = dp[i].split(",");
       map.doodadPallete.push({model: d[0], material: d[1]});
@@ -93,7 +94,7 @@ File.prototype.parse = function(raw) {
     map.doodads = [];
     for(var i=0;i<dds.length;i++) {
       var dd = dds[i].split(",");
-      map.doodads.push({doodad: parseInt(dd[0]), pos: {x: parseFloat(dd[1]), y: parseFloat(dd[2])}, rot: parseFloat(dd[3])});
+      map.doodads.push({doodad: parseInt(dd[0]), pos: {x: parseFloat(dd[1]), y: parseFloat(dd[2]), z: parseFloat(dd[3])}, rot: parseFloat(dd[4]), scale: parseFloat(dd[5])});
     }
     
     map.collision = {floor: [], wall: []};

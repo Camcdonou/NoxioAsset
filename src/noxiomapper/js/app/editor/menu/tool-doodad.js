@@ -12,7 +12,8 @@ function ToolDoodad(menu) {
     name: document.getElementById("tool-doodad-nam"),
     index: document.getElementById("tool-doodad-ind"),
     pos: document.getElementById("tool-doodad-pos"),
-    rot: document.getElementById("tool-doodad-rot")
+    rot: document.getElementById("tool-doodad-rot"),
+    scale: document.getElementById("tool-doodad-scale")
   };
 }
 
@@ -21,9 +22,11 @@ ToolDoodad.prototype.update = function() {
     this.selection.object.doodad = isNaN(parseInt(this.selection.index.value)) ? 0 : parseInt(this.selection.index.value);
     this.selection.object.pos = {
       x: isNaN(parseFloat(this.selection.pos.value.split(",")[0])) ? 0 : parseFloat(this.selection.pos.value.split(",")[0]),
-      y: isNaN(parseFloat(this.selection.pos.value.split(",")[1])) ? 0 : parseFloat(this.selection.pos.value.split(",")[1])
+      y: isNaN(parseFloat(this.selection.pos.value.split(",")[1])) ? 0 : parseFloat(this.selection.pos.value.split(",")[1]),
+      z: isNaN(parseFloat(this.selection.pos.value.split(",")[2])) ? 0 : parseFloat(this.selection.pos.value.split(",")[2])
     };
     this.selection.object.rot = isNaN(parseFloat(this.selection.rot.value)) ? 0 : parseFloat(this.selection.rot.value);
+    this.selection.object.scale = isNaN(parseFloat(this.selection.scale.value)) ? 0 : parseFloat(this.selection.scale.value);
     main.editor.selection = this.selection.object.pos;
   }
 };
@@ -32,16 +35,18 @@ ToolDoodad.prototype.selected = function(selection) {
   this.selection.object = selection;
   
   if(selection) {  
-    this.selection.name.innerHTML = "Selected: " + "STUB";
+    this.selection.name.innerHTML = "Edit Selected";
     this.selection.index.value = selection.doodad;
-    this.selection.pos.value = selection.pos.x + ", " + selection.pos.y;
+    this.selection.pos.value = selection.pos.x + ", " + selection.pos.y + ", " + selection.pos.z;
     this.selection.rot.value = selection.rot;
+    this.selection.scale.value = selection.scale;
   }
   else {
-    this.selection.name.innerHTML = "Selected: " + "NULL";
+    this.selection.name.innerHTML = "New";
     this.selection.index.value = "";
     this.selection.pos.value = "";
     this.selection.rot.value = "";
+    this.selection.scale.value = "";
   }
 };
 
@@ -96,7 +101,7 @@ EditorToolDoodad.prototype.handleMouse = function(mouse, selection) {
   else if(mouse.rmb) {
     if(this.editor.input.keyboard.keys[16]) {
       if(!this.rmbimp) {
-        this.editor.map.doodads.push({doodad: this.index, pos: selection, rot: 0.0}); 
+        this.editor.map.doodads.push({doodad: this.index, pos: util.vec2.toVec3(selection, 0), rot: 0.0, scale: 1.0}); 
         this.selection = this.editor.map.doodads[this.editor.map.doodads.length-1];
         this.sInd = this.editor.map.doodads.length-1;
         main.editor.selection = this.selection.pos;

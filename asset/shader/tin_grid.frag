@@ -6,7 +6,7 @@ uniform sampler2D texture1;      // Normal
 uniform sampler2D texture2;      // Edge
 uniform sampler2D texture3;      // Multi
 uniform sampler2D texture4;      // Special + Specular
-uniform sampler2D texture5;      // Shadowmap Depth Texture
+uniform sampler2D texture5;      // Shadowmap Depth
 
 /* General */
 uniform int  frame;
@@ -91,10 +91,10 @@ void main(void) {
   }
 
   /* Texture Samples */
-  vec3  texDiffuse = texture2D(texture0, vUV.st).rgb;
-  vec3  texNormal  = texture2D(texture1, vUV.st).rgb;
-  float texMask    = texture2D(texture0, vUV.st).a;
-  float texSpec    = texture2D(texture4, vUV.st).y;
+  vec3  texDiffuse = texture2D(texture0, vUV.st*6.).rgb;
+  vec3  texNormal  = texture2D(texture1, vUV.st*6.).rgb;
+  float texMask    = texture2D(texture0, vUV.st*6.).a;
+  float texSpec    = texture2D(texture4, vUV.st*6.).y;
   vec3  texGlow    = texture2D(texture2, vec2(float(frame)*0.0147, .5)).rgb;
   
   if(texMask < 0.5) { discard; }

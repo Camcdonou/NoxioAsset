@@ -19,6 +19,7 @@ ToolPalleteTile.prototype.update = function() {
       tileSetData.push({model: t[0], material: t[1]});
     }
     map.pallete = map.loadPallete(main.editor.display, tileSetData); // Reloads tile set
+    this.show();
 };
 
 ToolPalleteTile.prototype.show = function() {

@@ -11,6 +11,7 @@ varying vec3 vUV;
 varying vec3 vNormal;
 varying vec3 vLightPos;
 
+/* Decal */
 uniform vec3 dPos;
 uniform vec3 dNormal;
 uniform float dSize;

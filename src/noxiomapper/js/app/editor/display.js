@@ -100,7 +100,7 @@ Display.prototype.compileVertexShader =  function(name, source) {
   
   // See if it compiled successfully
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    /* main.menu.error.showErrorException("WebGL Error", "An error occurred compiling the Vertex Shader: " + name, gl.getShaderInfoLog(shader)); */
+    console.log("An error occurred compiling the Vertex Shader: " + name); console.log(gl.getShaderInfoLog(shader));
     return undefined;
   }
   return shader;
@@ -114,7 +114,7 @@ Display.prototype.compileFragmentShader =  function(name, source) {
   
   // See if it compiled successfully
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    /* main.menu.error.showErrorException("WebGL Error", "An error occurred compiling the Fragment Shader: " + name, gl.getShaderInfoLog(shader)); */
+    console.log("An error occurred compiling the Fragment Shader: " + name); console.log(gl.getShaderInfoLog(shader));
     return undefined;
   }
   return shader;
@@ -136,7 +136,7 @@ Display.prototype.createShader = function(source) {
 
   // If creating the shader program failed display error & return false
   if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
-    /* main.menu.error.showErrorException("WebGL Error", "Unable to initialize the shader program: ", gl.getProgramInfoLog(shaderProgram)); */
+    console.log("Unable to initialize the shader program: "); console.log(gl.getProgramInfoLog(shaderProgram));
     return false;
   }
   
