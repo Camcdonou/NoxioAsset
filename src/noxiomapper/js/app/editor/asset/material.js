@@ -584,9 +584,9 @@ Asset.prototype.material.map.tin.grid = {
   shadow: true,
   texture0: "map/tin/grid",
   texture1: "map/tin/flat_normal",
-  texture2: "map/tin/grid_multi",
+  texture2: "map/tin/edge_color",
   texture3: "multi/multi_dif",
-  texture4: "map/tin/edge_color",
+  texture4: "map/tin/grid_multi",
 };
 
 /* Source File: light.mat */

@@ -1,4 +1,5 @@
 precision mediump float;
+#define PI 3.1415926535897932384626433832795
 
 /* Texture Samples */
 uniform sampler2D texture0;      // Diffuse + Mask
@@ -91,13 +92,23 @@ void main(void) {
   }
 
   /* Texture Samples */
+  float ff = float(frame);
+  vec2  gt = vec2(ff*0.00147, .5);
   vec3  texDiffuse = texture2D(texture0, vUV.st*6.).rgb;
   vec3  texNormal  = texture2D(texture1, vUV.st*6.).rgb;
   float texMask    = texture2D(texture0, vUV.st*6.).a;
   float texSpec    = texture2D(texture4, vUV.st*6.).y;
-  vec3  texGlow    = texture2D(texture2, vec2(float(frame)*0.0147, .5)).rgb;
+  float multiR     = texture2D(texture3, (vUV.st+vec2(ff*0.00113, ff*0.00097))).r;
+  float multiG     = texture2D(texture3, (vUV.st+vec2(-ff*0.00013, ff*0.00267))).g;
+  float multiB     = texture2D(texture3, (vUV.st+vec2(ff*0.00211, -ff*0.00143))).b;
+  float multiA     = texture2D(texture3, (vUV.st+vec2(-ff*0.00171, -ff*0.00123))*-1.).r; /* Yeah I know... remind me to add an A channel to it */
+  vec3  texGlowA   = texture2D(texture2, gt).rgb;
+  vec3  texGlowB   = texture2D(texture2, gt+vec2(.5, 0.)).rgb;
+
+  float sum = multiR + multiG + multiB + multiA;
+  float plasGlow = pow(1.-(sin(sum*PI)*(1.-sin(sum*(PI/2.))*1.-sin(sum*(PI/3.)))), 16.);
   
-  if(texMask < 0.5) { discard; }
+  vec3 glow = mix(texGlowA, (texGlowB+vec3(.15))*((sin(ff*.0127)*.25)+1.5), max(0., plasGlow));
 
   /* Normal */
   vec3 normal = rotate(vNormal, normalize(texNormal-vec3(.5))-vec3(0.,0.,1.)); // Rotate face normal by ((normal texture - center offset) - up)
@@ -127,9 +138,10 @@ void main(void) {
 
   /* Finalize */
   if(vUV.s >= 0.0) {
+    if(texMask < 0.5) { discard; }
     gl_FragColor = vec4(texDiffuse*((aLight+pLight)+(shadowValue*specular*specularity*aLightColor)), 1.);
   }
   else {
-    gl_FragColor = vec4(texGlow, 1.);
+    gl_FragColor = vec4(glow, 1.);
   }
 }
