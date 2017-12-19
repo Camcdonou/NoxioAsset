@@ -131,9 +131,15 @@ NoxioEditor.prototype.compile = function() {
   data += "|\n";
   for(var i=0;i<this.map.size.y;i++) {
     for(var j=0;j<this.map.size.x;j++) {
-      data += this.map.data[this.map.size.y-1-i][j] + (i+1<this.map.size.y||j+1<this.map.size.x?",":"");
+      data += this.map.data[this.map.size.y-1-i][j].ind + ",";
     }
-    data += (i+1<this.map.size.y?"\n":"");;
+    data += (i+1<this.map.size.y?"\n":"");
+  }
+  for(var i=0;i<this.map.size.y;i++) {
+    for(var j=0;j<this.map.size.x;j++) {
+      data += this.map.data[this.map.size.y-1-i][j].rot + (i+1<this.map.size.y||j+1<this.map.size.x?",":"");
+    }
+    data += (i+1<this.map.size.y?"\n":"");
   }
   data += "|\n";
   for(var i=0;i<this.map.doodadPallete.length;i++) {

@@ -10,11 +10,10 @@ uniform mat4 Mmatrix;
 uniform vec3 transform;
 uniform vec3 scale; /* Change to size */
 
-varying vec3 vPos;
 varying vec3 vUV;
 
 void main(void) {
-  vec4 cPos = vec4((position*scale)+transform, 1.0);
-  vUV=texcoord;
+  vec4 cPos = vec4((position*scale)+transform, 1.);
+  vUV=texcoord*vec3(scale.x, -1., 1.);
   gl_Position = Pmatrix*Vmatrix*Mmatrix*cPos;
 }

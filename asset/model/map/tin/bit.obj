@@ -1,8 +1,8 @@
 # 3ds Max Wavefront OBJ Exporter v0.97b - (c)2007 guruware
-# File Created: 17.12.2017 04:46:03
+# File Created: 19.12.2017 02:35:04
 
 #
-# object cornerNE
+# object bit
 #
 
 v  0.4750 0.4500 0.0000
@@ -32,7 +32,7 @@ vt 0.9500 1.0000 0.0000
 vt 0.0000 1.0000 0.0000
 # 12 texture coords
 
-g cornerNE
+g bit
 f 1/1/1 2/2/1 3/3/1 
 f 4/4/1 3/3/1 5/5/1 
 f 4/4/1 1/1/1 3/3/1 

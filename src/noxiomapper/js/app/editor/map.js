@@ -10,6 +10,12 @@ function Map(display, data) {
   this.pallete = this.loadPallete(display, data.tileSet);
   this.size = {x: data.bounds[0], y: data.bounds[1]};
   this.data = data.map;
+  this.CONST_ROT = [
+    0.0,
+    1.5707963268,
+    3.1415926536,
+    4.7123889804
+  ];
   
   this.collision = data.collision;
   
@@ -35,14 +41,15 @@ Map.prototype.loadPallete = function(display, palleteData) {
 Map.prototype.getDraw = function(geometry, bounds) {
   for(var j=0;j<this.size.y;j++) {
     for(var i=0;i<this.size.x;i++) {
-      if(this.data[j][i] === 0) { continue; }
+      var dat = this.data[j][i];
+      if(dat.ind === 0) { continue; }
       if(!util.intersection.pointPoly({x: i, y: j}, bounds)) { continue; }
       var tileUniformData = [
         {name: "transform", data: [i, j, 0.0]},
-        {name: "rotation", data: 0.0},
+        {name: "rotation", data: this.CONST_ROT[dat.rot]},
         {name: "scale", data: 1.0}
       ];
-      geometry.push({model: this.pallete[this.data[j][i]].model, material: this.pallete[this.data[j][i]].material, uniforms: tileUniformData});
+      geometry.push({model: this.pallete[dat.ind].model, material: this.pallete[dat.ind].material, uniforms: tileUniformData});
     }
   }
   for(var i=0;i<this.doodads.length;i++) {

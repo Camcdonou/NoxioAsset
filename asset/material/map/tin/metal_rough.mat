@@ -2,6 +2,6 @@
 shader=tin
 shadow=true
 texture0=map/tin/metal_rough
-texture1=map/tin/flat_normal
+texture1=map/tin/metal_rough_normal
 texture2=map/tin/edge_color
 texture3=multi/multi_dif

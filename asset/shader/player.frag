@@ -1,4 +1,6 @@
 precision mediump float;
+#define PI 3.1415926535897932384626433832795
+#define qPI 3.1415926535897932384626433832795*.25
 
 /* Texture Samples */
 uniform sampler2D texture0;      // Diffuse + Specular
@@ -99,7 +101,7 @@ void main(void) {
   vec3 texColor=colorize;
 
   /* Normal */
-  vec3 normal = rotate(vNormal, normalize(texNormal-vec3(.5))-vec3(0.,0.,1.)); // Rotate face normal by ((normal texture - center offset) - up)
+  vec3 normal = normalize(rotate(vNormal, (((texNormal-vec3(.5))*2.)-vec3(0.,0.,1.))*qPI)); // Rotate face normal by ((normal texture - center offset) - up)
 
   /* Specular */
   vec3 specDir  = normalize(vPos-(-eyeCenter));

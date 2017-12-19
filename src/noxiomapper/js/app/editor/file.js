@@ -75,7 +75,12 @@ File.prototype.parse = function(raw) {
     }
     for(var i=0;i<map.bounds[1];i++) {
       for(var j=0;j<map.bounds[0];j++) {
-       map.map[map.bounds[1]-i-1][j] = parseInt(m[k++]); //Read map y backwards because GL renders from bottom not top
+       map.map[map.bounds[1]-i-1][j] = {ind: parseInt(m[k++]), rot: 0}; //Read map y backwards because GL renders from bottom not top
+      }
+    }
+    for(var i=0;i<map.bounds[1];i++) {
+      for(var j=0;j<map.bounds[0];j++) {
+       map.map[map.bounds[1]-i-1][j].rot = parseInt(m[k++]);            //Read map y backwards because GL renders from bottom not top
       }
     }
     

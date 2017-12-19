@@ -1,50 +1,32 @@
-Final Destination;No items, Box only;Deathmatch,TeamDeathmatch,King,TeamKing,Ultimate|
+Final Destination;No items, Box only;Deathmatch,Team Deathmatch,King,Team King,Ultimate Lifeform|
 multi.box,multi.default;
 map.tin.floor,map.tin.metal_light;
+map.tin.cham,map.tin.metal_light;
+map.tin.slant,map.tin.metal_light;
+map.tin.edge,map.tin.metal_light;
+map.tin.edgeC,map.tin.metal_light;
+map.tin.edgeP,map.tin.metal_light;
+map.tin.edgeU,map.tin.metal_light;
+map.tin.edgeA,map.tin.metal_light;
 map.tin.floor,map.tin.metal_dark;
+map.tin.cham,map.tin.metal_dark;
+map.tin.slant,map.tin.metal_dark;
+map.tin.edge,map.tin.metal_dark;
+map.tin.edgeC,map.tin.metal_dark;
+map.tin.edgeP,map.tin.metal_dark;
+map.tin.edgeU,map.tin.metal_dark;
+map.tin.edgeA,map.tin.metal_dark;
 map.tin.lowFloor,map.tin.grid;
-map.tin.edgeN,map.tin.metal_light;
-map.tin.edgeS,map.tin.metal_light;
-map.tin.edgeE,map.tin.metal_light;
-map.tin.edgeW,map.tin.metal_light;
-map.tin.edgeNE,map.tin.metal_light;
-map.tin.edgeNW,map.tin.metal_light;
-map.tin.edgeSE,map.tin.metal_light;
-map.tin.edgeSW,map.tin.metal_light;
-map.tin.edgeNS,map.tin.metal_light;
-map.tin.edgeEW,map.tin.metal_light;
-map.tin.chamNE,map.tin.metal_light;
-map.tin.chamNW,map.tin.metal_light;
-map.tin.chamSE,map.tin.metal_light;
-map.tin.chamSW,map.tin.metal_light;
-map.tin.cornerNE,map.tin.metal_light;
-map.tin.cornerNW,map.tin.metal_light;
-map.tin.cornerSE,map.tin.metal_light;
-map.tin.cornerSW,map.tin.metal_light;
-map.tin.edgeN,map.tin.metal_dark;
-map.tin.edgeS,map.tin.metal_dark;
-map.tin.edgeE,map.tin.metal_dark;
-map.tin.edgeW,map.tin.metal_dark;
-map.tin.edgeNE,map.tin.metal_dark;
-map.tin.edgeNW,map.tin.metal_dark;
-map.tin.edgeSE,map.tin.metal_dark;
-map.tin.edgeSW,map.tin.metal_dark;
-map.tin.edgeNS,map.tin.metal_dark;
-map.tin.edgeEW,map.tin.metal_dark;
-map.tin.chamNE,map.tin.metal_dark;
-map.tin.chamNW,map.tin.metal_dark;
-map.tin.chamSE,map.tin.metal_dark;
-map.tin.chamSW,map.tin.metal_dark;
-map.tin.cornerNE,map.tin.metal_dark;
-map.tin.cornerNW,map.tin.metal_dark;
-map.tin.cornerSE,map.tin.metal_dark;
-map.tin.cornerSW,map.tin.metal_dark;
+map.tin.lowCham,map.tin.grid;
+map.tin.lowEdge,map.tin.grid;
+map.tin.lowEdgeC,map.tin.grid;
+map.tin.lowEdgeP,map.tin.grid;
+map.tin.lowEdgeU,map.tin.grid;
+map.tin.lowEdgeA,map.tin.grid;
 map.tin.pillar,map.tin.metal_rough;
 map.tin.pillarLow,map.tin.metal_rough;
-map.tin.wallNE,map.tin.metal_rough;
-map.tin.wallNW,map.tin.metal_rough;
-map.tin.wallSE,map.tin.metal_rough;
-map.tin.wallSW,map.tin.metal_rough|
+map.tin.bit,map.tin.metal_light;
+map.tin.bit,map.tin.metal_dark|
 32,32|
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -54,22 +36,53 @@ map.tin.wallSW,map.tin.metal_rough|
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,33,7,6,32,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,30,30,30,2,7,6,2,30,30,30,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,31,3,3,3,25,7,6,24,3,3,3,31,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,31,3,3,3,29,7,6,28,3,3,3,31,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,31,3,3,3,41,11,10,41,3,3,3,31,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,33,2,22,26,41,40,0,0,40,41,27,22,2,32,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,15,4,4,4,4,8,0,0,0,0,9,4,4,4,4,14,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,17,5,5,5,5,10,0,0,0,0,11,5,5,5,5,16,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,35,2,23,28,41,40,0,0,40,41,29,23,2,34,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,31,3,3,3,41,9,8,41,3,3,3,31,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,31,3,3,3,27,7,6,26,3,3,3,31,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,31,3,3,3,25,7,6,24,3,3,3,31,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,30,30,30,2,7,6,2,30,30,30,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,35,7,6,34,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,17,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,4,4,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,13,12,12,9,4,4,27,12,12,13,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,13,20,19,20,9,4,4,9,20,19,20,13,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,12,19,17,19,9,4,4,9,19,17,19,12,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,12,20,19,20,25,5,5,25,20,19,20,12,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,10,27,9,9,25,24,0,0,24,25,9,9,9,10,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,2,4,4,4,4,5,0,0,0,0,5,4,4,4,4,2,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,2,1,1,1,1,5,0,0,0,0,5,1,1,1,1,2,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,10,9,9,9,25,24,0,0,24,25,9,9,9,10,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,12,20,19,20,25,5,5,25,20,19,20,12,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,12,19,17,19,9,4,4,9,19,17,19,12,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,13,20,19,20,9,4,4,9,20,19,20,13,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,13,12,12,27,4,4,27,12,12,13,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,4,4,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,3,0,0,3,3,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,3,3,0,0,3,3,1,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,3,3,0,1,3,3,1,3,3,0,1,1,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,3,2,2,1,3,2,1,3,2,2,1,1,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,3,3,3,3,3,3,0,0,3,3,3,3,3,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,2,0,0,0,0,1,0,0,0,0,2,0,0,0,0,1,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,2,3,3,3,3,3,0,0,3,3,3,3,3,1,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,3,3,0,0,3,3,0,3,3,0,0,1,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,3,3,0,1,3,3,1,3,3,0,1,1,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,2,2,2,1,3,3,1,3,2,2,1,1,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,2,2,2,2,3,1,1,2,2,1,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -211,20 +224,20 @@ map.tin.blockDouble,map.tin.metal_rough|
 4.5,14.100000000000001,5.6000000000000005,13.9,5.800000000000001,15.100000000000001,5.2,15;
 12.4,5.2,13.3,4.9,13.600000000000001,5.800000000000001,12.700000000000001,6.1000000000000005;
 14.3,4.1000000000000005,14.600000000000001,4.5,14.200000000000001,4.9,13.9,4.5|
-hill,2,16,23,King,TeamKing;
-player,-1,9.5,16,Deathmatch,King,Ultimate;
-player,-1,22.5,16,Deathmatch,King,Ultimate;
-player,-1,16,9.5,Deathmatch,King,Ultimate;
-player,-1,16,22.5,Deathmatch,King,Ultimate;
-player,0,9.5,16.5,TeamDeathmatch,TeamKing;
-player,0,9.5,15.5,TeamDeathmatch,TeamKing;
-player,0,12.5,17.5,TeamDeathmatch,TeamKing;
-player,0,12.5,14.5,TeamDeathmatch,TeamKing;
-player,1,22.5,16.5,TeamDeathmatch,TeamKing;
-player,1,22.5,15.5,TeamDeathmatch,TeamKing;
-player,1,19.5,17.5,TeamDeathmatch,TeamKing;
-player,1,19.5,14.5,TeamDeathmatch,TeamKing;
-hill,2,16,9,King,TeamKing;
+hill,2,16,23,King,Team King;
+player,-1,9.5,16,Deathmatch,King,Ultimate Lifeform;
+player,-1,22.5,16,Deathmatch,King,Ultimate Lifeform;
+player,-1,16,9.5,Deathmatch,King,Ultimate Lifeform;
+player,-1,16,22.5,Deathmatch,King,Ultimate Lifeform;
+player,0,9.5,16.5,Team Deathmatch,Team King;
+player,0,9.5,15.5,Team Deathmatch,Team King;
+player,0,12.5,17.5,Team Deathmatch,Team King;
+player,0,12.5,14.5,Team Deathmatch,Team King;
+player,1,22.5,16.5,Team Deathmatch,Team King;
+player,1,22.5,15.5,Team Deathmatch,Team King;
+player,1,19.5,17.5,Team Deathmatch,Team King;
+player,1,19.5,14.5,Team Deathmatch,Team King;
+hill,2,16,9,King,Team King;
 hill,2,9,16,King;
 hill,2,23,16,King|
 multi.box;multi.default,multi.shadow,multi.post_msaa;multi/default.wav

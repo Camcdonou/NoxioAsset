@@ -3,15 +3,10 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/home/inferno/dev/NoxioAsset/src/noxiomapper/js/app/editor/display.js</file>
-            <file>file:/home/inferno/dev/NoxioAsset/asset/shader/tin_grid.frag</file>
-            <file>file:/home/inferno/dev/NoxioAsset/src/noxiomapper/js/app/editor/map.js</file>
-            <file>file:/home/inferno/dev/NoxioAsset/src/noxiomapper/js/app/editor/editor.js</file>
-            <file>file:/home/inferno/dev/NoxioAsset/src/noxiomapper/js/app/editor/display/grid.js</file>
+            <file>file:/home/inferno/dev/NoxioAsset/asset/shader/tin.vert</file>
+            <file>file:/home/inferno/dev/NoxioAsset/asset/shader/hill.vert</file>
             <file>file:/home/inferno/dev/NoxioAsset/asset/shader/tin.frag</file>
-            <file>file:/home/inferno/dev/NoxioAsset/src/noxiomapper/js/app/editor/file.js</file>
-            <file>file:/home/inferno/dev/NoxioAsset/src/noxiomapper/css/app.css</file>
-            <file>file:/home/inferno/dev/NoxioAsset/src/noxiomapper/js/app/editor/menu/tool-tiles.js</file>
+            <file>file:/home/inferno/dev/NoxioAsset/asset/shader/hill.frag</file>
         </group>
     </open-files>
 </project-private>

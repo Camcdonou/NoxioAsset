@@ -1,5 +1,6 @@
 precision mediump float;
 #define PI 3.1415926535897932384626433832795
+#define qPI 3.1415926535897932384626433832795*.25
 
 /* Texture Samples */
 uniform sampler2D texture0;      // Diffuse + Mask
@@ -13,6 +14,7 @@ uniform sampler2D texture5;      // Shadowmap Depth
 uniform int  frame;
 varying vec3 vPos;
 varying vec3 vUV;
+varying vec2 wUV;
 varying vec3 vNormal;
 varying vec3 vLightPos;
 
@@ -94,14 +96,14 @@ void main(void) {
   /* Texture Samples */
   float ff = float(frame);
   vec2  gt = vec2(ff*0.00147, .5);
-  vec3  texDiffuse = texture2D(texture0, vUV.st*6.).rgb;
-  vec3  texNormal  = texture2D(texture1, vUV.st*6.).rgb;
-  float texMask    = texture2D(texture0, vUV.st*6.).a;
-  float texSpec    = texture2D(texture4, vUV.st*6.).y;
-  float multiR     = texture2D(texture3, (vUV.st+vec2(ff*0.00113, ff*0.00097))).r;
-  float multiG     = texture2D(texture3, (vUV.st+vec2(-ff*0.00013, ff*0.00267))).g;
-  float multiB     = texture2D(texture3, (vUV.st+vec2(ff*0.00211, -ff*0.00143))).b;
-  float multiA     = texture2D(texture3, (vUV.st+vec2(-ff*0.00171, -ff*0.00123))*-1.).r; /* Yeah I know... remind me to add an A channel to it */
+  vec3  texDiffuse = texture2D(texture0, wUV.st*6.).rgb;
+  vec3  texNormal  = texture2D(texture1, wUV.st*6.).rgb;
+  float texMask    = texture2D(texture0, wUV.st*6.).a;
+  float texSpec    = texture2D(texture4, wUV.st*6.).y;
+  float multiR     = texture2D(texture3, (wUV.st+vec2(ff*0.00113, ff*0.00097))).r;
+  float multiG     = texture2D(texture3, (wUV.st+vec2(-ff*0.00013, ff*0.00267))).g;
+  float multiB     = texture2D(texture3, (wUV.st+vec2(ff*0.00211, -ff*0.00143))).b;
+  float multiA     = texture2D(texture3, (wUV.st+vec2(-ff*0.00171, -ff*0.00123))*-1.).r; /* Yeah I know... remind me to add an A channel to it */
   vec3  texGlowA   = texture2D(texture2, gt).rgb;
   vec3  texGlowB   = texture2D(texture2, gt+vec2(.5, 0.)).rgb;
 
@@ -111,7 +113,7 @@ void main(void) {
   vec3 glow = mix(texGlowA, (texGlowB+vec3(.15))*((sin(ff*.0127)*.25)+1.5), max(0., plasGlow));
 
   /* Normal */
-  vec3 normal = rotate(vNormal, normalize(texNormal-vec3(.5))-vec3(0.,0.,1.)); // Rotate face normal by ((normal texture - center offset) - up)
+  vec3 normal = normalize(rotate(vNormal, (((texNormal-vec3(.5))*2.)-vec3(0.,0.,1.))*qPI)); // Rotate face normal by ((normal texture - center offset) - up)
 
   /* Specular */
   vec3 specDir  = normalize(vPos-(-eyeCenter));
