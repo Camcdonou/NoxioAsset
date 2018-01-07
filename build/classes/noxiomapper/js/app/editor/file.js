@@ -75,13 +75,19 @@ File.prototype.parse = function(raw) {
     }
     for(var i=0;i<map.bounds[1];i++) {
       for(var j=0;j<map.bounds[0];j++) {
-       map.map[map.bounds[1]-i-1][j] = parseInt(m[k++]); //Read map y backwards because GL renders from bottom not top
+       map.map[map.bounds[1]-i-1][j] = {ind: parseInt(m[k++]), rot: 0}; //Read map y backwards because GL renders from bottom not top
+      }
+    }
+    for(var i=0;i<map.bounds[1];i++) {
+      for(var j=0;j<map.bounds[0];j++) {
+       map.map[map.bounds[1]-i-1][j].rot = parseInt(m[k++]);            //Read map y backwards because GL renders from bottom not top
       }
     }
     
     /* Field#4 - Doodad Pallete */
     var dp = fields[4].split(";");
     map.doodadPallete = [];
+    if(dp[0].length < 1) { dp = []; }
     for(var i=0;i<dp.length;i++) {
       var d = dp[i].split(",");
       map.doodadPallete.push({model: d[0], material: d[1]});
@@ -89,16 +95,18 @@ File.prototype.parse = function(raw) {
     
     /* Field#5 - Doodads */
     var dds = fields[5].split(";");
+    if(dds[0].length < 1) { dds = []; }
     map.doodads = [];
     for(var i=0;i<dds.length;i++) {
       var dd = dds[i].split(",");
-      map.doodads.push({doodad: parseInt(dd[0]), pos: {x: parseFloat(dd[1]), y: parseFloat(dd[2])}, rot: parseFloat(dd[3])});
+      map.doodads.push({doodad: parseInt(dd[0]), pos: {x: parseFloat(dd[1]), y: parseFloat(dd[2]), z: parseFloat(dd[3])}, rot: parseFloat(dd[4]), scale: parseFloat(dd[5])});
     }
     
     map.collision = {floor: [], wall: []};
     
     /* Field#6 - Floor Collision */
     var cf = fields[6].split(";");
+    if(cf[0].length < 1) { cf = []; }
     for(var i=0;i<cf.length;i++) {
       var c = cf[i].split(",");
       var s = [];
@@ -110,6 +118,7 @@ File.prototype.parse = function(raw) {
     
     /* Field#7 - Wall Collision */
     var cw = fields[7].split(";");
+    if(cw[0].length < 1) { cw = []; }
     for(var i=0;i<cw.length;i++) {
       var c = cw[i].split(",");
       var s = [];
@@ -121,12 +130,15 @@ File.prototype.parse = function(raw) {
     
     /* Field#8 - Spawns */
     var sps = fields[8].split(";");
+    if(sps[0].length < 1) { sps = []; }
     map.spawns = [];
     for(var i=0;i<sps.length;i++) {
       var sp = sps[i].split(",");
       map.spawns.push({type: sp[0], team: parseInt(sp[1]), pos: {x: parseFloat(sp[2]), y: parseFloat(sp[3])}, mode: sp.splice(4,sp.length-4)});
     }
     
+    /* Field#9 - Cache */
+    map.cache = fields[9];
   }
   catch(ex) {
     /* main.menu.file.error(ex); */

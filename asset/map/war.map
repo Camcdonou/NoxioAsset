@@ -126,7 +126,7 @@ map.tin.pillarLow,map.tin.metal_rough|
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0|
 multi.box,multi.default;
-map.tin.orb,multi.default;
+map.tin.orb,map.tin.orb;
 map.tin.arrow,map.tin.light;
 map.tin.stand,map.tin.light;
 map.tin.light,map.tin.light;

@@ -10,12 +10,12 @@ function Grid(gl, size) {
   };
   
   var j = 0;
-  for(var i=0;i<size.x;i++) {
-    data.vertices.push(...[i, 0.0, i, size.x]);
+  for(var i=1;i<size.x;i++) {
+    data.vertices.push(...[i, 0.0, i, size.y]);
     data.indices.push(...[j++,j++]);
   }
-  for(var i=0;i<size.y;i++) {
-    data.vertices.push(...[0.0, i, size.y, i]);
+  for(var i=1;i<size.y;i++) {
+    data.vertices.push(...[0.0, i, size.x, i]);
     data.indices.push(...[j++,j++]);
   }
   

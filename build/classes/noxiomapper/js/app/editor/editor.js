@@ -74,7 +74,7 @@ NoxioEditor.prototype.step = function() {
   else {
     this.hover = {x: parseInt(Math.floor(result.intersection.x+0.5)), y: parseInt(Math.floor(result.intersection.y+0.5))}; // Tiles are centered so we offset
     this.cursor = util.vec2.snap({x: result.intersection.x+0.5, y: result.intersection.y+0.5}, this.settings.snap);        // Actual point
-    if(this.tool) { this.tool.handleMouse(this.input.mouse, {x: this.cursor.x, y: this.cursor.y}); }
+    if(this.tool) { this.tool.handleMouse(this.input.mouse, this.settings.cursor===0?{x: this.hover.x, y: this.hover.y}:{x: this.cursor.x, y: this.cursor.y}); }
   }
   
   /* Camera */
@@ -123,8 +123,7 @@ NoxioEditor.prototype.compile = function() {
     data += this.map.gametypes[i] + (i+1<this.map.gametypes.length?",":"");
   }
   data += "|\n";
-  data += "undefined,undefined;\n";
-  for(var i=1;i<this.map.pallete.length;i++) {
+  for(var i=0;i<this.map.pallete.length;i++) {
     data += this.map.pallete[i].model.name + "," + this.map.pallete[i].material.name + (i+1<this.map.pallete.length?";\n":"");
   }
   data += "|\n";
@@ -132,18 +131,24 @@ NoxioEditor.prototype.compile = function() {
   data += "|\n";
   for(var i=0;i<this.map.size.y;i++) {
     for(var j=0;j<this.map.size.x;j++) {
-      data += this.map.data[this.map.size.y-1-i][j] + (i+1<this.map.size.y||j+1<this.map.size.x?",":"");
+      data += this.map.data[this.map.size.y-1-i][j].ind + ",";
     }
-    data += (i+1<this.map.size.y?"\n":"");;
+    data += (i+1<this.map.size.y?"\n":"");
+  }
+  for(var i=0;i<this.map.size.y;i++) {
+    for(var j=0;j<this.map.size.x;j++) {
+      data += this.map.data[this.map.size.y-1-i][j].rot + (i+1<this.map.size.y||j+1<this.map.size.x?",":"");
+    }
+    data += (i+1<this.map.size.y?"\n":"");
   }
   data += "|\n";
-//  for(var i=0;i<this.map.doodadPallete.length;i++) {
-//    data += this.map.doodadPallete[i].model.name + "," + this.map.doodadPallete[i].material.name + (i+1<this.map.doodadPallete.length?";\n":"");
-//  }
+  for(var i=0;i<this.map.doodadPallete.length;i++) {
+    data += this.map.doodadPallete[i].model.name + "," + this.map.doodadPallete[i].material.name + (i+1<this.map.doodadPallete.length?";\n":"");
+  }
   data += "|\n";
-//  for(var i=0;i<this.map.doodads.length;i++) {
-//    data += this.map.doodads[i].doodad + "," + this.map.doodads[i].pos.x + "," + this.map.doodads[i].pos.y + "," + this.map.doodads[i].rot + (i+1<this.map.doodads.length?";\n":"");
-//  }   // @TODO: doodads are like... completely unsupported. the field is reserved in the map file spec and they can be loaded but the implementation is not there...
+  for(var i=0;i<this.map.doodads.length;i++) {
+    data += this.map.doodads[i].doodad + "," + this.map.doodads[i].pos.x + "," + this.map.doodads[i].pos.y + "," + this.map.doodads[i].pos.z + "," + this.map.doodads[i].rot + "," + this.map.doodads[i].scale + (i+1<this.map.doodads.length?";\n":"");
+  }
   data += "|\n";
   var f = this.map.collision.floor;
   for(var i=0;i<f.length;i++) {
@@ -169,6 +174,7 @@ NoxioEditor.prototype.compile = function() {
     data += (i+1<this.map.spawns.length?";\n":"");
   }
   data += "|\n";
+  data += this.map.cache;
   return data;
 };
 

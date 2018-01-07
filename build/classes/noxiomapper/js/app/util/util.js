@@ -1,6 +1,7 @@
 "use strict";
 /* global main */
 /* global mat4 */
+/* global vec4 */
 /* global GLU */
 
 /* Various utility/math functions */
@@ -9,9 +10,10 @@ var util = {
   vec3 : {},
   vec4 : {},
   quat : {},
+  line2: {},
   matrix: {},
   intersection: {},
-  text : {},
+  font : {},
   time: {}
 };
 
@@ -20,6 +22,14 @@ var util = {
 
 util.vec2.create = function() {
   return {x: 0.0, y: 0.0};
+};
+
+util.vec2.make = function(x, y) {
+  return {x: x, y: y};
+};
+
+util.vec2.copy = function(a) {
+  return {x: a.x, y: a.y};
 };
 
 /* Takes a string of <float x>,<float y> and makes an object out of it */
@@ -54,7 +64,7 @@ util.vec2.magnitude = function(a) {
 
 util.vec2.normalize = function(a) {
   var mag = util.vec2.magnitude(a);
-  return {x: a.x/mag, y: a.y/mag};
+  return mag !== 0.0 ? {x: a.x/mag, y: a.y/mag} : {x: 0.0, y: 1.0};
 };
 
 util.vec2.distance = function(a, b) {
@@ -74,6 +84,14 @@ util.vec2.lerp = function(a, b, i) {
   return util.vec2.add(util.vec2.scale(a, 1.0-i), util.vec2.scale(b, i));
 };
 
+/* Find angle between vectors a and b */
+util.vec2.angle = function(a, b) {
+  var dot = util.vec2.dot(a, b);
+  var A = Math.sqrt((a.x*a.x)+(a.y*a.y));
+  var B = Math.sqrt((b.x*b.x)+(b.y*b.y));
+  return Math.acos(dot/(A*B));
+};
+
 util.vec2.average = function(ary) {
   var c = util.vec2.create();
   for(var i=0;i<ary.length;i++) {
@@ -85,6 +103,10 @@ util.vec2.average = function(ary) {
 util.vec2.snap = function(a, g) {
   if(g === 0) { return a; }
   return {x: (Math.floor((a.x+g*0.5)*(1.0/g))*g), y: (Math.floor((a.y+g*0.5)*(1.0/g))*g)};
+};
+
+util.vec2.equals = function(a, b) {
+  return a.x === b.x && a.y === b.y;
 };
 
 util.vec2.toVec3 = function(a, z) {
@@ -103,6 +125,14 @@ util.vec3.create = function() {
   return {x: 0.0, y: 0.0, z: 0.0};
 };
 
+util.vec3.make = function(x, y, z) {
+  return {x: x, y: y, z: z};
+};
+
+util.vec3.copy = function(a) {
+  return {x: a.x, y: a.y, z: a.z};
+};
+
 util.vec3.random = function() {
   return util.vec3.normalize({x: (Math.random()*2.0)-1.0, y: (Math.random()*2.0)-1.0, z: (Math.random()*2.0)-1.0});
 };
@@ -113,6 +143,10 @@ util.vec3.add = function(a, b) {
 
 util.vec3.subtract = function(a, b) {
   return {x: a.x - b.x, y: a.y - b.y, z: a.z - b.z};
+};
+
+util.vec3.multiply = function(a, b) {
+  return {x: a.x*b.x, y: a.y*b.y, z: a.z*b.z};
 };
 
 util.vec3.scale = function(a, b) {
@@ -145,6 +179,33 @@ util.vec3.lerp = function(a, b, i) {
   return util.vec3.add(util.vec3.scale(a, 1.0-i), util.vec3.scale(b, i));
 };
 
+util.vec3.rotate = function(a, b) {
+  var c = util.vec3.rotateX(a, b.x);
+  c = util.vec3.rotateY(c, b.y);
+  c = util.vec3.rotateZ(c, b.z);
+  return c;
+};
+
+util.vec3.rotateX = function(a, r) {
+    var cosDegrees = Math.cos(r);
+    var sinDegrees = Math.sin(r);
+
+    var y = (a.y * cosDegrees) + (a.z * sinDegrees);
+    var z = (a.y * -sinDegrees) + (a.z * cosDegrees);
+
+    return {x: a.x, y: y, z: z};
+};
+
+util.vec3.rotateY = function(a, r) {
+    var cosDegrees = Math.cos(r);
+    var sinDegrees = Math.sin(r);
+
+    var x = (a.x * cosDegrees) + (a.z * sinDegrees);
+    var z = (a.x * -sinDegrees) + (a.z * cosDegrees);
+
+    return {x: x, y: a.y, z: z};
+};
+
 util.vec3.rotateZ = function(a, r) {
     var cosDegrees = Math.cos(r);
     var sinDegrees = Math.sin(r);
@@ -175,6 +236,10 @@ util.vec3.toVec4 = function(a, w) {
   return {x: a.x, y: a.y, z: a.z, w: w};
 };
 
+util.vec3.toVec2 = function(a) {
+  return {x: a.x, y: a.y};
+};
+
 util.vec3.toArray = function(a) {
   return [a.x, a.y, a.z];
 };
@@ -186,10 +251,21 @@ util.vec4.create = function() {
   return {x: 0.0, y: 0.0, z: 0.0, w: 1.0};
 };
 
+util.vec4.make = function(x, y, z, w) {
+  return {x: x, y: y, z: z, w: w};
+};
+
+util.vec4.copy = function(a) {
+  return {x: a.x, y: a.y, z: a.z, w: a.w};
+};
+
+util.vec4.multiply = function(a, b) {
+  return {x: a.x*b.x, y: a.y*b.y, z: a.z*b.z, w: a.w*b.w};
+};
+
 util.vec4.toArray = function(a) {
   return [a.x, a.y, a.z, a.w];
 };
-
 
 /* === Quaternion ========================================================================= */
 /* ======================================================================================== */
@@ -237,6 +313,13 @@ util.quat.toEuler = function(q1) {
 		return {x: bank, y: heading, z: attitude};
 };
 
+/* === Line2 =============================================================================== */
+/* ======================================================================================== */
+
+util.line2.normal = function(A) {
+  return util.vec2.normalize({x: A.b.y-A.a.y, y: -1*(A.b.x-A.a.x)});
+};
+
 /* === Matrix ============================================================================= */
 /* ======================================================================================== */
 
@@ -258,26 +341,61 @@ util.matrix.unprojection = function(window, camera, cursor, depth) {
     MV, PROJMATRIX,
     VIEWPORT, modelPointArrayResults);
     
-  if(!success) { return {x: 0.0, y: 0.0, z: 0.0}; /* @FIXME error!*/ }
+  if(!success) { return {x: 0.0, y: 0.0, z: 0.0}; }
   return {x: modelPointArrayResults[0], y: modelPointArrayResults[1], z: modelPointArrayResults[2]};
 };
 
+util.matrix.projection = function(window, camera, coord) { 
+  var VIEWPORT = [0, 0, window.width, window.height];
+  var PROJMATRIX = mat4.create(); mat4.perspective(PROJMATRIX, camera.fov, window.width/window.height, camera.near, camera.far); // Perspective
+  var MOVEMATRIX = mat4.create();
+    mat4.translate(MOVEMATRIX, MOVEMATRIX, [0.0, 0.0, -camera.zoom]);
+    mat4.rotate(MOVEMATRIX, MOVEMATRIX, camera.rot.x, [1.0, 0.0, 0.0]);
+    mat4.rotate(MOVEMATRIX, MOVEMATRIX, camera.rot.y, [0.0, 1.0, 0.0]);
+    mat4.rotate(MOVEMATRIX, MOVEMATRIX, camera.rot.z, [0.0, 0.0, 1.0]);
+    mat4.translate(MOVEMATRIX, MOVEMATRIX, [camera.pos.x, camera.pos.y, camera.pos.z]);
+  var VIEWMATRIX = mat4.create();
+  var MV = mat4.create(); mat4.multiply(MV, VIEWMATRIX, MOVEMATRIX);
+  var MVP = mat4.create(); mat4.multiply(MVP, PROJMATRIX, MV);
+  
+  var COORDINATE = vec4.create(); vec4.set(COORDINATE, coord.x, coord.y, coord.z, 1.0);
+  var PROJECTION = vec4.create(); mat4.multiply(PROJECTION, MVP, COORDINATE);
+  
+  return {x: PROJECTION[0]/PROJECTION[3], y: PROJECTION[1]/PROJECTION[3]};
+};
+
 /* Vec2[x] poly, float distance */
+/* Expands a polygon by it's vertex normals. */
 util.matrix.expandPolygon = function(poly, d) {
-  /* @FIXME doing this ghetto style for now. Redo it correctly with normals later. */
   var c = util.vec2.average(poly);
   var expoly = [];
   for(var i=0;i<poly.length;i++) {
-    var pc = util.vec2.subtract(poly[i], c);           // Point moved so center is 0,0
-    var n = util.vec2.normalize(pc);                   // Normal to expand on
-    var ex = util.vec2.add(pc, util.vec2.scale(n, d)); // Expand point by d
-    expoly.push(util.vec2.add(ex, c));                // Move it back to orignal position
+    var a = i<1 ? poly[poly.length-1] : poly[i-1];
+    var b = poly[i];
+    var c = i<poly.length-1 ? poly[i+1] : poly[0];
+    
+    var na = util.vec2.normalize(util.vec2.subtract(b, a));
+    var nb = util.vec2.normalize(util.vec2.subtract(b, c));
+    
+    var n = util.vec2.normalize(util.vec2.add(na, nb));         // Normal to expand on
+    
+    var ex = util.vec2.add(b, util.vec2.scale(n, d));           // Expand point by d
+    expoly.push(ex);
   }
   return expoly;
 };
 
 /* === Intersection ======================================================================= */
 /* ======================================================================================== */
+
+/* Vec2 p, Vec2 a, Vec2 b */
+/* a is the starting corner, b is the size of the rectangle */
+util.intersection.pointRectangle = function(p, a, b) {
+  return a.x <= p.x &&
+         a.x+b.x > p.x &&
+         a.y <= p.y &&
+         a.y+b.y > p.y;
+};
 
 /* Line l {a: <startpoint vec3>, b: <endpoint vec3>} */
 /* Plane pl {a: <p1 vec3>, b: <p2 vec3>, c: <p3 vec3>, n: <normal vec3>} */
@@ -289,16 +407,32 @@ util.intersection.linePlane = function(l, pl) {
   var p = {x: l.a.x + (dp*v.x), y: l.a.y + (dp*v.y), z: l.a.z + (dp*v.z)};
   // Make sure we are not getting a collision in the inverse direction
   if(util.vec3.distance(v, pl.n) >= util.vec3.distance(v, util.vec3.inverse(pl.n))) {
-      var ad = util.vec3.distance(l.a, p);
       var iv = util.vec3.inverse(v);
       dp = util.vec3.dot(pl.n, iv);
-      var r = util.vec3.scale(util.vec3.normalize(util.vec3.subtract(util.vec3.scale(pl.n, 2*dp), iv)), util.vec3.distance(p, l.b));
-      return {intersection: p, reflection: r, plane: pl, distance: ad}; /* @FIXME might be generating more data than needed for some stuff. optmize. */
+      return {intersection: p};
   }
   return undefined;
 };
 
-/* Vec2 p, Vec2[x] poly */
+/* Generates some extra data about the collision */
+util.intersection.linePlaneVerbose = function(l, pl) {
+  // Does the line intersect the plane?
+  var b = util.vec3.subtract(l.b, l.a);
+  var v = util.vec3.normalize(b);
+  var dp = util.vec3.dot(pl.n, util.vec3.subtract(pl.c, l.a)) / util.vec3.dot(pl.n, v);
+  var p = {x: l.a.x + (dp*v.x), y: l.a.y + (dp*v.y), z: l.a.z + (dp*v.z)};
+  // Make sure we are not getting a collision in the inverse direction
+  if(util.vec3.distance(v, pl.n) >= util.vec3.distance(v, util.vec3.inverse(pl.n))) {
+      var ad = util.vec3.distance(l.a, p);
+      var iv = util.vec3.inverse(v);
+      dp = util.vec3.dot(pl.n, iv);
+      var r = util.vec3.scale(util.vec3.normalize(util.vec3.subtract(util.vec3.scale(pl.n, 2*dp), iv)), util.vec3.distance(p, l.b));
+      return {intersection: p, reflection: r, plane: pl, distance: ad};
+  }
+  return undefined;
+};
+
+/* Vec2 p, Vec2[] poly */
 util.intersection.pointPoly = function(p, poly) {
   var i = 0;
   var j = 0;
@@ -312,18 +446,108 @@ util.intersection.pointPoly = function(p, poly) {
   return c;
 };
 
-/* === Text =============================================================================== */
-/* ======================================================================================== */
+/* Line2 A, Line2 B */
+util.intersection.lineLine = function(A, B) {
+  var s1_x, s1_y, s2_x, s2_y;
+  var i_x, i_y;
+  s1_x = A.b.x - A.a.x; s1_y = A.b.y - A.a.y;
+  s2_x = B.b.x - B.a.x; s2_y = B.b.y - B.a.y;
 
-/* Used for measuring text before drawing in OpenGL. */
-util.text.lengthOnScreen = function(text, fontSize) {
-  return (text.length * 0.9)*fontSize;
+  var s, t;
+  s = (-s1_y * (A.a.x - B.a.x) + s1_x * (A.a.y - B.a.y)) / (-s2_x * s1_y + s1_x * s2_y);
+  t = ( s2_x * (A.a.y - B.a.y) - s2_y * (A.a.x - B.a.x)) / (-s2_x * s1_y + s1_x * s2_y);
+
+  if (s >= 0 && s <= 1 && t >= 0 && t <= 1)
+  {
+      // Collision detected
+      i_x = A.a.x + (t * s1_x);
+      i_y = A.a.y + (t * s1_y);
+      var intersection = {x: i_x, y: i_y};
+      //var normal = util.vec2.normalize(util.vec2.subtract(intersection, A.a));
+      var normal = util.line2.normal(B);
+      return {intersection: intersection, normal: normal, distance: util.vec2.distance(intersection, A.a)};
+  }
+
+  return undefined; // No collision
 };
 
+/* Vec2 P, Line2 L, float r */
+util.intersection.lineCircle = function(P, L, r) {
+  var nearest = util.intersection.lineNearestPoint(P, L);
+  if(util.vec2.equals(nearest, L.a)) {
+    var dir = util.vec2.subtract(P, L.a);
+    var dist = util.vec2.magnitude(dir);
+    if(dist >= r) { return undefined; }
+    var norm = util.vec2.normalize(dir);
+    return {intersection: L.a, normal: norm, dist};
+  }
+  else if(util.vec2.equals(nearest, L.b)) {
+    var dir = util.vec2.subtract(P, L.b);
+    var dist = util.vec2.magnitude(dir);
+    if(dist >= r) { return undefined; }
+    var norm = util.vec2.normalize(dir);
+    return {intersection: L.b, normal: norm, distance: dist};
+  }
+  else {
+    var dir = util.vec2.subtract(P, nearest);
+    var dist = util.vec2.magnitude(dir);
+    if(dist >= r) { return undefined; }
+    var norm = util.vec2.normalize(dir);
+    return {intersection: nearest, normal: norm, distance: dist};
+  }
+};
+
+/* Line2 L, Polygon G, float r */
+util.intersection.polygonLine = function(L, G) {
+  var hits = [];
+  for(var i=0;i<G.v.length;i++) {
+    var L2 = {a: G.v[i], b: G.v[i+1<G.v.length?i+1:0]};
+    var inst = util.intersection.lineLine(L, L2);
+    if(inst) { hits.push(inst); }
+  }
+  if(hits.length < 1) { return undefined; }
+  var nearest = hits[0];
+  for(var i=1;i<hits.length;i++) {
+    if(hits[i].distance < nearest.distance) {
+      nearest = hits[i];
+    }
+  }
+  return nearest;
+};
+
+/* Vec2 P, Polygon G, float r */
+util.intersection.polygonCircle = function(P, G, r) {
+  var hits = [];
+  for(var i=0;i<G.v.length;i++) {
+    var L = {a: G.v[i], b: G.v[i+1<G.v.length?i+1:0]};
+    var inst = util.intersection.lineCircle(P, L, r);
+    if(inst) { hits.push(inst); }
+  }
+  if(hits.length < 1) { return undefined; }
+  var nearest = hits[0];
+  for(var i=1;i<hits.length;i++) {
+    if(hits[i].distance < nearest.distance) {
+      nearest = hits[i];
+    }
+  }
+  return nearest;
+};
+
+/* Vec2 P, Line2 L */
+util.intersection.lineNearestPoint = function(P, L) {
+  var v = util.vec2.subtract(L.b, L.a);
+  var w = util.vec2.subtract(P, L.a);
+  var c1 = util.vec2.dot(w, v);
+  if ( c1 <= 0 ) { return L.a; }
+  var c2 = util.vec2.dot(v, v);
+  if ( c2 <= c1 ) { return L.b; }
+  var b = c1 / c2;
+  return util.vec2.add(L.a, util.vec2.scale(v, b));
+};
 
 /* === Time =============================================================================== */
 /* ======================================================================================== */
 
 util.time.now = function() {
-  return new Date().getTime();
+  return Date.now();
 };
