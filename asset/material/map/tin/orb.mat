@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=orb
+shadow=false
+texture0=multi/multi_dif
