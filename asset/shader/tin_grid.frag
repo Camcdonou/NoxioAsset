@@ -110,7 +110,7 @@ void main(void) {
   float sum = multiR + multiG + multiB + multiA;
   float plasGlow = pow(1.-(sin(sum*PI)*(1.-sin(sum*(PI/2.))*1.-sin(sum*(PI/3.)))), 16.);
   
-  vec3 glow = mix(texGlowA, (texGlowB+vec3(.15))*((sin(ff*.0127)*.25)+1.5), max(0., plasGlow));
+  vec3 glow = mix(texGlowA, (texGlowB+vec3(.15))*((sin(ff*.0127)*.25)+1.5), min(max(0.0001, plasGlow), 1.));
 
   /* Normal */
   vec3 normal = normalize(rotate(vNormal, (((texNormal-vec3(.5))*2.)-vec3(0.,0.,1.))*qPI)); // Rotate face normal by ((normal texture - center offset) - up)

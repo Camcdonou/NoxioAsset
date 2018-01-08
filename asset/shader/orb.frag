@@ -24,7 +24,7 @@ void main(void) {
   float plasGlow = pow(1.-(sin(sum*PI)*(1.-sin(sum*(PI/2.))*1.-sin(sum*(PI/3.)))), 16.);
 
   vec4 colorA = vec4(0.0, 0.0, 0.0, 1.0);
-  vec4 colorB = vec4(1.0, 1.0, 1.0, 1.0 + min(1., max(0., plasGlow)));
+  vec4 colorB = vec4(1.0, 1.0, 1.0, 1.0 + min(1., max(0.0001, plasGlow)));
   vec4 colorC = vec4(1.0, 1.0, 1.0, 0.0);
 
   float scalarA;
