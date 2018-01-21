@@ -11,19 +11,11 @@ uniform float dAngle;
 
 uniform vec4 color;
 
-mat3 rotateZ(float rad) {
-    float c = cos(rad);
-    float s = sin(rad);
-    return mat3(
-        c, s, 0.0,
-        -s, c, 0.0,
-        0.0, 0.0, 1.0
-    );
-}
+## IMPORT rotateZ
 
 void main(void) {
   vec3 rPos = dPos-vPos;
-  rPos = rotateZ(dAngle) * rPos;
+  rPos = rotateZ(rPos, -dAngle);
   vec3 dUVW = (rPos+vec3(0.5/dSize))*dSize;
 
   vec4 tex=vec4(texture2D(texture0, dUVW.st));

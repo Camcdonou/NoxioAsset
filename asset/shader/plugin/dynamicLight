@@ -1,0 +1,15 @@
+const int pMaxLights = 32;    // Stop drawing lights after this #
+vec3 dynamicLight() {
+  vec3 pLight = vec3(0.);
+  for(int i=0;i<pMaxLights;i++) {
+    if(!(i<pLightLength)) { break; }
+
+    vec3 mag = (pLightPos[i]) - vPos;
+    float dist = sqrt((mag.x*mag.x) + (mag.y*mag.y) + (mag.z*mag.z));
+
+    if(dist < pLightRadius[i]) {
+      pLight += pLightColor[i]*(1.-(dist/pLightRadius[i]));
+    }
+  }
+  return pLight;
+}

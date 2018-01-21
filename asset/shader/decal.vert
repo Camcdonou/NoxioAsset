@@ -1,4 +1,5 @@
 precision mediump float;
+#define PI 3.1415926535897932384626433832795
 
 attribute vec3 position;
 attribute vec3 texcoord;
@@ -17,31 +18,25 @@ uniform float rotation;
 uniform float scale;
 
 varying vec3 vPos;
-varying vec3 vUV;
 varying vec3 vNormal;
 varying vec3 vLightPos;
 
-vec3 rotateZ(vec3 a, float r) {
-    float cosDegrees = cos(r);
-    float sinDegrees = sin(r);
-
-    float x = (a.x * cosDegrees) + (a.y * sinDegrees);
-    float y = (a.x * -sinDegrees) + (a.y * cosDegrees);
-
-    return vec3(x, y, a.z);
-}
+## IMPORT rotateZ
 
 void main(void) {
+  /* Position */
   vPos = (rotateZ(position, rotation)*scale)+transform;
-  vec4 cPos = vec4(vPos, 1.0);
+  vec4 cPos = vec4(vPos, 1.);
+
+  /* Shadow & Light */
   vec4 lightPos = Lmatrix*Omatrix*cPos;
-
   lightPos=PmatrixLight*lightPos;
-
   vec3 lightPosDNC=lightPos.xyz/lightPos.w;
+  vLightPos=vec3(.5)+lightPosDNC*.5;
 
-  vLightPos=vec3(0.5,0.5,0.5)+lightPosDNC*0.5;
-  vNormal=rotateZ(normal, rotation);
-  vUV=texcoord;
+  /* Geom Normal */
+  vNormal=normalize(rotateZ(normal, rotation));
+
+  /* Final */
   gl_Position = Pmatrix*Vmatrix*Mmatrix*cPos;
 }

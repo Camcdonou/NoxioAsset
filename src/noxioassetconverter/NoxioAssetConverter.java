@@ -224,18 +224,19 @@ public class NoxioAssetConverter {
     
     System.out.print("Found " + files.length + " files at " + path + "\n");
     
+    List<PluginData> plugs = convertPlugins(path + "plugin");
     List<ShaderData> verts = new ArrayList();
     List<ShaderData> frags = new ArrayList();
     
     for(int i=0;i<files.length;i++) {
       if(files[i].isFile() && files[i].getName().substring(files[i].getName().length()-5).equalsIgnoreCase(".vert")) { //Lol
         System.out.print("Reading " + files[i].getName() + "...");
-        verts.add(readShader(files[i]));
+        verts.add(readShader(files[i], plugs));
         System.out.print(" Done!\n");
       }
       if(files[i].isFile() && files[i].getName().substring(files[i].getName().length()-5).equalsIgnoreCase(".frag")) { //Lol
         System.out.print("Reading " + files[i].getName() + "...");
-        frags.add(readShader(files[i]));
+        frags.add(readShader(files[i], plugs));
         System.out.print(" Done!\n");
       }
     }
@@ -294,8 +295,28 @@ public class NoxioAssetConverter {
     System.out.println("Done!\n");
     fis.close();
   }
+  
+  private static List<PluginData> convertPlugins(final String path) throws IOException {
+    File folder = new File(path);
+    if(!folder.isDirectory()) { System.out.print("'" + path + "' is not a folder."); throw new IOException("Invalid path: " + path); }
+    File[] files = folder.listFiles();
     
-  private static ShaderData readShader(final File file) throws IOException {
+    System.out.print("Found " + files.length + " files at " + path + "\n");
+    
+    final List<PluginData> plugs = new ArrayList();
+    for(int i=0;i<files.length;i++) {
+      final List<String> lines = Files.readAllLines(files[i].toPath(), Charset.defaultCharset());
+      final StringBuilder sb = new StringBuilder();
+      for(int j=0;j<lines.size();j++) {
+        sb.append(lines.get(j)); sb.append("\\n");
+      }
+      plugs.add(new PluginData(files[i].getName(), sb.toString()));
+    }
+    
+    return plugs;
+  }
+    
+  private static ShaderData readShader(final File file, final List<PluginData> plugs) throws IOException {
     final List<String> lines = Files.readAllLines(file.toPath(), Charset.defaultCharset());
     final StringBuilder sb = new StringBuilder();
     
@@ -316,7 +337,20 @@ public class NoxioAssetConverter {
         }
       }
       
-      sb.append(lines.get(i)); sb.append("\\n"); /* @FIXME debug */
+      if(lines.get(i).trim().startsWith("## IMPORT ")) {
+        final String name = lines.get(i).trim().substring(9).trim();
+        String data = null;
+        for(int j=0;j<plugs.size();j++) {
+          if(plugs.get(j).name.equals(name)) {
+            data = plugs.get(j).data;
+          }
+        }
+        if(data == null) { throw new IOException("Invalid shader plugin: " + name); }
+        else { sb.append(data); sb.append("\\n"); }
+      }
+      else {
+        sb.append(lines.get(i)); sb.append("\\n");
+      }
     }
     return new ShaderData(file.getName().substring(0, file.getName().length()-5), sb.toString(), attributes, uniforms);
   }
@@ -394,6 +428,14 @@ public class NoxioAssetConverter {
       
       this.attributes = attributes;
       this.uniforms = uniforms;
+    }
+  }
+  
+  private static class PluginData {
+    public final String name, data;
+    public PluginData(final String name, final String data) {
+      this.name = name;
+      this.data = data;
     }
   }
   

@@ -1,0 +1,9 @@
+vec3 rotateY(vec3 a, float r) {
+    float cosDegrees = cos(r);
+    float sinDegrees = sin(r);
+
+    float x = (a.x * cosDegrees) + (a.z * sinDegrees);
+    float z = (a.x * -sinDegrees) + (a.z * cosDegrees);
+
+    return vec3(x, a.y, z);
+}

@@ -15,6 +15,7 @@ Asset.prototype.material.multi.hitbox = {};
 Asset.prototype.material.character = {};
 Asset.prototype.material.character.puff = {};
 Asset.prototype.material.character.puff.ui = {};
+Asset.prototype.material.character.puff.effect = {};
 Asset.prototype.material.character.falco = {};
 Asset.prototype.material.character.falco.ui = {};
 Asset.prototype.material.character.falco.effect = {};
@@ -40,7 +41,7 @@ Asset.prototype.material.sky = {};
 Asset.prototype.material.sky.final = {};
 Asset.prototype.material.map = {};
 Asset.prototype.material.map.tin = {};
-Asset.prototype.material.map.final = {};
+Asset.prototype.material.map.copper = {};
 
 /* Source File: targetcircle.mat */
 Asset.prototype.material.object.object.decal.targetcircle = {
@@ -56,6 +57,7 @@ Asset.prototype.material.object.flag.flag = {
   shader: "player",
   shadow: true,
   texture0: "multi/default",
+  texture1: "multi/normal",
 };
 
 /* Source File: hill.mat */
@@ -64,6 +66,7 @@ Asset.prototype.material.object.hill.hill = {
   shader: "hill",
   shadow: false,
   texture0: "multi/default",
+  texture1: "object/hill/gradient",
 };
 
 /* Source File: bomb.mat */
@@ -72,6 +75,7 @@ Asset.prototype.material.object.bomb.bomb = {
   shader: "player",
   shadow: true,
   texture0: "multi/default",
+  texture1: "multi/normal",
 };
 
 /* Source File: flag.mat */
@@ -119,7 +123,7 @@ Asset.prototype.material.multi.hitbox.hitbox = {
   name: "multi.hitbox.hitbox",
   shader: "effect",
   shadow: false,
-  texture0: "multi/default",
+  texture0: "multi/hitbox/hitbox",
 };
 
 /* Source File: post_msaa.mat */
@@ -197,6 +201,14 @@ Asset.prototype.material.character.puff.puff = {
   shadow: true,
   texture0: "multi/default",
   texture1: "multi/normal",
+};
+
+/* Source File: sleep.mat */
+Asset.prototype.material.character.puff.effect.sleep = {
+  name: "character.puff.effect.sleep",
+  shader: "particle",
+  shadow: false,
+  texture0: "character/puff/effect/z",
 };
 
 /* Source File: iconlarge.mat */
@@ -432,6 +444,14 @@ Asset.prototype.material.character.shiek.shiek = {
   texture1: "multi/normal",
 };
 
+/* Source File: explode.mat */
+Asset.prototype.material.character.shiek.effect.explode = {
+  name: "character.shiek.effect.explode",
+  shader: "particle",
+  shadow: false,
+  texture0: "character/shiek/effect/tempexplode",
+};
+
 /* Source File: shockwave.mat */
 Asset.prototype.material.character.shiek.effect.shockwave = {
   name: "character.shiek.effect.shockwave",
@@ -572,7 +592,7 @@ Asset.prototype.material.map.tin.metal_rough = {
   shader: "tin",
   shadow: true,
   texture0: "map/tin/metal_rough",
-  texture1: "map/tin/flat_normal",
+  texture1: "map/tin/metal_rough_normal",
   texture2: "map/tin/edge_color",
   texture3: "multi/multi_dif",
 };
@@ -608,6 +628,14 @@ Asset.prototype.material.map.tin.metal_dark = {
   texture3: "multi/multi_dif",
 };
 
+/* Source File: orb.mat */
+Asset.prototype.material.map.tin.orb = {
+  name: "map.tin.orb",
+  shader: "orb",
+  shadow: false,
+  texture0: "multi/multi_dif",
+};
+
 /* Source File: metal_light.mat */
 Asset.prototype.material.map.tin.metal_light = {
   name: "map.tin.metal_light",
@@ -619,38 +647,60 @@ Asset.prototype.material.map.tin.metal_light = {
   texture3: "multi/multi_dif",
 };
 
-/* Source File: grid.mat */
-Asset.prototype.material.map.final.grid = {
-  name: "map.final.grid",
-  shader: "final_grid",
+/* Source File: metal_rough.mat */
+Asset.prototype.material.map.copper.metal_rough = {
+  name: "map.copper.metal_rough",
+  shader: "copperWall",
+  shadow: true,
+  texture0: "map/copper/metal_rough",
+  texture1: "map/copper/cross_normal",
+  texture2: "map/copper/edge_color",
+  texture3: "multi/multi_dif",
+};
+
+/* Source File: field.mat */
+Asset.prototype.material.map.copper.field = {
+  name: "map.copper.field",
+  shader: "glow",
   shadow: false,
-  texture0: "map/final/grid",
+  texture0: "map/copper/light",
 };
 
-/* Source File: ceiling.mat */
-Asset.prototype.material.map.final.ceiling = {
-  name: "map.final.ceiling",
-  shader: "final",
+/* Source File: light.mat */
+Asset.prototype.material.map.copper.light = {
+  name: "map.copper.light",
+  shader: "glow",
   shadow: true,
-  texture0: "map/final/stage_dark",
-  texture1: "map/final/edge_color",
+  texture0: "map/copper/light",
 };
 
-/* Source File: floor.mat */
-Asset.prototype.material.map.final.floor = {
-  name: "map.final.floor",
-  shader: "final",
+/* Source File: metal_dark.mat */
+Asset.prototype.material.map.copper.metal_dark = {
+  name: "map.copper.metal_dark",
+  shader: "tin",
   shadow: true,
-  texture0: "map/final/stage",
-  texture1: "map/final/edge_color",
+  texture0: "map/copper/metal_dark",
+  texture1: "map/copper/flat_normal",
+  texture2: "map/copper/edge_color",
+  texture3: "multi/multi_dif",
 };
 
-/* Source File: wall.mat */
-Asset.prototype.material.map.final.wall = {
-  name: "map.final.wall",
-  shader: "final",
+/* Source File: box.mat */
+Asset.prototype.material.map.copper.box = {
+  name: "map.copper.box",
+  shader: "glow",
+  shadow: false,
+  texture0: "map/copper/light",
+};
+
+/* Source File: metal_light.mat */
+Asset.prototype.material.map.copper.metal_light = {
+  name: "map.copper.metal_light",
+  shader: "tin",
   shadow: true,
-  texture0: "map/final/stage",
-  texture1: "map/final/edge_color",
+  texture0: "multi/default",
+  texture1: "multi/normal",
+  texture2: "map/copper/edge_color",
+  texture3: "multi/multi_dif",
 };
 

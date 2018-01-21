@@ -1,0 +1,7 @@
+## Noxio Material Source
+shader=copper_wall
+shadow=true
+texture0=map/copper/metal_rough
+texture1=map/copper/cross_normal
+texture2=map/copper/edge_color
+texture3=multi/multi_dif

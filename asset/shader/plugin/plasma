@@ -1,0 +1,15 @@
+vec3 plasma(sampler2D texColor, sampler2D texDiff, vec2 uv, float scale) {
+  float ff = float(frame);
+  vec2  gt = vec2(ff*0.00147, .5);
+  float multiR     = texture2D(texDiff, (uv+vec2(ff*0.00113, ff*0.00097))*scale).r;
+  float multiG     = texture2D(texDiff, (uv+vec2(-ff*0.00013, ff*0.00267))*scale).g;
+  float multiB     = texture2D(texDiff, (uv+vec2(ff*0.00211, -ff*0.00143))*scale).b;
+  float multiA     = texture2D(texDiff, (uv+vec2(-ff*0.00171, -ff*0.00123)*scale)*-1.).r; /* @TODO: Yeah I know... remind me to add an A channel to it */
+  vec3  texGlowA   = texture2D(texColor, gt).rgb;
+  vec3  texGlowB   = texture2D(texColor, gt+vec2(.5, 0.)).rgb;
+
+  float sum = multiR + multiG + multiB + multiA;
+  float plasGlow = pow(1.-(sin(sum*PI)*(1.-sin(sum*(PI/2.))*1.-sin(sum*(PI/3.)))), 16.);
+  
+  return mix(texGlowA, (texGlowB+vec3(.15))*((sin(ff*.0127)*.25)+1.5), min(max(0.0001, plasGlow), 1.));
+}

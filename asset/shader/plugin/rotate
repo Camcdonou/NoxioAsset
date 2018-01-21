@@ -1,0 +1,36 @@
+vec3 rotateX(vec3 a, float r) {
+    float cosDegrees = cos(r);
+    float sinDegrees = sin(r);
+
+    float y = (a.y * cosDegrees) + (a.z * sinDegrees);
+    float z = (a.y * -sinDegrees) + (a.z * cosDegrees);
+
+    return vec3(a.x, y, z);
+}
+
+vec3 rotateY(vec3 a, float r) {
+    float cosDegrees = cos(r);
+    float sinDegrees = sin(r);
+
+    float x = (a.x * cosDegrees) + (a.z * sinDegrees);
+    float z = (a.x * -sinDegrees) + (a.z * cosDegrees);
+
+    return vec3(x, a.y, z);
+}
+
+vec3 rotateZ(vec3 a, float r) {
+    float cosDegrees = cos(r);
+    float sinDegrees = sin(r);
+
+    float x = (a.x * cosDegrees) + (a.y * sinDegrees);
+    float y = (a.x * -sinDegrees) + (a.y * cosDegrees);
+
+    return vec3(x, y, a.z);
+}
+
+vec3 rotate(vec3 a, vec3 b) {
+  vec3 c = rotateX(a, b.x);
+  c = rotateY(c, b.y);
+  c = rotateZ(c, b.z);
+  return c;
+}

@@ -1,0 +1,7 @@
+float specularMap(float texSpec, vec3 normal) {
+  vec3 specDir  = normalize(vPos-(-eyeCenter));
+  vec3 specRef  = reflect(-aLightDirection, normal);
+  float specCenter = pow(max(0., dot(specDir, -eyeDirection)), 12.);
+  float specStr    = pow(max(0., dot(specRef, -eyeDirection)), 4.);
+  return texSpec*specStr*specCenter;
+}

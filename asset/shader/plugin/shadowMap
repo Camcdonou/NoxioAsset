@@ -1,0 +1,16 @@
+const   float shadowMaxRadius = 12.;
+const   float shadowMaxRadiusBlend = 2.;
+float shadowMap() {
+  float shadowDist = length(cameraCenter - vPos.xy); // Distance to max shadow radus
+  float shadowValue;  // Shadow value for this pixel < 0 - 1 >
+  if(shadowDist >= shadowMaxRadius) { return 0.; }
+  float blend = 1.-min(1., max(0., (shadowDist+shadowMaxRadiusBlend)-shadowMaxRadius)/shadowMaxRadiusBlend);
+  float sum = 0.;
+  float siz = float(shadowTextureSize);
+  for(float x=-2.5;x<=2.5;x+=1.25) {   // 4x4 (16) PCF shadow filtering
+    for(float y=-2.5;y<=2.5;y+=1.25) {
+      sum += vLightPos.z-texture2D(texture5, vLightPos.xy+vec2(x/siz,y/siz)).r>0.005?0.:1.;
+    }
+  }
+  return (sum/16.)*blend;
+}

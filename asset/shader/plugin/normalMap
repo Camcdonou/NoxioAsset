@@ -1,0 +1,8 @@
+const vec3 up = vec3(0.,0.,1.);
+vec3 normalMap(vec3 texNormal) {
+  vec3 axis = cross(up, vNormal);
+  float angle = acos(dot(up, vNormal));
+  vec3 axAng = axisAngle(axis, angle);
+  vec3 cenTexNorm = (texNormal - vec3(.5))*2.;
+  return rotateX(rotateZ(rotateY(cenTexNorm, axAng.x), axAng.y), -axAng.z);
+}

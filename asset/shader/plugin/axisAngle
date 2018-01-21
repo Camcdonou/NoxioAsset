@@ -1,0 +1,23 @@
+vec3 axisAngle(vec3 a, float b) {
+  float x, y, z;
+
+  float s=sin(b);
+  float c=cos(b);
+  float t=1.-c;
+  if ((a.x*a.y*t + a.z*s) > 0.998) { // north pole singularity detected
+      x = 2.*atan(a.x*sin(b/2.),cos(b/2.));
+      y = PI/2.;
+      z = 0.;
+  }
+  else if ((a.x*a.y*t + a.z*s) < -0.998) { // south pole singularity detected
+      x = -2.*atan(a.x*sin(b/2.),cos(b/2.));
+      y = -PI/2.;
+      z = 0.;
+  }
+  else {
+    x = atan(a.y * s - a.x * a.z * t , 1. - (a.y*a.y+ a.z*a.z ) * t);
+    y = asin(a.x * a.y * t + a.z * s) ;
+    z = atan(a.x * s - a.y * a.z * t , 1. - (a.x*a.x + a.z*a.z) * t);
+  }
+  return vec3(x,y,z);
+}
