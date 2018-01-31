@@ -650,7 +650,7 @@ Asset.prototype.material.map.tin.metal_light = {
 /* Source File: metal_rough.mat */
 Asset.prototype.material.map.copper.metal_rough = {
   name: "map.copper.metal_rough",
-  shader: "copperWall",
+  shader: "copper_wall",
   shadow: true,
   texture0: "map/copper/metal_rough",
   texture1: "map/copper/cross_normal",
@@ -688,9 +688,10 @@ Asset.prototype.material.map.copper.metal_dark = {
 /* Source File: box.mat */
 Asset.prototype.material.map.copper.box = {
   name: "map.copper.box",
-  shader: "glow",
+  shader: "cube",
   shadow: false,
-  texture0: "map/copper/light",
+  texture0: "map/copper/cube",
+  texture1: "multi/multi_dif",
 };
 
 /* Source File: metal_light.mat */

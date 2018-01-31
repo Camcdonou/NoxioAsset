@@ -1,4 +1,5 @@
 ## Noxio Material Source
-shader=glow
+shader=cube
 shadow=false
-texture0=map/copper/light
+texture0=map/copper/cube
+texture1=multi/multi_dif
