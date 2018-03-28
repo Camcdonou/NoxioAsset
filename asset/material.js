@@ -78,6 +78,14 @@ Asset.prototype.material.object.bomb.bomb = {
   texture1: "multi/normal",
 };
 
+/* Source File: credit.mat */
+Asset.prototype.material.ui.credit = {
+  name: "ui.credit",
+  shader: "simpletrans",
+  shadow: false,
+  texture0: "ui/credit",
+};
+
 /* Source File: flag.mat */
 Asset.prototype.material.ui.flag = {
   name: "ui.flag",
@@ -92,6 +100,14 @@ Asset.prototype.material.ui.king = {
   shader: "simpletrans",
   shadow: false,
   texture0: "ui/king",
+};
+
+/* Source File: lockIconLarge.mat */
+Asset.prototype.material.ui.lockIconLarge = {
+  name: "ui.lockIconLarge",
+  shader: "simpletrans",
+  shadow: false,
+  texture0: "ui/lock",
 };
 
 /* Source File: ultimate.mat */
@@ -545,7 +561,7 @@ Asset.prototype.material.character.fox.effect.shockwave = {
 /* Source File: speedline.mat */
 Asset.prototype.material.character.fox.effect.speedline = {
   name: "character.fox.effect.speedline",
-  shader: "particle",
+  shader: "particle2tone",
   shadow: false,
   texture0: "character/fox/effect/speedline",
 };
@@ -553,7 +569,7 @@ Asset.prototype.material.character.fox.effect.speedline = {
 /* Source File: blipBright.mat */
 Asset.prototype.material.character.fox.effect.blipBright = {
   name: "character.fox.effect.blipBright",
-  shader: "particle",
+  shader: "particle2tone",
   shadow: false,
   texture0: "character/fox/effect/blip_bright",
 };
@@ -569,7 +585,7 @@ Asset.prototype.material.character.fox.effect.spark = {
 /* Source File: blip.mat */
 Asset.prototype.material.character.fox.effect.blip = {
   name: "character.fox.effect.blip",
-  shader: "particle",
+  shader: "particle2tone",
   shadow: false,
   texture0: "character/fox/effect/blip",
 };
