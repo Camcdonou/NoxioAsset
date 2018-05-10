@@ -1,0 +1,6 @@
+## Noxio Material Source
+shader=ironplasma
+shadow=false
+texture0=map/iron/edge_color
+texture1=multi/multi_dif
+texture2=map/iron/plasma_mask

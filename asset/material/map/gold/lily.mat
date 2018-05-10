@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=goldmask
+shadow=true
+texture0=map/gold/lily

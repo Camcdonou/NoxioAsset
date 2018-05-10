@@ -1,0 +1,3 @@
+float trunc(float f) {
+  return f >= 0. ? floor(f) : ceil(f);
+}

@@ -1,0 +1,7 @@
+## Noxio Material Source
+shader=tin
+shadow=true
+texture0=map/iron/metal_rough
+texture1=map/iron/metal_rough_normal
+texture2=map/iron/edge_color
+texture3=multi/multi_dif

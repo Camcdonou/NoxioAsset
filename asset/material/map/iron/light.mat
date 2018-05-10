@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=glow
+shadow=true
+texture0=map/iron/light
