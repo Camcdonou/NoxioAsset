@@ -89,6 +89,11 @@ EditorToolTiles.prototype.handleMouse = function(mouse, selection) {
   }
 };
 
-EditorToolTiles.prototype.handleKeyboard = function(keyboard, selection) {
-  
+EditorToolTiles.prototype.handleKeyboard = function(keyboard, imp) {
+  for(var i=0;i<imp.length;i++) {
+    switch(imp[i]) {
+      case 82 : { this.menu.setRot(++this.rot<=3?this.rot:0); break; }
+      default : { break; }
+    }
+  }
 };

@@ -101,7 +101,8 @@ EditorToolDoodad.prototype.handleMouse = function(mouse, selection) {
   else if(mouse.rmb) {
     if(this.editor.input.keyboard.keys[16]) {
       if(!this.rmbimp) {
-        this.editor.map.doodads.push({doodad: this.index, pos: util.vec2.toVec3(selection, 0), rot: 0.0, scale: 1.0}); 
+        var zval = this.selection?this.selection.pos.z:0;
+        this.editor.map.doodads.push({doodad: this.index, pos: util.vec2.toVec3(selection, zval), rot: 0.0, scale: 1.0}); 
         this.selection = this.editor.map.doodads[this.editor.map.doodads.length-1];
         this.sInd = this.editor.map.doodads.length-1;
         main.editor.selection = this.selection.pos;
@@ -129,7 +130,7 @@ EditorToolDoodad.prototype.handleMouse = function(mouse, selection) {
 EditorToolDoodad.prototype.handleKeyboard = function(keyboard, imp) {
   for(var i=0;i<imp.length;i++) {
     switch(imp[i]) {
-      case 46 : { 
+      case 46 : {
         if(this.selection) {
           this.editor.map.doodads.splice(this.sInd, 1);
           this.selection = undefined;
@@ -138,6 +139,27 @@ EditorToolDoodad.prototype.handleKeyboard = function(keyboard, imp) {
           this.menu.selected(undefined);
         }
         break;
+      }
+      case 82 : {
+          if(this.selection) {
+            this.selection.rot += 0.785398;
+            this.menu.selected(this.selection);
+          }
+          break;
+      }
+      case 33 : {
+          if(this.selection) {
+            this.selection.pos.z += 0.5;
+            this.menu.selected(this.selection);
+          }
+          break;
+      }
+      case 34 : {
+          if(this.selection) {
+            this.selection.pos.z -= 0.5;
+            this.menu.selected(this.selection);
+          }
+          break;
       }
       default : { break; }
     }
