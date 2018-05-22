@@ -1,0 +1,36 @@
+<html>
+    <head>
+      <title>Noxio Gauss</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        
+        <link rel="stylesheet" type="text/css" href="css/gauss.css">
+    </head>
+   
+    <body ondragstart="return false;" ondrop="return false;">
+      
+      <div style="color: white; font-size:48px; padding-top: 250px" align="center"> Hello world! </div>
+      
+      <!-- Background -->
+      <div id="gauss" class="gauss unselectable" style="display: none">
+        <div id="gauss-container" class="gauss-canvas" oncontextmenu="return false">
+          <canvas id="gauss-canvas" width="320" height="240">
+            Your browser doesn't appear to support the <code>&lt;canvas&gt;</code> element.
+          </canvas>
+        </div>
+      </div>
+      
+      <!-- Libs -->
+      <script src="js/lib/jquery/jquery-3.1.1.min.js"></script>
+      <script src="js/lib/sha256/sha256.min.js"></script>
+      <script src="js/lib/glmatrix/gl-matrix.js"></script>
+      <script src="js/lib/GLU/GLU.js"></script> <!-- @FIXME TEMP -->
+      
+      <!-- Gauss Background -->
+      <script src="js/app/gauss/shader.js"></script>
+      <script src="js/app/gauss/model.js"></script>
+      <script src="js/app/gauss/gauss.js"></script>
+
+      <!-- Main Exec -->
+      <script src="js/app/app.js"></script>
+    </body>
+</html>

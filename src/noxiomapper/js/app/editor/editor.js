@@ -174,7 +174,15 @@ NoxioEditor.prototype.compile = function() {
     data += (i+1<this.map.spawns.length?";\n":"");
   }
   data += "|\n";
-  data += this.map.cache;
+  for(var i=0;i<this.display.models.length;i++) {
+    if(this.display.models[i].name === "multi.debug" || this.display.models[i].name === "multi.shadow") { continue; }
+    data += this.display.models[i].name + (i<this.display.models.length-1?",":";\n");
+  }
+  for(var i=0;i<this.display.materials.length;i++) {
+    data += this.display.materials[i].name + (i<this.display.materials.length-1?",":";\n");
+  }
+  data += "multi/default.wav\n\n";
+  
   return data;
 };
 

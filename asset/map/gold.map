@@ -20,8 +20,7 @@ map.gold.tile2x,map.gold.book;
 map.gold.tileNormal,map.gold.lamp;
 map.gold.tileNormal,map.gold.bedrock;
 map.gold.tileLowTop,map.gold.water;
-map.gold.tileLowTop,map.gold.lava
-|
+map.gold.tileLowTop,map.gold.lava|
 32,32|
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,

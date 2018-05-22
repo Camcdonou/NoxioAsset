@@ -361,19 +361,29 @@ public class NoxioAssetConverter {
     
     File folder = new File(path);
     if(!folder.isDirectory()) { System.out.print("'" + path + "' is not a folder."); return; }
-    File[] files = folder.listFiles();
-        
+    File[] files = folder.listFiles();    
     System.out.print("Found " + files.length + " files at " + path + "\n");
+    
+    final String[] cache = new String(Files.readAllBytes(new File(path + "/cache.dat").toPath())).replaceAll("\n","").split(";");
+    System.out.print("Loaded cache.dat... [" + cache[0].length() + ", " + cache[1].length() + ", " + cache[2].length() + "]\n");
     
     min.mkdir();   
     for(int i=0;i<files.length;i++) {
       if(files[i].isFile() && files[i].getName().substring(files[i].getName().length()-4).equalsIgnoreCase(".map")) { //Lol
         System.out.print("Compiling " + files[i].getName() + "...");
         
-        final List<String> lines = Files.readAllLines(files[i].toPath(), Charset.defaultCharset());
+        final String data = new String(Files.readAllBytes(files[i].toPath())).replaceAll("\n","");
+        final String[] spl = data.split("\\|");
+        final String cspl[] = spl[9].split(";");
+        final StringBuilder csb = new StringBuilder();
+        for(int j=0;j<cache.length;j++) {
+          csb.append(cspl[j]); csb.append(","); csb.append(cache[j]); csb.append(";");
+        }
+        spl[9] = csb.toString();
+        
         final StringBuilder sb = new StringBuilder();
-        for(int j=0;j<lines.size();j++) {
-          sb.append(lines.get(j));
+        for(int j=0;j<spl.length;j++) {
+          sb.append(spl[j]); sb.append("|");
         }
         
         File out = new File(path + "/min/" + files[i].getName());

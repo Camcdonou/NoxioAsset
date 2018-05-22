@@ -263,4 +263,6 @@ flag,0,16,16,rabbit;
 hill,4,16,16,king,teamking;
 hill,3,11.5,20.5,king;
 hill,3,20.5,11.5,king|
-multi.box;multi.default;multi/default.wav
+multi.box,multi.sheet,map.copper.floor,map.copper.edgeF,map.copper.edgeC,map.copper.edgeP,map.copper.edgeU,map.copper.edgeA,map.copper.kinkF,map.copper.kinkC,map.copper.kinkU,map.copper.slantF,map.copper.bit,map.copper.bitF,map.copper.bitFC,map.copper.bitS,map.copper.low,map.copper.lowEdge,map.copper.block,map.copper.blockSm,map.copper.lightS,map.copper.lightM,map.copper.lightL,map.copper.lightC,map.copper.box;
+multi.debug,multi.default,multi.shadow,multi.post_msaa,map.copper.metal_light,map.copper.metal_dark,map.copper.field,map.copper.metal_rough,map.copper.light,map.copper.box,sky.final.sky;
+multi/default.wav
