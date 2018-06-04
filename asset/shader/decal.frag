@@ -10,6 +10,7 @@ uniform sampler2D texture5;      // Shadowmap Depth Texture
 varying vec3 vPos;
 varying vec3 vNormal;
 varying vec3 vLightPos;
+uniform vec4 color;
 
 /* Decal */
 uniform vec3 dPos;
@@ -75,7 +76,7 @@ void main(void) {
 
   /* Finalize */
   if(dUVW.s > 0. && dUVW.s < 1. && dUVW.t > 0. && dUVW.t < 1. && dUVW.p > 0. && dUVW.p < 1. && dot(dNormal, vNormal) > .5) {
-    gl_FragColor = vec4(texDiffuse.rgb*((aLight+pLight)+(shadowValue*specular*specularity*aLightColor)), texDiffuse.a);
+    gl_FragColor = vec4(texDiffuse.rgb*((aLight+pLight)+(shadowValue*specular*specularity*aLightColor)), texDiffuse.a)*color;
   }
   else { discard; }
 }
