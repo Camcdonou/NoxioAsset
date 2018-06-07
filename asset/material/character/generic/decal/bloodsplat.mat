@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=decal
+shadow=false
+texture0=character/generic/decal/bloodsplat
+texture1=character/generic/decal/bloodsplatnormal

@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=particlesprite
+shadow=false
+texture0=multi/hit/smoke

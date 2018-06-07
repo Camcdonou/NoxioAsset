@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=decal_glow
 shadow=false
-texture0=character/player/decal/targetdecal
+texture0=character/generic/decal/targetdecal

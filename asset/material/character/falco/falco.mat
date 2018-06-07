@@ -1,5 +1,5 @@
 ## Noxio Material Source
 shader=player
 shadow=true
-texture0=multi/default
-texture1=multi/normal
+texture0=character/falco/falco
+texture1=character/falco/falco_normal

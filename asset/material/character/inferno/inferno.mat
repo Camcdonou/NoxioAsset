@@ -2,4 +2,4 @@
 shader=player
 shadow=true
 texture0=character/inferno/inferno
-texture1=multi/normal
+texture1=character/inferno/inferno_normal

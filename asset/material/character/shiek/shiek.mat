@@ -1,5 +1,5 @@
 ## Noxio Material Source
 shader=player
 shadow=true
-texture0=multi/default
-texture1=multi/normal
+texture0=character/shiek/shiek
+texture1=character/shiek/shiek_normal

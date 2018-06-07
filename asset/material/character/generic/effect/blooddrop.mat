@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=particle
 shadow=false
-texture0=character/player/effect/star
+texture0=character/generic/effect/blooddrop
