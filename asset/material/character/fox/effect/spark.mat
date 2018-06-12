@@ -1,4 +1,4 @@
 ## Noxio Material Source
-shader=particle
+shader=particle2tone
 shadow=false
 texture0=character/fox/effect/spark

@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=particle2tone
+shadow=false
+texture0=character/fox/effect/blip_init
