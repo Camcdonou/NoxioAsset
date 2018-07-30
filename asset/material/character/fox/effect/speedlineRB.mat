@@ -1,0 +1,6 @@
+## Noxio Material Source
+shader=particleRB
+shadow=false
+texture0=character/fox/effect/speedline
+texture1=multi/red_low
+texture2=multi/white

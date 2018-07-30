@@ -1,0 +1,6 @@
+## Noxio Material Source
+shader=particleRB
+shadow=false
+texture0=character/fox/effect/shockwave
+texture1=multi/rainbow_low
+texture2=multi/rainbow_high

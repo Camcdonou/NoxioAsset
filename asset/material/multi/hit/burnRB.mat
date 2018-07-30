@@ -1,0 +1,6 @@
+## Noxio Material Source
+shader=particlespriteRB
+shadow=false
+texture0=multi/hit/flame
+texture1=multi/red_mid
+texture2=multi/white
