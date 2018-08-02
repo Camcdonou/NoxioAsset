@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=goldmask
-shadow=false
+shadow=mask
 texture0=map/gold/sapling_oak

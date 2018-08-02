@@ -8,7 +8,7 @@ uniform mat4 Vmatrix;
 uniform mat4 Mmatrix;
 
 uniform vec3 transform;
-uniform vec3 scale;
+uniform float scale;
 uniform float rotation;
 
 varying vec3 vPos;

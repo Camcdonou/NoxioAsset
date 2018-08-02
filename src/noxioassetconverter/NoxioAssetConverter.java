@@ -185,6 +185,7 @@ public class NoxioAssetConverter {
     final StringBuilder sb = new StringBuilder();
     
     String shader=null, shadow=null, texture0=null, texture1=null, texture2=null, texture3=null, texture4=null;
+    String[] cube = new String[6];
     
     for(int i=0;i<lines.size();i++) {
       final String[] spl = lines.get(i).split("=");
@@ -196,6 +197,12 @@ public class NoxioAssetConverter {
         case "texture2" : { texture2=spl[1]; break; }
         case "texture3" : { texture3=spl[1]; break; }
         case "texture4" : { texture4=spl[1]; break; }
+        case "cube0" : { cube[0]=spl[1]; break; }
+        case "cube1" : { cube[1]=spl[1]; break; }
+        case "cube2" : { cube[2]=spl[1]; break; }
+        case "cube3" : { cube[3]=spl[1]; break; }
+        case "cube4" : { cube[4]=spl[1]; break; }
+        case "cube5" : { cube[5]=spl[1]; break; }
         default : { break; }
       }
     }
@@ -207,12 +214,19 @@ public class NoxioAssetConverter {
     if(shadow == null) { shadow="true"; }
     
     sb.append("  shader: \""); sb.append(shader); sb.append("\",\n");
-    sb.append("  shadow: "); sb.append(shadow); sb.append(",\n");
+    sb.append("  shadow: \""); sb.append(shadow); sb.append("\",\n");
     if(texture0 != null) { sb.append("  texture0: \""); sb.append(texture0); sb.append("\",\n"); }
     if(texture1 != null) { sb.append("  texture1: \""); sb.append(texture1); sb.append("\",\n"); }
     if(texture2 != null) { sb.append("  texture2: \""); sb.append(texture2); sb.append("\",\n"); }
     if(texture3 != null) { sb.append("  texture3: \""); sb.append(texture3); sb.append("\",\n"); }
     if(texture4 != null) { sb.append("  texture4: \""); sb.append(texture4); sb.append("\",\n"); }
+    if(cube[0] != null && cube[1] != null && cube[2] != null && cube[3] != null && cube[4] != null && cube[5] != null) {
+      sb.append("  cube: [");
+      for(int i=0;i<cube.length;i++) {
+        sb.append("\""); sb.append(cube[i]); sb.append("\",");
+      }
+      sb.append("],");
+    }
     
     return sb.toString();
   }
