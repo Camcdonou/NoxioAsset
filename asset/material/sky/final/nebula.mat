@@ -1,0 +1,6 @@
+## Noxio Material Source
+shader=finalspace
+shadow=false
+texture0=sky/final/nebula_multi
+texture1=sky/final/nebula_color
+texture2=sky/final/mask

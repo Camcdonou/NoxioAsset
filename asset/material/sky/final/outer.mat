@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=finalout
+shadow=false
+texture0=sky/final/mask
+texture1=sky/final/star_multi

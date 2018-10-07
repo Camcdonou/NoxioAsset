@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=finalcomet
+shadow=false
+texture0=sky/final/comet
+texture1=sky/final/rainbow
