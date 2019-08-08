@@ -14,6 +14,7 @@ public class NoxioAssetConverter {
       case "models" : { try { convertModels(args[1]); } catch(Exception ex) { ex.printStackTrace(); } break; }
       case "materials" : { try { convertMaterials(args[1]); } catch(Exception ex) { ex.printStackTrace(); } break; }
       case "shaders" : { try { convertShaders(args[1]); } catch(Exception ex) { ex.printStackTrace(); } break; }
+      case "verfire" : { try { version(args[1], args[2]); } catch(Exception ex) { ex.printStackTrace(); } break; }
       case "help" : { help(); break; }
       default : { System.out.print("Unrecognized command \"" + args[0] + "\"\n");help(); break; }
     }
@@ -412,11 +413,62 @@ public class NoxioAssetConverter {
     System.out.print("\n");
   }
   
+  private static void version(String patha, String pathb) throws IOException {
+    final File f = new File(patha);
+    final List<String> lines = Files.readAllLines(f.toPath(), Charset.defaultCharset());
+    final StringBuilder sb = new StringBuilder();
+    int build = 0;
+    String ver = "0.0.0";
+    for(int i=0;i<lines.size();i++) {
+      final String line = lines.get(i);
+      if(line.startsWith("/* _BUILD")) {
+        final String[] spla = line.split("\\/\\* _BUILD");
+        final String[] splb = spla[1].split("\\*\\/");
+        build = Integer.parseInt(splb[0].trim());
+      }
+      if(line.trim().startsWith("var _VER")) {
+        final String[] spla = line.split("return \\\"");
+        final String[] splb = spla[1].split("\\:");
+        ver = splb[0].trim();
+      }
+    }
+    
+    sb.append("/* _BUILD "); sb.append(++build); sb.append(" */"); sb.append("\n");
+    sb.append("var _VER = function() { return \""); sb.append(ver); sb.append(":"); sb.append(build); sb.append("\"; };");
+    
+    
+    f.delete();
+    f.createNewFile();
+    final FileOutputStream fis = new FileOutputStream(f);    
+    fis.write((sb.toString()).getBytes(Charset.defaultCharset()));
+    fis.close();
+    
+    System.out.println("Verfire build incremented: " + build);
+    
+    final File fb = new File(pathb);
+    final List<String> linesb = Files.readAllLines(fb.toPath(), Charset.defaultCharset());
+    final StringBuilder sbb = new StringBuilder();
+    
+    for(int i=0;i<linesb.size();i++) {
+      final String line = linesb.get(i);
+      sbb.append(line.replaceAll("(\\?v\\=_)\\w+(\\.)\\w+(\\.)\\w+(\\:)\\w+(_)", "?v=_" + ver + ":" + build + "_")); sbb.append("\n");
+    }
+    
+    fb.delete();
+    fb.createNewFile();
+    final FileOutputStream fisb = new FileOutputStream(fb);    
+    fisb.write((sbb.toString()).getBytes(Charset.defaultCharset()));
+    fisb.close();
+    
+    System.out.println("HREF versioned for '" + pathb + "'");
+  }
+  
   private static void help() {
     System.out.print(" - maps <path> : converts all .map files to compressed maps and write them to <path>/min/.\n");
     System.out.print(" - models <path> : converts all .obj models in the directory to opengl interleaved buffer format.\n");
     System.out.print(" - materials <path> : converts all .mat files into javascript material assets.\n");
     System.out.print(" - shaders <path> : converts all .vert & .frag files into javascript shader source assets with attribute and uniform lists.\n");
+    System.out.print(" - verfire <path> <path> : increments build number in verfire.js and index.html\n");
     System.out.print(" - help : displays this help message.\n");
   }
   
