@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=skyvaporgrid
+shadow=false
+texture0=sky/vapor/grid
+texture1=sky/final/mask
