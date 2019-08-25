@@ -389,12 +389,12 @@ public class NoxioAssetConverter {
         
         final String data = new String(Files.readAllBytes(files[i].toPath())).replaceAll("\n","");
         final String[] spl = data.split("\\|");
-        final String cspl[] = spl[9].split(";");
+        final String cspl[] = spl[10].split(";");
         final StringBuilder csb = new StringBuilder();
         for(int j=0;j<cache.length;j++) {
           csb.append(cspl[j]); csb.append(","); csb.append(cache[j]); csb.append(";");
         }
-        spl[9] = csb.toString();
+        spl[10] = csb.toString();
         
         final StringBuilder sb = new StringBuilder();
         for(int j=0;j<spl.length;j++) {

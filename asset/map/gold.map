@@ -1,4 +1,5 @@
 Gold Template;Descriptions describe things.;deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
+gold|
 multi.box,multi.default;
 map.gold.tile2x,map.gold.grass;
 map.gold.tileNormal,map.gold.dirt;

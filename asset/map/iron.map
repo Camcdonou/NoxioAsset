@@ -1,4 +1,5 @@
 Iron Template;Descriptions describe things.;deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
+final|
 multi.box,multi.default;
 map.iron.floor,map.iron.metal_light;
 map.iron.floorTiled,map.iron.metal_light;
