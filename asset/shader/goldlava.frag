@@ -19,8 +19,8 @@ varying vec3 vLightPos;
 
 /* Ambient Light & Shadow Settings */
 const float  specularity = 0.1;
-const vec3   aLightColor = vec3(0.925, 0.925, 0.925);
-const vec3   aShadowColor = vec3(0.4, 0.4, 0.4);
+const vec3   aLightColor = vec3(0.93, 0.93, 0.89);
+const vec3   aShadowColor = vec3(0.68, 0.69, 0.77);
 uniform vec3 aLightDirection;
 
 uniform vec2  cameraCenter;

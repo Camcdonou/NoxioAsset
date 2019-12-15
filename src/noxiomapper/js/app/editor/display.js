@@ -497,7 +497,7 @@ Display.prototype.draw = function() {
     {name: "size", data: [1.0, 1.0]}
   ];
   
-  var skyMaterial = this.getMaterial("sky.final.sky");
+  var skyMaterial = this.getMaterial("multi.debug");
   var sheetModel = this.getModel("multi.sheet");
   
   skyMaterial.shader.enable(gl);

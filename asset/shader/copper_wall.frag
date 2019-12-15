@@ -15,6 +15,7 @@ varying vec2 vUV;
 varying vec2 wUV;
 varying vec3 vNormal;
 varying vec3 vLightPos;
+uniform float scale;
 
 /* Ambient Light & Shadow Settings */
 const float  specularity = 0.5;
@@ -49,7 +50,7 @@ void main(void) {
 
   /* Texture Samples */
   vec3  texDiffuse = texture2D(texture0, wUV*.95).rgb;
-  vec3  texNormal  = texture2D(texture1, wUV*2.).rgb;
+  vec3  texNormal  = texture2D(texture1, wUV*(2./scale)).rgb;
   float texSpec    = texture2D(texture0, wUV*.95).a;
   
   vec3 glow = plasma(texture2, texture3, wUV, 2.);

@@ -48,7 +48,7 @@ map.tin.bitS,map.tin.metal_light|
 0,0,0,0,0,0,0,0,0,0,21,21,0,0,0,0,0,0,0,0,21,21,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,21,21,0,0,0,0,0,0,0,0,21,21,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,21,21,0,0,0,0,0,0,0,0,21,21,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,2,4,22,22,4,2,0,0,0,0,11,13,13,13,13,11,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,2,4,22,22,4,2,0,0,0,0,11,13,22,22,13,11,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,4,1,1,1,1,4,0,0,0,0,13,10,10,10,10,13,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,16,1,22,22,1,22,21,21,21,21,22,10,26,27,10,5,2,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,16,1,22,22,1,22,21,21,21,21,22,10,27,25,10,5,2,0,0,0,0,0,0,0,
@@ -79,7 +79,7 @@ map.tin.bitS,map.tin.metal_light|
 0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,3,1,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,3,0,2,1,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,3,0,2,1,0,0,0,0,0,0,3,0,2,1,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,3,2,2,2,2,1,0,0,0,0,3,0,0,0,0,1,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,2,3,0,2,3,0,0,0,0,0,0,3,3,0,3,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,2,2,2,1,2,2,2,2,2,2,1,0,3,2,0,2,1,0,0,0,0,0,0,0,
@@ -226,5 +226,6 @@ flag,0,10.5,21.5,rabbit;
 hill,4,11,11,king,teamking;
 hill,4,21,21,king,teamking|
 multi.box,multi.sheet,map.tin.floor,map.tin.cham,map.tin.slant,map.tin.edge,map.tin.edgeC,map.tin.edgeP,map.tin.edgeU,map.tin.edgeA,map.tin.bit,map.tin.lowFloor,map.tin.lowCham,map.tin.lowEdge,map.tin.lowEdgeC,map.tin.lowEdgeP,map.tin.lowEdgeU,map.tin.lowEdgeA,map.tin.pillar,map.tin.pillarLow,map.tin.bitS,map.tin.arrow,map.tin.stand,map.tin.block,map.tin.orb,map.tin.light,map.tin.lightLong,map.tin.lightSq,map.tin.blockTall,map.tin.blockLong,map.tin.blockDouble;
-multi.debug,multi.default,multi.shadow,multi.post_msaa,map.tin.metal_light,map.tin.metal_dark,map.tin.grid,map.tin.metal_rough,map.tin.light,map.tin.orb,sky.final.sky;
+multi.debug,multi.default,multi.shadow,multi.post_msaa,map.tin.metal_light,map.tin.metal_dark,map.tin.grid,map.tin.metal_rough,map.tin.light,map.tin.orb;
 multi/default.wav
+

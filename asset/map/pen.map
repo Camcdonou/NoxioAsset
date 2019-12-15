@@ -379,9 +379,9 @@ player,1,36,12,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assau
 player,1,42.25,22.25,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 player,1,41.25,22.25,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 player,1,42.25,21.25,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
-player,1,5.75,5.75,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
-player,1,5.75,6.75,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
-player,1,6.75,5.75,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+player,0,5.75,5.75,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+player,0,5.75,6.75,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+player,0,6.75,5.75,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 flag,0,11,14,capturetheflag,freestyleflag,assault;
 flag,1,37,14,capturetheflag,freestyleflag,assault;
 bomb,0,11,14,bomb;
@@ -391,5 +391,6 @@ hill,4,24,14,king,teamking;
 hill,3,37,14,king;
 hill,3,11,14,king|
 multi.box,multi.sheet,map.copper.floor,map.copper.edgeF,map.copper.edgeC,map.copper.edgeP,map.copper.edgeU,map.copper.edgeA,map.copper.kinkF,map.copper.kinkC,map.copper.kinkU,map.copper.slantE,map.copper.slantF,map.copper.bit,map.copper.bitF,map.copper.bitFC,map.copper.bitS,map.copper.low,map.copper.lowEdge,map.copper.block,map.copper.blockSm,map.copper.lightS,map.copper.lightM,map.copper.lightL,map.copper.lightC,map.copper.box;
-multi.debug,multi.default,multi.shadow,multi.post_msaa,map.copper.metal_light,map.copper.metal_dark,map.copper.field,map.copper.metal_rough,map.copper.light,map.copper.box,sky.final.sky;
+multi.debug,multi.default,multi.shadow,multi.post_msaa,map.copper.metal_light,map.copper.metal_dark,map.copper.field,map.copper.metal_rough,map.copper.light,map.copper.box;
 multi/default.wav
+

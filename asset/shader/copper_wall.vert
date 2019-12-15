@@ -48,7 +48,7 @@ void main(void) {
   vec3 axis = cross(up, normal);
   float angle = acos(dot(up, normal));
   vec3 axAng = axisAngle(axis, angle);
-  wUV = rotateX(rotateZ(rotateY((position*scale)+transform, axAng.x), axAng.y), -axAng.z).st;
+  wUV = rotateX(rotateZ(rotateY(((position+vec3(-1.,-1.,0.))*scale)+transform, axAng.x), axAng.y), -axAng.z).st;
 
   /* Final */
   gl_Position = Pmatrix*Vmatrix*Mmatrix*cPos;

@@ -123,6 +123,8 @@ NoxioEditor.prototype.compile = function() {
     data += this.map.gametypes[i] + (i+1<this.map.gametypes.length?",":"");
   }
   data += "|\n";
+  data += this.map.sky;
+  data += "|\n";
   for(var i=0;i<this.map.pallete.length;i++) {
     data += this.map.pallete[i].model.name + "," + this.map.pallete[i].material.name + (i+1<this.map.pallete.length?";\n":"");
   }
