@@ -33,7 +33,8 @@ map.iron.lowEdgeP,map.iron.grid;
 map.iron.lowEdgeU,map.iron.grid;
 map.iron.lowEdgeA,map.iron.grid;
 map.iron.pillar,map.iron.metal_rough;
-map.iron.pillarLow,map.iron.metal_rough|
+map.iron.pillarLow,map.iron.metal_rough;
+map.iron.lowBitA,map.iron.grid|
 32,32|
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -50,7 +51,7 @@ map.iron.pillarLow,map.iron.metal_rough|
 0,0,0,0,27,27,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,27,27,4,0,0,0,16,18,16,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,27,27,6,0,0,4,18,30,18,4,0,0,7,6,6,5,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,7,28,28,6,0,30,29,29,25,29,29,30,0,6,28,28,7,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,7,28,28,6,0,30,29,29,34,29,29,30,0,6,28,28,7,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,5,6,6,7,0,0,4,18,30,18,4,0,0,6,27,27,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,16,18,16,0,0,0,4,27,27,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,27,27,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -199,7 +200,7 @@ player,0,19,17,deathmatch,elimination,king,ultimate,rabbit,tag;
 player,0,11.5,18.25,deathmatch,elimination,king,ultimate,rabbit,tag;
 player,0,11.5,14.75,deathmatch,elimination,king,ultimate,rabbit,tag;
 camera,0,11.5,16.25,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
-multi.box,multi.sheet,map.iron.floor,map.iron.floorTiled,map.iron.floorTiledLow,map.iron.cham,map.iron.slant,map.iron.edge,map.iron.edgeC,map.iron.edgeP,map.iron.edgeU,map.iron.edgeA,map.iron.bit,map.iron.bitS,map.iron.lowFloor,map.iron.lowCham,map.iron.lowEdge,map.iron.lowEdgeC,map.iron.lowEdgeP,map.iron.lowEdgeU,map.iron.lowEdgeA,map.iron.pillar,map.iron.pillarLow,map.iron.light,map.iron.lightLong,map.iron.lightSquare,map.iron.lightArrow,map.iron.block,map.iron.blockPost,map.iron.blockTall,map.iron.screen,map.iron.screenCorner,map.iron.orb;
+multi.box,multi.sheet,map.iron.floor,map.iron.floorTiled,map.iron.floorTiledLow,map.iron.cham,map.iron.slant,map.iron.edge,map.iron.edgeC,map.iron.edgeP,map.iron.edgeU,map.iron.edgeA,map.iron.bit,map.iron.bitS,map.iron.lowFloor,map.iron.lowCham,map.iron.lowEdge,map.iron.lowEdgeC,map.iron.lowEdgeP,map.iron.lowEdgeU,map.iron.lowEdgeA,map.iron.pillar,map.iron.pillarLow,map.iron.light,map.iron.lightLong,map.iron.lightSquare,map.iron.lightArrow,map.iron.block,map.iron.blockPost,map.iron.blockTall,map.iron.screen,map.iron.screenCorner,map.iron.orb,map.iron.lowBitA;
 multi.debug,multi.default,multi.shadow,multi.post_msaa,map.iron.metal_light,map.iron.metal_dark,map.iron.grid,map.iron.metal_rough,map.iron.light,map.iron.plasma,map.iron.orb;
 multi/default.wav
 

@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=goldlava
-shadow=false
+shadow=true
 texture0=map/gold/lava

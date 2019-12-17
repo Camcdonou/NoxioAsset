@@ -49,7 +49,7 @@ void main(void) {
   float shadowValue = shadowMap();
 
   /* Texture Samples */
-  vec2  coordTexel = vec2((trunc(vUV.x*TEXEL_SIZE_X)/TEXEL_SIZE_X)+TEXEL_OFFSET_X, ASPECT*((trunc(vUV.y*TEXEL_SIZE_Y)/TEXEL_SIZE_Y)+TEXEL_OFFSET_Y+abs(mod(float(frame/4), 38.) - 19.)));
+  vec2  coordTexel = vec2((trunc(vUV.x*TEXEL_SIZE_X)/TEXEL_SIZE_X)+TEXEL_OFFSET_X, ((trunc(ASPECT*vUV.y*TEXEL_SIZE_Y)/TEXEL_SIZE_Y)+TEXEL_OFFSET_Y)+((abs(mod(float(frame/4), 38.) - 19.))*(16./TEXEL_SIZE_Y)));
   vec3  texDiffuse = texture2D(texture0, coordTexel).rgb;
   float texSpec    = texture2D(texture0, coordTexel).a;
 

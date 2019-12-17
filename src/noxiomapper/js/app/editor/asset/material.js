@@ -1860,7 +1860,7 @@ Asset.prototype.material.map.gold.gold = {
 Asset.prototype.material.map.gold.lava = {
   name: "map.gold.lava",
   shader: "goldlava",
-  shadow: "false",
+  shadow: "true",
   texture0: "map/gold/lava",
 };
 
