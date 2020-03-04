@@ -14,7 +14,7 @@ uniform mat4 PmatrixLight;
 uniform mat4 Omatrix;
 
 uniform vec3 transform;
-uniform float rotation;
+uniform vec3 angle;
 uniform float scale;
 
 varying vec3 vPos;
@@ -22,11 +22,11 @@ varying vec2 vUV;
 varying vec3 vNormal;
 varying vec3 vLightPos;
 
-## IMPORT rotateZ
+## IMPORT rotate
 
 void main(void) {
   /* Position */
-  vPos = (rotateZ(position, rotation)*scale)+transform;
+  vPos = (rotate(position, angle)*scale)+transform; 
   vec4 cPos = vec4(vPos, 1.);
 
   /* Shadow & Light */
@@ -36,7 +36,7 @@ void main(void) {
   vLightPos=vec3(.5)+lightPosDNC*.5;
 
   /* Geom Normal */
-  vNormal=normalize(rotateZ(normal, rotation));
+  vNormal=normalize(rotate(normal, angle));
 
   /* Texture Coordinates */
   vUV=texcoord.st;
