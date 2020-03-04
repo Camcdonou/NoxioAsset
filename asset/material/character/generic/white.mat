@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=player
+shadow=true
+texture0=character/generic/white
+texture1=character/generic/normal
