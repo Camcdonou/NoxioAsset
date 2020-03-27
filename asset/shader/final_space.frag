@@ -18,7 +18,7 @@ void main(void) {
   float samp1 = texture2D(texture2, (vUV.st*3.0+(vec2(0.00137*ftime, 0.00057*ftime)))).a;  
   float samp2 = texture2D(texture3, (vUV.st*5.5+(vec2(-0.00023*ftime, -0.00015*ftime)))).r;
   
-  float star = min(pow(samp2+0.25, 2.0),1.0);
+  float star = min(pow(samp2*2., 2.),1.)*0.5;
   vec4 space = vec4(mix(samp0, vec3(star), samp1*star), 1.0);
 
   /* Foreground */

@@ -9,7 +9,7 @@ function Camera() {
   this.zoom = 15.0;
   this.fov = 0.698132;
   this.near = 1.0;
-  this.far = 64.0;
+  this.far = 100.0;
   
   this.interp = {pos: this.pos, rot: this.rot, zoom: 0.0};
 }
@@ -17,7 +17,7 @@ function Camera() {
 /* End all interpolation of camera values and jump straight to final */
 Camera.prototype.immediate = function() {
   var CAMERA_MIN_ZOOM = 5.0;
-  var CAMERA_MAX_ZOOM = 50.0;
+  var CAMERA_MAX_ZOOM = 75.0;
     
   this.pos = this.interp.pos;
   this.rot = this.interp.rot;
@@ -30,7 +30,7 @@ Camera.prototype.immediate = function() {
 Camera.prototype.update = function() { /* @FIXME delta time */
   var INTERP_RATE = 0.33;
   var CAMERA_MIN_ZOOM = 5.0;
-  var CAMERA_MAX_ZOOM = 50.0;
+  var CAMERA_MAX_ZOOM = 75.0;
   
   var z = this.interp.zoom*INTERP_RATE; this.interp.zoom -= z;
   
