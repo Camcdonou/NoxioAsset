@@ -185,7 +185,7 @@ public class NoxioAssetConverter {
     final List<String> lines = Files.readAllLines(file.toPath(), Charset.defaultCharset());
     final StringBuilder sb = new StringBuilder();
     
-    String shader=null, shadow=null, texture0=null, texture1=null, texture2=null, texture3=null, texture4=null;
+    String shader=null, shadow=null, bloom=null, texture0=null, texture1=null, texture2=null, texture3=null, texture4=null;
     String[] cube = new String[6];
     
     for(int i=0;i<lines.size();i++) {
@@ -193,6 +193,7 @@ public class NoxioAssetConverter {
       switch(spl[0].toLowerCase()) {
         case "shader" : { shader=spl[1]; break; }
         case "shadow" : { shadow=spl[1]; break; }
+        case "bloom" : { bloom=spl[1]; break; } 
         case "texture0" : { texture0=spl[1]; break; }
         case "texture1" : { texture1=spl[1]; break; }
         case "texture2" : { texture2=spl[1]; break; }
@@ -213,9 +214,11 @@ public class NoxioAssetConverter {
       throw new IOException("Material '" + file.getAbsolutePath() + "' is incomplete!");
     }
     if(shadow == null) { shadow="true"; }
+    if(bloom == null) { bloom="false"; }
     
     sb.append("  shader: \""); sb.append(shader); sb.append("\",\n");
     sb.append("  shadow: \""); sb.append(shadow); sb.append("\",\n");
+    sb.append("  bloom: \""); sb.append(bloom); sb.append("\",\n");
     if(texture0 != null) { sb.append("  texture0: \""); sb.append(texture0); sb.append("\",\n"); }
     if(texture1 != null) { sb.append("  texture1: \""); sb.append(texture1); sb.append("\",\n"); }
     if(texture2 != null) { sb.append("  texture2: \""); sb.append(texture2); sb.append("\",\n"); }

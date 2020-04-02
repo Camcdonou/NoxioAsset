@@ -1,6 +1,7 @@
 ## Noxio Material Source
 shader=tin
 shadow=true
+bloom=mapbloom_negx
 texture0=map/tin/metal
 texture1=map/tin/flat_normal
 texture2=map/tin/edge_color

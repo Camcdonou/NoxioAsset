@@ -89,7 +89,7 @@ EditorToolSpawn.prototype.handleMouse = function(mouse, selection) {
     this.lmbimp = true;
   }
   else if(mouse.rmb) {
-    if(this.editor.input.keyboard.keys[16]) {
+    if(this.editor.input.keyboard.keys[17]) {
       if(!this.rmbimp) {
         this.editor.map.spawns.push({type: this.menu.selection.type.value, team: this.menu.selection.team.value, pos: selection, mode: this.menu.selection.block.value.replace(/\s/g, "").split(",")}); 
         this.selection = this.editor.map.spawns[this.editor.map.spawns.length-1];

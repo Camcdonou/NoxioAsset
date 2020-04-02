@@ -1,4 +1,5 @@
 ## Noxio Material Source
 shader=orb
+bloom=orb
 shadow=false
 texture0=multi/multi_dif

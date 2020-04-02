@@ -1,5 +1,6 @@
 ## Noxio Material Source
 shader=cube
 shadow=false
+bloom=cube
 texture0=map/copper/cube
 texture1=multi/multi_dif

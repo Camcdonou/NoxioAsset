@@ -10,24 +10,28 @@ Asset.prototype.material.object.hill = {};
 Asset.prototype.material.object.bomb = {};
 Asset.prototype.material.object.target = {};
 Asset.prototype.material.ui = {};
+Asset.prototype.material.ui.tutorial = {};
 Asset.prototype.material.multi = {};
 Asset.prototype.material.multi.hitbox = {};
+Asset.prototype.material.multi.hit = {};
 Asset.prototype.material.character = {};
+Asset.prototype.material.character.generic = {};
+Asset.prototype.material.character.generic.ui = {};
+Asset.prototype.material.character.generic.decal = {};
+Asset.prototype.material.character.generic.effect = {};
 Asset.prototype.material.character.puff = {};
 Asset.prototype.material.character.puff.ui = {};
 Asset.prototype.material.character.puff.effect = {};
 Asset.prototype.material.character.falco = {};
 Asset.prototype.material.character.falco.ui = {};
 Asset.prototype.material.character.falco.effect = {};
-Asset.prototype.material.character.player = {};
-Asset.prototype.material.character.player.ui = {};
-Asset.prototype.material.character.player.decal = {};
-Asset.prototype.material.character.player.effect = {};
 Asset.prototype.material.character.marth = {};
 Asset.prototype.material.character.marth.ui = {};
 Asset.prototype.material.character.marth.effect = {};
 Asset.prototype.material.character.captain = {};
 Asset.prototype.material.character.captain.ui = {};
+Asset.prototype.material.character.captain.decal = {};
+Asset.prototype.material.character.captain.effect = {};
 Asset.prototype.material.character.shiek = {};
 Asset.prototype.material.character.shiek.ui = {};
 Asset.prototype.material.character.shiek.effect = {};
@@ -38,7 +42,10 @@ Asset.prototype.material.character.fox.ui = {};
 Asset.prototype.material.character.fox.decal = {};
 Asset.prototype.material.character.fox.effect = {};
 Asset.prototype.material.sky = {};
+Asset.prototype.material.sky.vapor = {};
 Asset.prototype.material.sky.final = {};
+Asset.prototype.material.sky.gold = {};
+Asset.prototype.material.sky.orbit = {};
 Asset.prototype.material.map = {};
 Asset.prototype.material.map.tin = {};
 Asset.prototype.material.map.copper = {};
@@ -49,7 +56,7 @@ Asset.prototype.material.map.iron = {};
 Asset.prototype.material.object.zone.zone = {
   name: "object.zone.zone",
   shader: "zone",
-  shadow: false,
+  shadow: "false",
   texture0: "multi/default",
   texture1: "object/zone/gradient",
 };
@@ -58,7 +65,7 @@ Asset.prototype.material.object.zone.zone = {
 Asset.prototype.material.object.flag.flag = {
   name: "object.flag.flag",
   shader: "player",
-  shadow: true,
+  shadow: "true",
   texture0: "multi/default",
   texture1: "multi/normal",
 };
@@ -67,7 +74,7 @@ Asset.prototype.material.object.flag.flag = {
 Asset.prototype.material.object.hill.hill = {
   name: "object.hill.hill",
   shader: "zone",
-  shadow: false,
+  shadow: "false",
   texture0: "multi/default",
   texture1: "object/hill/gradient",
 };
@@ -76,7 +83,7 @@ Asset.prototype.material.object.hill.hill = {
 Asset.prototype.material.object.bomb.bomb = {
   name: "object.bomb.bomb",
   shader: "default",
-  shadow: true,
+  shadow: "true",
   texture0: "object/bomb/bomb",
   texture1: "multi/normal",
 };
@@ -84,8 +91,8 @@ Asset.prototype.material.object.bomb.bomb = {
 /* Source File: targetcircle.mat */
 Asset.prototype.material.object.target.targetcircle = {
   name: "object.target.targetcircle",
-  shader: "decal_glow",
-  shadow: false,
+  shader: "decal_glow_noneg",
+  shadow: "false",
   texture0: "object/target/targetdecal",
 };
 
@@ -93,15 +100,23 @@ Asset.prototype.material.object.target.targetcircle = {
 Asset.prototype.material.ui.credit = {
   name: "ui.credit",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "ui/credit",
+};
+
+/* Source File: thumbin.mat */
+Asset.prototype.material.ui.thumbin = {
+  name: "ui.thumbin",
+  shader: "simpletrans",
+  shadow: "false",
+  texture0: "ui/thumbin",
 };
 
 /* Source File: flag.mat */
 Asset.prototype.material.ui.flag = {
   name: "ui.flag",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "ui/flag",
 };
 
@@ -109,7 +124,7 @@ Asset.prototype.material.ui.flag = {
 Asset.prototype.material.ui.king = {
   name: "ui.king",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "ui/king",
 };
 
@@ -117,7 +132,7 @@ Asset.prototype.material.ui.king = {
 Asset.prototype.material.ui.lockIconLarge = {
   name: "ui.lockIconLarge",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "ui/lock",
 };
 
@@ -125,7 +140,7 @@ Asset.prototype.material.ui.lockIconLarge = {
 Asset.prototype.material.ui.ultimate = {
   name: "ui.ultimate",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "ui/ultimate",
 };
 
@@ -133,15 +148,47 @@ Asset.prototype.material.ui.ultimate = {
 Asset.prototype.material.ui.color = {
   name: "ui.color",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "ui/white",
+};
+
+/* Source File: thumbout.mat */
+Asset.prototype.material.ui.thumbout = {
+  name: "ui.thumbout",
+  shader: "simpletrans",
+  shadow: "false",
+  texture0: "ui/thumbout",
+};
+
+/* Source File: tutorial2.mat */
+Asset.prototype.material.ui.tutorial.tutorial2 = {
+  name: "ui.tutorial.tutorial2",
+  shader: "simpletrans",
+  shadow: "false",
+  texture0: "ui/tutorial/tutorial2",
+};
+
+/* Source File: tutorial1.mat */
+Asset.prototype.material.ui.tutorial.tutorial1 = {
+  name: "ui.tutorial.tutorial1",
+  shader: "simpletrans",
+  shadow: "false",
+  texture0: "ui/tutorial/tutorial1",
+};
+
+/* Source File: tutorial0.mat */
+Asset.prototype.material.ui.tutorial.tutorial0 = {
+  name: "ui.tutorial.tutorial0",
+  shader: "simpletrans",
+  shadow: "false",
+  texture0: "ui/tutorial/tutorial0",
 };
 
 /* Source File: calibri.mat */
 Asset.prototype.material.ui.calibri = {
   name: "ui.calibri",
   shader: "font",
-  shadow: false,
+  shadow: "false",
   texture0: "ui/calibri",
 };
 
@@ -149,7 +196,7 @@ Asset.prototype.material.ui.calibri = {
 Asset.prototype.material.ui.zone = {
   name: "ui.zone",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "ui/zone",
 };
 
@@ -157,30 +204,151 @@ Asset.prototype.material.ui.zone = {
 Asset.prototype.material.ui.bomb = {
   name: "ui.bomb",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "ui/bomb",
+};
+
+/* Source File: shadowmask.mat */
+Asset.prototype.material.multi.shadowmask = {
+  name: "multi.shadowmask",
+  shader: "shadowmask",
+  shadow: "true",
 };
 
 /* Source File: hitbox.mat */
 Asset.prototype.material.multi.hitbox.hitbox = {
   name: "multi.hitbox.hitbox",
   shader: "effect",
-  shadow: false,
+  shadow: "false",
   texture0: "multi/hitbox/hitbox",
+};
+
+/* Source File: sparkRB.mat */
+Asset.prototype.material.multi.hit.sparkRB = {
+  name: "multi.hit.sparkRB",
+  shader: "particlemodelRB",
+  shadow: "false",
+  texture0: "multi/hit/spark",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: critflare.mat */
+Asset.prototype.material.multi.hit.critflare = {
+  name: "multi.hit.critflare",
+  shader: "particle",
+  shadow: "false",
+  texture0: "multi/hit/critflare",
+};
+
+/* Source File: line.mat */
+Asset.prototype.material.multi.hit.line = {
+  name: "multi.hit.line",
+  shader: "particlemodel",
+  shadow: "false",
+  texture0: "multi/hit/line",
+};
+
+/* Source File: zapRB.mat */
+Asset.prototype.material.multi.hit.zapRB = {
+  name: "multi.hit.zapRB",
+  shader: "particlespriteRB",
+  shadow: "false",
+  texture0: "multi/hit/zap",
+  texture1: "multi/red_low",
+  texture2: "multi/white",
+};
+
+/* Source File: critspark.mat */
+Asset.prototype.material.multi.hit.critspark = {
+  name: "multi.hit.critspark",
+  shader: "particle",
+  shadow: "false",
+  texture0: "multi/hit/critspark",
+};
+
+/* Source File: slashRB.mat */
+Asset.prototype.material.multi.hit.slashRB = {
+  name: "multi.hit.slashRB",
+  shader: "particlespriteRB",
+  shadow: "false",
+  texture0: "multi/hit/slash",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: burn.mat */
+Asset.prototype.material.multi.hit.burn = {
+  name: "multi.hit.burn",
+  shader: "particlesprite",
+  shadow: "false",
+  texture0: "multi/hit/flame",
+};
+
+/* Source File: slash.mat */
+Asset.prototype.material.multi.hit.slash = {
+  name: "multi.hit.slash",
+  shader: "particlesprite",
+  shadow: "false",
+  texture0: "multi/hit/slash",
+};
+
+/* Source File: spark.mat */
+Asset.prototype.material.multi.hit.spark = {
+  name: "multi.hit.spark",
+  shader: "particlemodel",
+  shadow: "false",
+  texture0: "multi/hit/spark",
+};
+
+/* Source File: lineRB.mat */
+Asset.prototype.material.multi.hit.lineRB = {
+  name: "multi.hit.lineRB",
+  shader: "particlemodelRB",
+  shadow: "false",
+  texture0: "multi/hit/line",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: zap.mat */
+Asset.prototype.material.multi.hit.zap = {
+  name: "multi.hit.zap",
+  shader: "particlesprite",
+  shadow: "false",
+  texture0: "multi/hit/zap",
+};
+
+/* Source File: burnRB.mat */
+Asset.prototype.material.multi.hit.burnRB = {
+  name: "multi.hit.burnRB",
+  shader: "particlespriteRB",
+  shadow: "false",
+  texture0: "multi/hit/flame",
+  texture1: "multi/red_mid",
+  texture2: "multi/white",
+};
+
+/* Source File: smoke.mat */
+Asset.prototype.material.multi.hit.smoke = {
+  name: "multi.hit.smoke",
+  shader: "particlesprite",
+  shadow: "false",
+  texture0: "multi/hit/smoke",
 };
 
 /* Source File: post_msaa.mat */
 Asset.prototype.material.multi.post_msaa = {
   name: "multi.post_msaa",
   shader: "post_msaa",
-  shadow: false,
+  shadow: "false",
 };
 
 /* Source File: default.mat */
 Asset.prototype.material.multi.default = {
   name: "multi.default",
   shader: "default",
-  shadow: true,
+  shadow: "true",
   texture0: "multi/default",
   texture1: "multi/normal",
 };
@@ -189,35 +357,127 @@ Asset.prototype.material.multi.default = {
 Asset.prototype.material.multi.post = {
   name: "multi.post",
   shader: "post",
-  shadow: false,
+  shadow: "false",
 };
 
 /* Source File: shadow.mat */
 Asset.prototype.material.multi.shadow = {
   name: "multi.shadow",
   shader: "shadow",
-  shadow: true,
+  shadow: "true",
 };
 
 /* Source File: post_fxaa.mat */
 Asset.prototype.material.multi.post_fxaa = {
   name: "multi.post_fxaa",
   shader: "post_fxaa",
-  shadow: false,
+  shadow: "false",
 };
 
 /* Source File: debug.mat */
 Asset.prototype.material.multi.debug = {
   name: "multi.debug",
   shader: "debug",
-  shadow: false,
+  shadow: "false",
+};
+
+/* Source File: iconlarge.mat */
+Asset.prototype.material.character.generic.ui.iconlarge = {
+  name: "character.generic.ui.iconlarge",
+  shader: "simpletrans",
+  shadow: "false",
+  texture0: "character/generic/ui/icon_lg",
+};
+
+/* Source File: meterstub.mat */
+Asset.prototype.material.character.generic.ui.meterstub = {
+  name: "character.generic.ui.meterstub",
+  shader: "simpletrans",
+  shadow: "false",
+  texture0: "character/generic/ui/meterstub",
+};
+
+/* Source File: targetcircle.mat */
+Asset.prototype.material.character.generic.decal.targetcircle = {
+  name: "character.generic.decal.targetcircle",
+  shader: "decal_glow_noneg",
+  shadow: "false",
+  texture0: "character/generic/decal/targetdecal",
+};
+
+/* Source File: bloodsplat.mat */
+Asset.prototype.material.character.generic.decal.bloodsplat = {
+  name: "character.generic.decal.bloodsplat",
+  shader: "decal",
+  shadow: "false",
+  texture0: "character/generic/decal/bloodsplat",
+  texture1: "character/generic/decal/bloodsplatnormal",
+};
+
+/* Source File: bloodsplatsmall.mat */
+Asset.prototype.material.character.generic.decal.bloodsplatsmall = {
+  name: "character.generic.decal.bloodsplatsmall",
+  shader: "decal",
+  shadow: "false",
+  texture0: "character/generic/decal/bloodsplatsmall",
+  texture1: "character/generic/decal/bloodsplatsmallnormal",
+};
+
+/* Source File: grey.mat */
+Asset.prototype.material.character.generic.grey = {
+  name: "character.generic.grey",
+  shader: "player",
+  shadow: "true",
+  texture0: "character/generic/grey",
+  texture1: "character/generic/normal",
+};
+
+/* Source File: white.mat */
+Asset.prototype.material.character.generic.white = {
+  name: "character.generic.white",
+  shader: "player",
+  shadow: "true",
+  texture0: "character/generic/white",
+  texture1: "character/generic/normal",
+};
+
+/* Source File: star.mat */
+Asset.prototype.material.character.generic.effect.star = {
+  name: "character.generic.effect.star",
+  shader: "particle",
+  shadow: "false",
+  texture0: "character/generic/effect/star",
+};
+
+/* Source File: bloodsplash.mat */
+Asset.prototype.material.character.generic.effect.bloodsplash = {
+  name: "character.generic.effect.bloodsplash",
+  shader: "particle",
+  shadow: "false",
+  texture0: "character/generic/effect/bloodsplash",
+};
+
+/* Source File: airjump.mat */
+Asset.prototype.material.character.generic.effect.airjump = {
+  name: "character.generic.effect.airjump",
+  shader: "effect",
+  shadow: "false",
+  texture0: "character/generic/effect/airjump",
+};
+
+/* Source File: blooddrop.mat */
+Asset.prototype.material.character.generic.effect.blooddrop = {
+  name: "character.generic.effect.blooddrop",
+  shader: "particle",
+  shadow: "false",
+  texture0: "character/generic/effect/blooddrop",
 };
 
 /* Source File: iconlarge.mat */
 Asset.prototype.material.character.puff.ui.iconlarge = {
   name: "character.puff.ui.iconlarge",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/puff/ui/icon_lg",
 };
 
@@ -225,7 +485,7 @@ Asset.prototype.material.character.puff.ui.iconlarge = {
 Asset.prototype.material.character.puff.ui.meterrest = {
   name: "character.puff.ui.meterrest",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/puff/ui/meterrest",
 };
 
@@ -233,7 +493,7 @@ Asset.prototype.material.character.puff.ui.meterrest = {
 Asset.prototype.material.character.puff.ui.meterpound = {
   name: "character.puff.ui.meterpound",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/puff/ui/meterpound",
 };
 
@@ -241,16 +501,180 @@ Asset.prototype.material.character.puff.ui.meterpound = {
 Asset.prototype.material.character.puff.puff = {
   name: "character.puff.puff",
   shader: "player",
-  shadow: true,
-  texture0: "multi/default",
-  texture1: "multi/normal",
+  shadow: "true",
+  texture0: "character/puff/puff",
+  texture1: "character/puff/puff_normal",
+};
+
+/* Source File: reverse.mat */
+Asset.prototype.material.character.puff.reverse = {
+  name: "character.puff.reverse",
+  shader: "player",
+  shadow: "true",
+  texture0: "character/puff/reverse",
+  texture1: "character/puff/puff_normal",
+};
+
+/* Source File: gold.mat */
+Asset.prototype.material.character.puff.gold = {
+  name: "character.puff.gold",
+  shader: "playershiny",
+  shadow: "true",
+  texture0: "character/puff/puff",
+  texture1: "character/puff/puff_normal",
+  texture2: "character/puff/gold",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
+
+/* Source File: delta.mat */
+Asset.prototype.material.character.puff.delta = {
+  name: "character.puff.delta",
+  shader: "playerdelta",
+  shadow: "true",
+  texture0: "character/puff/puff",
+  texture1: "character/puff/puff_normal",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
+
+/* Source File: shockwave.mat */
+Asset.prototype.material.character.puff.effect.shockwave = {
+  name: "character.puff.effect.shockwave",
+  shader: "effect",
+  shadow: "false",
+  texture0: "character/puff/effect/shockwave",
+};
+
+/* Source File: line.mat */
+Asset.prototype.material.character.puff.effect.line = {
+  name: "character.puff.effect.line",
+  shader: "particlemodel",
+  shadow: "false",
+  texture0: "multi/hit/line",
+};
+
+/* Source File: dash.mat */
+Asset.prototype.material.character.puff.effect.dash = {
+  name: "character.puff.effect.dash",
+  shader: "particlesprite",
+  shadow: "false",
+  texture0: "character/puff/effect/dash",
+};
+
+/* Source File: restwave.mat */
+Asset.prototype.material.character.puff.effect.restwave = {
+  name: "character.puff.effect.restwave",
+  shader: "effect",
+  shadow: "false",
+  texture0: "character/puff/effect/hitwave",
+};
+
+/* Source File: sleepRB.mat */
+Asset.prototype.material.character.puff.effect.sleepRB = {
+  name: "character.puff.effect.sleepRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/puff/effect/z",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: smokeRB.mat */
+Asset.prototype.material.character.puff.effect.smokeRB = {
+  name: "character.puff.effect.smokeRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/puff/effect/smoke",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: hit.mat */
+Asset.prototype.material.character.puff.effect.hit = {
+  name: "character.puff.effect.hit",
+  shader: "particle",
+  shadow: "false",
+  texture0: "character/puff/effect/hit",
+};
+
+/* Source File: hitRB.mat */
+Asset.prototype.material.character.puff.effect.hitRB = {
+  name: "character.puff.effect.hitRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/puff/effect/hit",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: shockwaveRB.mat */
+Asset.prototype.material.character.puff.effect.shockwaveRB = {
+  name: "character.puff.effect.shockwaveRB",
+  shader: "effectRB",
+  shadow: "false",
+  texture0: "character/puff/effect/shockwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: dashRB.mat */
+Asset.prototype.material.character.puff.effect.dashRB = {
+  name: "character.puff.effect.dashRB",
+  shader: "particlespriteRB",
+  shadow: "false",
+  texture0: "character/puff/effect/dash",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: lineRB.mat */
+Asset.prototype.material.character.puff.effect.lineRB = {
+  name: "character.puff.effect.lineRB",
+  shader: "particlemodelRB",
+  shadow: "false",
+  texture0: "multi/hit/line",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: restwaveRB.mat */
+Asset.prototype.material.character.puff.effect.restwaveRB = {
+  name: "character.puff.effect.restwaveRB",
+  shader: "effectRB",
+  shadow: "false",
+  texture0: "character/puff/effect/hitwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: smoke.mat */
+Asset.prototype.material.character.puff.effect.smoke = {
+  name: "character.puff.effect.smoke",
+  shader: "particle",
+  shadow: "false",
+  texture0: "character/puff/effect/smoke",
+};
+
+/* Source File: hitwaveRB.mat */
+Asset.prototype.material.character.puff.effect.hitwaveRB = {
+  name: "character.puff.effect.hitwaveRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/puff/effect/hitwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: hitwave.mat */
+Asset.prototype.material.character.puff.effect.hitwave = {
+  name: "character.puff.effect.hitwave",
+  shader: "particle",
+  shadow: "false",
+  texture0: "character/puff/effect/hitwave",
 };
 
 /* Source File: sleep.mat */
 Asset.prototype.material.character.puff.effect.sleep = {
   name: "character.puff.effect.sleep",
   shader: "particle",
-  shadow: false,
+  shadow: "false",
   texture0: "character/puff/effect/z",
 };
 
@@ -258,7 +682,7 @@ Asset.prototype.material.character.puff.effect.sleep = {
 Asset.prototype.material.character.falco.ui.iconlarge = {
   name: "character.falco.ui.iconlarge",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/falco/ui/icon_lg",
 };
 
@@ -266,7 +690,7 @@ Asset.prototype.material.character.falco.ui.iconlarge = {
 Asset.prototype.material.character.falco.ui.meterdash = {
   name: "character.falco.ui.meterdash",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/falco/ui/meterdash",
 };
 
@@ -274,107 +698,106 @@ Asset.prototype.material.character.falco.ui.meterdash = {
 Asset.prototype.material.character.falco.ui.meterblip = {
   name: "character.falco.ui.meterblip",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/falco/ui/meterblip",
 };
+
+/* Source File: reverse.mat */
+Asset.prototype.material.character.falco.reverse = {
+  name: "character.falco.reverse",
+  shader: "player",
+  shadow: "true",
+  texture0: "character/falco/reverse",
+  texture1: "character/falco/falco_normal",
+};
+
+/* Source File: gold.mat */
+Asset.prototype.material.character.falco.gold = {
+  name: "character.falco.gold",
+  shader: "playershiny",
+  shadow: "true",
+  texture0: "character/falco/falco",
+  texture1: "character/falco/falco_normal",
+  texture2: "character/falco/gold",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
 
 /* Source File: falco.mat */
 Asset.prototype.material.character.falco.falco = {
   name: "character.falco.falco",
   shader: "player",
-  shadow: true,
-  texture0: "multi/default",
-  texture1: "multi/normal",
+  shadow: "true",
+  texture0: "character/falco/falco",
+  texture1: "character/falco/falco_normal",
 };
 
-/* Source File: charge.mat */
-Asset.prototype.material.character.falco.effect.charge = {
-  name: "character.falco.effect.charge",
-  shader: "effect_fire_plane",
-  shadow: false,
-  texture0: "character/falco/effect/chargemask",
-  texture1: "character/falco/effect/firecolor",
+/* Source File: delta.mat */
+Asset.prototype.material.character.falco.delta = {
+  name: "character.falco.delta",
+  shader: "playerdelta",
+  shadow: "true",
+  texture0: "character/falco/falco",
+  texture1: "character/falco/falco_normal",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
+
+/* Source File: shockwave.mat */
+Asset.prototype.material.character.falco.effect.shockwave = {
+  name: "character.falco.effect.shockwave",
+  shader: "effect2tone",
+  shadow: "false",
+  texture0: "character/falco/effect/shockwave",
 };
 
-/* Source File: iconlarge.mat */
-Asset.prototype.material.character.player.ui.iconlarge = {
-  name: "character.player.ui.iconlarge",
-  shader: "simpletrans",
-  shadow: false,
-  texture0: "character/player/ui/icon_lg",
+/* Source File: blastRB.mat */
+Asset.prototype.material.character.falco.effect.blastRB = {
+  name: "character.falco.effect.blastRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/falco/effect/shockwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
 };
 
-/* Source File: meterstub.mat */
-Asset.prototype.material.character.player.ui.meterstub = {
-  name: "character.player.ui.meterstub",
-  shader: "simpletrans",
-  shadow: false,
-  texture0: "character/player/ui/meterstub",
+/* Source File: shockwaveRB.mat */
+Asset.prototype.material.character.falco.effect.shockwaveRB = {
+  name: "character.falco.effect.shockwaveRB",
+  shader: "effectRB",
+  shadow: "false",
+  texture0: "character/falco/effect/shockwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
 };
 
-/* Source File: targetcircle.mat */
-Asset.prototype.material.character.player.decal.targetcircle = {
-  name: "character.player.decal.targetcircle",
-  shader: "decal_glow",
-  shadow: false,
-  texture0: "character/player/decal/targetdecal",
+/* Source File: flashRB.mat */
+Asset.prototype.material.character.falco.effect.flashRB = {
+  name: "character.falco.effect.flashRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/falco/effect/flash",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
 };
 
-/* Source File: bloodsplat.mat */
-Asset.prototype.material.character.player.decal.bloodsplat = {
-  name: "character.player.decal.bloodsplat",
-  shader: "decal",
-  shadow: false,
-  texture0: "character/player/decal/bloodsplat",
-  texture1: "character/player/decal/bloodsplatnormal",
+/* Source File: blast.mat */
+Asset.prototype.material.character.falco.effect.blast = {
+  name: "character.falco.effect.blast",
+  shader: "particle2tone",
+  shadow: "false",
+  texture0: "character/falco/effect/shockwave",
 };
 
-/* Source File: bloodsplatsmall.mat */
-Asset.prototype.material.character.player.decal.bloodsplatsmall = {
-  name: "character.player.decal.bloodsplatsmall",
-  shader: "decal",
-  shadow: false,
-  texture0: "character/player/decal/bloodsplatsmall",
-  texture1: "character/player/decal/bloodsplatsmallnormal",
-};
-
-/* Source File: star.mat */
-Asset.prototype.material.character.player.effect.star = {
-  name: "character.player.effect.star",
+/* Source File: flash.mat */
+Asset.prototype.material.character.falco.effect.flash = {
+  name: "character.falco.effect.flash",
   shader: "particle",
-  shadow: false,
-  texture0: "character/player/effect/star",
-};
-
-/* Source File: bloodsplash.mat */
-Asset.prototype.material.character.player.effect.bloodsplash = {
-  name: "character.player.effect.bloodsplash",
-  shader: "particle",
-  shadow: false,
-  texture0: "character/player/effect/bloodsplash",
-};
-
-/* Source File: airjump.mat */
-Asset.prototype.material.character.player.effect.airjump = {
-  name: "character.player.effect.airjump",
-  shader: "effect",
-  shadow: false,
-  texture0: "character/player/effect/airjump",
-};
-
-/* Source File: blooddrop.mat */
-Asset.prototype.material.character.player.effect.blooddrop = {
-  name: "character.player.effect.blooddrop",
-  shader: "particle",
-  shadow: false,
-  texture0: "character/player/effect/blooddrop",
+  shadow: "false",
+  texture0: "character/falco/effect/flash",
 };
 
 /* Source File: metercounter.mat */
 Asset.prototype.material.character.marth.ui.metercounter = {
   name: "character.marth.ui.metercounter",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/marth/ui/metercounter",
 };
 
@@ -382,7 +805,7 @@ Asset.prototype.material.character.marth.ui.metercounter = {
 Asset.prototype.material.character.marth.ui.iconlarge = {
   name: "character.marth.ui.iconlarge",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/marth/ui/icon_lg",
 };
 
@@ -390,32 +813,92 @@ Asset.prototype.material.character.marth.ui.iconlarge = {
 Asset.prototype.material.character.marth.ui.meterslash = {
   name: "character.marth.ui.meterslash",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/marth/ui/meterslash",
+};
+
+/* Source File: reverse.mat */
+Asset.prototype.material.character.marth.reverse = {
+  name: "character.marth.reverse",
+  shader: "player",
+  shadow: "true",
+  texture0: "character/marth/reverse",
+  texture1: "character/marth/marth_normal",
 };
 
 /* Source File: marth.mat */
 Asset.prototype.material.character.marth.marth = {
   name: "character.marth.marth",
   shader: "player",
-  shadow: true,
-  texture0: "multi/default",
-  texture1: "multi/normal",
+  shadow: "true",
+  texture0: "character/marth/marth",
+  texture1: "character/marth/marth_normal",
 };
+
+/* Source File: gold.mat */
+Asset.prototype.material.character.marth.gold = {
+  name: "character.marth.gold",
+  shader: "playershiny",
+  shadow: "true",
+  texture0: "character/marth/marth",
+  texture1: "character/marth/marth_normal",
+  texture2: "character/marth/gold",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
+
+/* Source File: delta.mat */
+Asset.prototype.material.character.marth.delta = {
+  name: "character.marth.delta",
+  shader: "playerdelta",
+  shadow: "true",
+  texture0: "character/marth/marth",
+  texture1: "character/marth/marth_normal",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
 
 /* Source File: shockwave.mat */
 Asset.prototype.material.character.marth.effect.shockwave = {
   name: "character.marth.effect.shockwave",
-  shader: "particle",
-  shadow: false,
+  shader: "particle2tone",
+  shadow: "false",
   texture0: "character/marth/effect/shockwave",
+};
+
+/* Source File: shockwaveGroundRB.mat */
+Asset.prototype.material.character.marth.effect.shockwaveGroundRB = {
+  name: "character.marth.effect.shockwaveGroundRB",
+  shader: "effectRB",
+  shadow: "false",
+  texture0: "character/marth/effect/shockwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: slashRB.mat */
+Asset.prototype.material.character.marth.effect.slashRB = {
+  name: "character.marth.effect.slashRB",
+  shader: "effect_slashRB",
+  shadow: "false",
+  texture0: "character/marth/effect/slashmask",
+  texture1: "character/marth/effect/slashgrad",
+  texture2: "multi/rainbow_low",
+  texture3: "multi/rainbow_high",
+};
+
+/* Source File: riposteRB.mat */
+Asset.prototype.material.character.marth.effect.riposteRB = {
+  name: "character.marth.effect.riposteRB",
+  shader: "effect_slashRB",
+  shadow: "false",
+  texture0: "character/marth/effect/ripostemask",
+  texture1: "character/marth/effect/slashgrad",
+  texture2: "multi/rainbow_low",
+  texture3: "multi/rainbow_high",
 };
 
 /* Source File: shockwaveGround.mat */
 Asset.prototype.material.character.marth.effect.shockwaveGround = {
   name: "character.marth.effect.shockwaveGround",
-  shader: "effect",
-  shadow: false,
+  shader: "effect2tone",
+  shadow: "false",
   texture0: "character/marth/effect/shockwave",
 };
 
@@ -423,7 +906,7 @@ Asset.prototype.material.character.marth.effect.shockwaveGround = {
 Asset.prototype.material.character.marth.effect.slash = {
   name: "character.marth.effect.slash",
   shader: "effect_slash",
-  shadow: false,
+  shadow: "false",
   texture0: "character/marth/effect/slashmask",
   texture1: "character/marth/effect/slashgrad",
 };
@@ -432,16 +915,26 @@ Asset.prototype.material.character.marth.effect.slash = {
 Asset.prototype.material.character.marth.effect.riposte = {
   name: "character.marth.effect.riposte",
   shader: "effect_slash",
-  shadow: false,
+  shadow: "false",
   texture0: "character/marth/effect/ripostemask",
   texture1: "character/marth/effect/slashgrad",
+};
+
+/* Source File: shockwaveRB.mat */
+Asset.prototype.material.character.marth.effect.shockwaveRB = {
+  name: "character.marth.effect.shockwaveRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/marth/effect/shockwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
 };
 
 /* Source File: iconlarge.mat */
 Asset.prototype.material.character.captain.ui.iconlarge = {
   name: "character.captain.ui.iconlarge",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/captain/ui/icon_lg",
 };
 
@@ -449,7 +942,7 @@ Asset.prototype.material.character.captain.ui.iconlarge = {
 Asset.prototype.material.character.captain.ui.meterkick = {
   name: "character.captain.ui.meterkick",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/captain/ui/meterkick",
 };
 
@@ -457,24 +950,132 @@ Asset.prototype.material.character.captain.ui.meterkick = {
 Asset.prototype.material.character.captain.ui.meterpunch = {
   name: "character.captain.ui.meterpunch",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/captain/ui/meterpunch",
+};
+
+/* Source File: indicator.mat */
+Asset.prototype.material.character.captain.decal.indicator = {
+  name: "character.captain.decal.indicator",
+  shader: "decal_glow",
+  shadow: "false",
+  texture0: "character/captain/decal/indicator",
 };
 
 /* Source File: captain.mat */
 Asset.prototype.material.character.captain.captain = {
   name: "character.captain.captain",
   shader: "player",
-  shadow: true,
-  texture0: "multi/default",
-  texture1: "multi/normal",
+  shadow: "true",
+  texture0: "character/captain/captain",
+  texture1: "character/captain/captain_normal",
+};
+
+/* Source File: reverse.mat */
+Asset.prototype.material.character.captain.reverse = {
+  name: "character.captain.reverse",
+  shader: "player",
+  shadow: "true",
+  texture0: "character/captain/reverse",
+  texture1: "character/captain/captain_normal",
+};
+
+/* Source File: gold.mat */
+Asset.prototype.material.character.captain.gold = {
+  name: "character.captain.gold",
+  shader: "playershiny",
+  shadow: "true",
+  texture0: "character/captain/captain",
+  texture1: "character/captain/captain_normal",
+  texture2: "character/captain/gold",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
+
+/* Source File: delta.mat */
+Asset.prototype.material.character.captain.delta = {
+  name: "character.captain.delta",
+  shader: "playerdelta",
+  shadow: "true",
+  texture0: "character/captain/captain",
+  texture1: "character/captain/captain_normal",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
+
+/* Source File: shockwave.mat */
+Asset.prototype.material.character.captain.effect.shockwave = {
+  name: "character.captain.effect.shockwave",
+  shader: "effect2tone",
+  shadow: "false",
+  texture0: "character/captain/effect/shockwave",
+};
+
+/* Source File: blastRB.mat */
+Asset.prototype.material.character.captain.effect.blastRB = {
+  name: "character.captain.effect.blastRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/captain/effect/shockwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: rayRB.mat */
+Asset.prototype.material.character.captain.effect.rayRB = {
+  name: "character.captain.effect.rayRB",
+  shader: "particlemodelRB",
+  shadow: "false",
+  texture0: "character/captain/effect/ray",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: shockwaveRB.mat */
+Asset.prototype.material.character.captain.effect.shockwaveRB = {
+  name: "character.captain.effect.shockwaveRB",
+  shader: "effectRB",
+  shadow: "false",
+  texture0: "character/captain/effect/shockwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: flashRB.mat */
+Asset.prototype.material.character.captain.effect.flashRB = {
+  name: "character.captain.effect.flashRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/captain/effect/flash",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: ray.mat */
+Asset.prototype.material.character.captain.effect.ray = {
+  name: "character.captain.effect.ray",
+  shader: "particlemodel",
+  shadow: "false",
+  texture0: "character/captain/effect/ray",
+};
+
+/* Source File: blast.mat */
+Asset.prototype.material.character.captain.effect.blast = {
+  name: "character.captain.effect.blast",
+  shader: "particle2tone",
+  shadow: "false",
+  texture0: "character/captain/effect/shockwave",
+};
+
+/* Source File: flash.mat */
+Asset.prototype.material.character.captain.effect.flash = {
+  name: "character.captain.effect.flash",
+  shader: "particle",
+  shadow: "false",
+  texture0: "character/captain/effect/flash",
 };
 
 /* Source File: iconlarge.mat */
 Asset.prototype.material.character.shiek.ui.iconlarge = {
   name: "character.shiek.ui.iconlarge",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/shiek/ui/icon_lg",
 };
 
@@ -482,24 +1083,62 @@ Asset.prototype.material.character.shiek.ui.iconlarge = {
 Asset.prototype.material.character.shiek.ui.meterblip = {
   name: "character.shiek.ui.meterblip",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/shiek/ui/meterblip",
 };
+
+/* Source File: reverse.mat */
+Asset.prototype.material.character.shiek.reverse = {
+  name: "character.shiek.reverse",
+  shader: "player",
+  shadow: "true",
+  texture0: "character/shiek/reverse",
+  texture1: "character/shiek/shiek_normal",
+};
+
+/* Source File: gold.mat */
+Asset.prototype.material.character.shiek.gold = {
+  name: "character.shiek.gold",
+  shader: "playershiny",
+  shadow: "true",
+  texture0: "character/shiek/shiek",
+  texture1: "character/shiek/shiek_normal",
+  texture2: "character/shiek/gold",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
 
 /* Source File: shiek.mat */
 Asset.prototype.material.character.shiek.shiek = {
   name: "character.shiek.shiek",
   shader: "player",
-  shadow: true,
-  texture0: "multi/default",
-  texture1: "multi/normal",
+  shadow: "true",
+  texture0: "character/shiek/shiek",
+  texture1: "character/shiek/shiek_normal",
+};
+
+/* Source File: delta.mat */
+Asset.prototype.material.character.shiek.delta = {
+  name: "character.shiek.delta",
+  shader: "playerdelta",
+  shadow: "true",
+  texture0: "character/shiek/shiek",
+  texture1: "character/shiek/shiek_normal",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
+
+/* Source File: markwaveRB.mat */
+Asset.prototype.material.character.shiek.effect.markwaveRB = {
+  name: "character.shiek.effect.markwaveRB",
+  shader: "effectRB",
+  shadow: "false",
+  texture0: "character/shiek/effect/markwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
 };
 
 /* Source File: explode.mat */
 Asset.prototype.material.character.shiek.effect.explode = {
   name: "character.shiek.effect.explode",
   shader: "particle",
-  shadow: false,
+  shadow: "false",
   texture0: "character/shiek/effect/tempexplode",
 };
 
@@ -507,15 +1146,71 @@ Asset.prototype.material.character.shiek.effect.explode = {
 Asset.prototype.material.character.shiek.effect.shockwave = {
   name: "character.shiek.effect.shockwave",
   shader: "effect",
-  shadow: false,
+  shadow: "false",
   texture0: "character/shiek/effect/shockwave",
+};
+
+/* Source File: line.mat */
+Asset.prototype.material.character.shiek.effect.line = {
+  name: "character.shiek.effect.line",
+  shader: "particlemodel",
+  shadow: "false",
+  texture0: "character/shiek/effect/line",
+};
+
+/* Source File: markwave.mat */
+Asset.prototype.material.character.shiek.effect.markwave = {
+  name: "character.shiek.effect.markwave",
+  shader: "effect2tone",
+  shadow: "false",
+  texture0: "character/shiek/effect/markwave",
+};
+
+/* Source File: markRB.mat */
+Asset.prototype.material.character.shiek.effect.markRB = {
+  name: "character.shiek.effect.markRB",
+  shader: "effectRB",
+  shadow: "false",
+  texture0: "character/shiek/effect/mark",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: shockwaveRB.mat */
+Asset.prototype.material.character.shiek.effect.shockwaveRB = {
+  name: "character.shiek.effect.shockwaveRB",
+  shader: "effectRB",
+  shadow: "false",
+  texture0: "character/shiek/effect/shockwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: flashRB.mat */
+Asset.prototype.material.character.shiek.effect.flashRB = {
+  name: "character.shiek.effect.flashRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/shiek/effect/flash",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: lineRB.mat */
+Asset.prototype.material.character.shiek.effect.lineRB = {
+  name: "character.shiek.effect.lineRB",
+  shader: "particlemodelRB",
+  shadow: "false",
+  texture0: "character/shiek/effect/line",
+  texture1: "multi/red_high",
+  texture2: "multi/white",
 };
 
 /* Source File: smoke.mat */
 Asset.prototype.material.character.shiek.effect.smoke = {
   name: "character.shiek.effect.smoke",
   shader: "particle",
-  shadow: false,
+  shadow: "false",
   texture0: "character/shiek/effect/smoke",
 };
 
@@ -523,7 +1218,7 @@ Asset.prototype.material.character.shiek.effect.smoke = {
 Asset.prototype.material.character.shiek.effect.mark = {
   name: "character.shiek.effect.mark",
   shader: "effect",
-  shadow: false,
+  shadow: "false",
   texture0: "character/shiek/effect/mark",
 };
 
@@ -531,7 +1226,7 @@ Asset.prototype.material.character.shiek.effect.mark = {
 Asset.prototype.material.character.shiek.effect.flash = {
   name: "character.shiek.effect.flash",
   shader: "particle",
-  shadow: false,
+  shadow: "false",
   texture0: "character/shiek/effect/flash",
 };
 
@@ -539,7 +1234,7 @@ Asset.prototype.material.character.shiek.effect.flash = {
 Asset.prototype.material.character.inferno.ui.iconlarge = {
   name: "character.inferno.ui.iconlarge",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/inferno/ui/icon_lg",
 };
 
@@ -547,8 +1242,17 @@ Asset.prototype.material.character.inferno.ui.iconlarge = {
 Asset.prototype.material.character.inferno.inferno = {
   name: "character.inferno.inferno",
   shader: "player",
-  shadow: true,
+  shadow: "true",
   texture0: "character/inferno/inferno",
+  texture1: "character/inferno/inferno_normal",
+};
+
+/* Source File: hat.mat */
+Asset.prototype.material.character.fox.hat = {
+  name: "character.fox.hat",
+  shader: "default",
+  shadow: "true",
+  texture0: "character/fox/hat",
   texture1: "multi/normal",
 };
 
@@ -556,7 +1260,7 @@ Asset.prototype.material.character.inferno.inferno = {
 Asset.prototype.material.character.fox.ui.iconlarge = {
   name: "character.fox.ui.iconlarge",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/fox/ui/icon_lg",
 };
 
@@ -564,7 +1268,7 @@ Asset.prototype.material.character.fox.ui.iconlarge = {
 Asset.prototype.material.character.fox.ui.meterdash = {
   name: "character.fox.ui.meterdash",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/fox/ui/meterdash",
 };
 
@@ -572,7 +1276,7 @@ Asset.prototype.material.character.fox.ui.meterdash = {
 Asset.prototype.material.character.fox.ui.meterblip = {
   name: "character.fox.ui.meterblip",
   shader: "simpletrans",
-  shadow: false,
+  shadow: "false",
   texture0: "character/fox/ui/meterblip",
 };
 
@@ -580,68 +1284,290 @@ Asset.prototype.material.character.fox.ui.meterblip = {
 Asset.prototype.material.character.fox.fox = {
   name: "character.fox.fox",
   shader: "player",
-  shadow: true,
-  texture0: "multi/default",
-  texture1: "multi/normal",
+  shadow: "true",
+  texture0: "character/fox/fox",
+  texture1: "character/fox/fox_normal",
 };
+
+/* Source File: reverse.mat */
+Asset.prototype.material.character.fox.reverse = {
+  name: "character.fox.reverse",
+  shader: "player",
+  shadow: "true",
+  texture0: "character/fox/reverse",
+  texture1: "character/fox/fox_normal",
+};
+
+/* Source File: gold.mat */
+Asset.prototype.material.character.fox.gold = {
+  name: "character.fox.gold",
+  shader: "playershiny",
+  shadow: "true",
+  texture0: "character/fox/fox",
+  texture1: "character/fox/fox_normal",
+  texture2: "character/fox/gold",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
+
+/* Source File: delta.mat */
+Asset.prototype.material.character.fox.delta = {
+  name: "character.fox.delta",
+  shader: "playerdelta",
+  shadow: "true",
+  texture0: "character/fox/fox",
+  texture1: "character/fox/fox_normal",
+  cube: ["multi/reflect/space0","multi/reflect/space1","multi/reflect/space2","multi/reflect/space3","multi/reflect/space4","multi/reflect/space5",],};
 
 /* Source File: shockwave.mat */
 Asset.prototype.material.character.fox.effect.shockwave = {
   name: "character.fox.effect.shockwave",
-  shader: "particle",
-  shadow: false,
+  shader: "effect2tone",
+  shadow: "false",
   texture0: "character/fox/effect/shockwave",
+};
+
+/* Source File: sparkRB.mat */
+Asset.prototype.material.character.fox.effect.sparkRB = {
+  name: "character.fox.effect.sparkRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/fox/effect/spark",
+  texture1: "multi/red_low",
+  texture2: "multi/red_high",
+};
+
+/* Source File: hitA.mat */
+Asset.prototype.material.character.fox.effect.hitA = {
+  name: "character.fox.effect.hitA",
+  shader: "particle2tone",
+  shadow: "false",
+  texture0: "character/fox/effect/hit_a",
+};
+
+/* Source File: flashDelta.mat */
+Asset.prototype.material.character.fox.effect.flashDelta = {
+  name: "character.fox.effect.flashDelta",
+  shader: "particle2tone",
+  shadow: "false",
+  texture0: "character/fox/effect/flash_delta",
+};
+
+/* Source File: blipDelta.mat */
+Asset.prototype.material.character.fox.effect.blipDelta = {
+  name: "character.fox.effect.blipDelta",
+  shader: "particle2tone",
+  shadow: "false",
+  texture0: "character/fox/effect/blip_delta",
 };
 
 /* Source File: speedline.mat */
 Asset.prototype.material.character.fox.effect.speedline = {
   name: "character.fox.effect.speedline",
   shader: "particle2tone",
-  shadow: false,
+  shadow: "false",
   texture0: "character/fox/effect/speedline",
 };
 
-/* Source File: blipBright.mat */
-Asset.prototype.material.character.fox.effect.blipBright = {
-  name: "character.fox.effect.blipBright",
-  shader: "particle2tone",
-  shadow: false,
-  texture0: "character/fox/effect/blip_bright",
+/* Source File: initialRB.mat */
+Asset.prototype.material.character.fox.effect.initialRB = {
+  name: "character.fox.effect.initialRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/fox/effect/blip_init",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
 };
 
 /* Source File: spark.mat */
 Asset.prototype.material.character.fox.effect.spark = {
   name: "character.fox.effect.spark",
-  shader: "particle",
-  shadow: false,
+  shader: "particle2tone",
+  shadow: "false",
   texture0: "character/fox/effect/spark",
+};
+
+/* Source File: speedlineRB.mat */
+Asset.prototype.material.character.fox.effect.speedlineRB = {
+  name: "character.fox.effect.speedlineRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/fox/effect/speedline",
+  texture1: "multi/red_low",
+  texture2: "multi/white",
+};
+
+/* Source File: shockwaveRB.mat */
+Asset.prototype.material.character.fox.effect.shockwaveRB = {
+  name: "character.fox.effect.shockwaveRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/fox/effect/shockwave",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: flashRB.mat */
+Asset.prototype.material.character.fox.effect.flashRB = {
+  name: "character.fox.effect.flashRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/fox/effect/flash",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: blipRB.mat */
+Asset.prototype.material.character.fox.effect.blipRB = {
+  name: "character.fox.effect.blipRB",
+  shader: "particleRB",
+  shadow: "false",
+  texture0: "character/fox/effect/blip",
+  texture1: "multi/rainbow_low",
+  texture2: "multi/rainbow_high",
+};
+
+/* Source File: hitB.mat */
+Asset.prototype.material.character.fox.effect.hitB = {
+  name: "character.fox.effect.hitB",
+  shader: "particle2tone",
+  shadow: "false",
+  texture0: "character/fox/effect/hit_b",
+};
+
+/* Source File: initialDelta.mat */
+Asset.prototype.material.character.fox.effect.initialDelta = {
+  name: "character.fox.effect.initialDelta",
+  shader: "particle2tone",
+  shadow: "false",
+  texture0: "character/fox/effect/blip_init_delta",
+};
+
+/* Source File: initial.mat */
+Asset.prototype.material.character.fox.effect.initial = {
+  name: "character.fox.effect.initial",
+  shader: "particle2tone",
+  shadow: "false",
+  texture0: "character/fox/effect/blip_init",
+};
+
+/* Source File: flash.mat */
+Asset.prototype.material.character.fox.effect.flash = {
+  name: "character.fox.effect.flash",
+  shader: "particle2tone",
+  shadow: "false",
+  texture0: "character/fox/effect/flash",
 };
 
 /* Source File: blip.mat */
 Asset.prototype.material.character.fox.effect.blip = {
   name: "character.fox.effect.blip",
   shader: "particle2tone",
-  shadow: false,
+  shadow: "false",
   texture0: "character/fox/effect/blip",
 };
 
+/* Source File: grid.mat */
+Asset.prototype.material.sky.vapor.grid = {
+  name: "sky.vapor.grid",
+  shader: "skyvaporgrid",
+  shadow: "false",
+  texture0: "sky/vapor/grid",
+  texture1: "sky/final/mask",
+};
+
+/* Source File: comet.mat */
+Asset.prototype.material.sky.vapor.comet = {
+  name: "sky.vapor.comet",
+  shader: "finalcomet",
+  shadow: "false",
+  texture0: "sky/final/comet",
+  texture1: "sky/vapor/grad",
+};
+
+/* Source File: outer.mat */
+Asset.prototype.material.sky.final.outer = {
+  name: "sky.final.outer",
+  shader: "finalout",
+  shadow: "false",
+  texture0: "sky/final/mask",
+  texture1: "sky/final/star_multi",
+};
+
+/* Source File: comet.mat */
+Asset.prototype.material.sky.final.comet = {
+  name: "sky.final.comet",
+  shader: "finalcomet",
+  shadow: "false",
+  texture0: "sky/final/comet",
+  texture1: "sky/final/rainbow",
+};
+
+/* Source File: space.mat */
+Asset.prototype.material.sky.final.space = {
+  name: "sky.final.space",
+  shader: "finalspace",
+  shadow: "false",
+  texture0: "sky/final/space",
+  texture1: "sky/final/mask",
+  texture2: "sky/final/star_multi",
+};
+
+/* Source File: inner.mat */
+Asset.prototype.material.sky.final.inner = {
+  name: "sky.final.inner",
+  shader: "finalin",
+  shadow: "false",
+  texture0: "sky/final/nebula_multi",
+  texture1: "sky/final/nebula_color",
+  texture2: "sky/final/mask",
+};
+
+/* Source File: nebula.mat */
+Asset.prototype.material.sky.final.nebula = {
+  name: "sky.final.nebula",
+  shader: "finalspace",
+  shadow: "false",
+  texture0: "sky/final/nebula_multi",
+  texture1: "sky/final/nebula_color",
+  texture2: "sky/final/mask",
+};
+
+/* Source File: void.mat */
+Asset.prototype.material.sky.gold.void = {
+  name: "sky.gold.void",
+  shader: "skygoldsky",
+  shadow: "false",
+  texture0: "sky/gold/void",
+};
+
+/* Source File: cloud.mat */
+Asset.prototype.material.sky.gold.cloud = {
+  name: "sky.gold.cloud",
+  shader: "skygoldcloud",
+  shadow: "false",
+  texture0: "sky/gold/cloud",
+};
+
 /* Source File: sky.mat */
-Asset.prototype.material.sky.final.sky = {
-  name: "sky.final.sky",
-  shader: "final_space",
-  shadow: false,
-  texture0: "sky/final/space_color",
-  texture1: "sky/final/lines",
-  texture2: "sky/final/multi_space",
-  texture3: "sky/final/twink",
-  texture4: "multi/multi_dif",
+Asset.prototype.material.sky.gold.sky = {
+  name: "sky.gold.sky",
+  shader: "skygoldsky",
+  shadow: "false",
+  texture0: "sky/gold/sky",
+};
+
+/* Source File: earth.mat */
+Asset.prototype.material.sky.orbit.earth = {
+  name: "sky.orbit.earth",
+  shader: "finalspace",
+  shadow: "false",
+  texture0: "sky/final/earth",
 };
 
 /* Source File: metal_rough.mat */
 Asset.prototype.material.map.tin.metal_rough = {
   name: "map.tin.metal_rough",
   shader: "tin",
-  shadow: true,
+  shadow: "true",
   texture0: "map/tin/metal_rough",
   texture1: "map/tin/metal_rough_normal",
   texture2: "map/tin/edge_color",
@@ -652,7 +1578,7 @@ Asset.prototype.material.map.tin.metal_rough = {
 Asset.prototype.material.map.tin.grid = {
   name: "map.tin.grid",
   shader: "tin_grid",
-  shadow: true,
+  shadow: "true",
   texture0: "map/tin/grid",
   texture1: "map/tin/flat_normal",
   texture2: "map/tin/edge_color",
@@ -664,7 +1590,7 @@ Asset.prototype.material.map.tin.grid = {
 Asset.prototype.material.map.tin.light = {
   name: "map.tin.light",
   shader: "glow",
-  shadow: true,
+  shadow: "true",
   texture0: "map/tin/light",
 };
 
@@ -672,7 +1598,7 @@ Asset.prototype.material.map.tin.light = {
 Asset.prototype.material.map.tin.metal_dark = {
   name: "map.tin.metal_dark",
   shader: "tin",
-  shadow: true,
+  shadow: "true",
   texture0: "map/tin/metal_dark",
   texture1: "map/tin/flat_normal",
   texture2: "map/tin/edge_color",
@@ -683,7 +1609,7 @@ Asset.prototype.material.map.tin.metal_dark = {
 Asset.prototype.material.map.tin.orb = {
   name: "map.tin.orb",
   shader: "orb",
-  shadow: false,
+  shadow: "false",
   texture0: "multi/multi_dif",
 };
 
@@ -691,7 +1617,7 @@ Asset.prototype.material.map.tin.orb = {
 Asset.prototype.material.map.tin.metal_light = {
   name: "map.tin.metal_light",
   shader: "tin",
-  shadow: true,
+  shadow: "true",
   texture0: "map/tin/metal",
   texture1: "map/tin/flat_normal",
   texture2: "map/tin/edge_color",
@@ -702,7 +1628,7 @@ Asset.prototype.material.map.tin.metal_light = {
 Asset.prototype.material.map.copper.metal_rough = {
   name: "map.copper.metal_rough",
   shader: "copper_wall",
-  shadow: true,
+  shadow: "true",
   texture0: "map/copper/metal_rough",
   texture1: "map/copper/cross_normal",
   texture2: "map/copper/edge_color",
@@ -713,7 +1639,7 @@ Asset.prototype.material.map.copper.metal_rough = {
 Asset.prototype.material.map.copper.field = {
   name: "map.copper.field",
   shader: "glow",
-  shadow: false,
+  shadow: "false",
   texture0: "map/copper/light",
 };
 
@@ -721,7 +1647,7 @@ Asset.prototype.material.map.copper.field = {
 Asset.prototype.material.map.copper.light = {
   name: "map.copper.light",
   shader: "glow",
-  shadow: true,
+  shadow: "true",
   texture0: "map/copper/light",
 };
 
@@ -729,7 +1655,7 @@ Asset.prototype.material.map.copper.light = {
 Asset.prototype.material.map.copper.metal_dark = {
   name: "map.copper.metal_dark",
   shader: "tin",
-  shadow: true,
+  shadow: "true",
   texture0: "map/copper/metal_dark",
   texture1: "map/copper/flat_normal",
   texture2: "map/copper/edge_color",
@@ -740,7 +1666,7 @@ Asset.prototype.material.map.copper.metal_dark = {
 Asset.prototype.material.map.copper.box = {
   name: "map.copper.box",
   shader: "cube",
-  shadow: false,
+  shadow: "false",
   texture0: "map/copper/cube",
   texture1: "multi/multi_dif",
 };
@@ -749,7 +1675,7 @@ Asset.prototype.material.map.copper.box = {
 Asset.prototype.material.map.copper.metal_light = {
   name: "map.copper.metal_light",
   shader: "tin",
-  shadow: true,
+  shadow: "true",
   texture0: "map/copper/metal",
   texture1: "map/copper/flat_normal",
   texture2: "map/copper/edge_color",
@@ -760,7 +1686,7 @@ Asset.prototype.material.map.copper.metal_light = {
 Asset.prototype.material.map.gold.rose = {
   name: "map.gold.rose",
   shader: "goldmask",
-  shadow: false,
+  shadow: "mask",
   texture0: "map/gold/flower_rose",
 };
 
@@ -768,7 +1694,7 @@ Asset.prototype.material.map.gold.rose = {
 Asset.prototype.material.map.gold.log = {
   name: "map.gold.log",
   shader: "gold2x",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/log",
 };
 
@@ -776,7 +1702,7 @@ Asset.prototype.material.map.gold.log = {
 Asset.prototype.material.map.gold.dirt = {
   name: "map.gold.dirt",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/dirt",
 };
 
@@ -784,7 +1710,7 @@ Asset.prototype.material.map.gold.dirt = {
 Asset.prototype.material.map.gold.fern = {
   name: "map.gold.fern",
   shader: "goldmask",
-  shadow: false,
+  shadow: "false",
   texture0: "map/gold/fern",
 };
 
@@ -792,7 +1718,7 @@ Asset.prototype.material.map.gold.fern = {
 Asset.prototype.material.map.gold.cobble = {
   name: "map.gold.cobble",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/cobblestone",
 };
 
@@ -800,7 +1726,7 @@ Asset.prototype.material.map.gold.cobble = {
 Asset.prototype.material.map.gold.tallGrass = {
   name: "map.gold.tallGrass",
   shader: "goldmask",
-  shadow: false,
+  shadow: "mask",
   texture0: "map/gold/tallgrass",
 };
 
@@ -808,7 +1734,7 @@ Asset.prototype.material.map.gold.tallGrass = {
 Asset.prototype.material.map.gold.water = {
   name: "map.gold.water",
   shader: "goldwater",
-  shadow: false,
+  shadow: "false",
   texture0: "map/gold/water",
 };
 
@@ -816,7 +1742,7 @@ Asset.prototype.material.map.gold.water = {
 Asset.prototype.material.map.gold.book = {
   name: "map.gold.book",
   shader: "gold2x",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/book",
 };
 
@@ -824,7 +1750,7 @@ Asset.prototype.material.map.gold.book = {
 Asset.prototype.material.map.gold.brick = {
   name: "map.gold.brick",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/stonebrick",
 };
 
@@ -832,7 +1758,7 @@ Asset.prototype.material.map.gold.brick = {
 Asset.prototype.material.map.gold.gravel = {
   name: "map.gold.gravel",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/gravel",
 };
 
@@ -840,7 +1766,7 @@ Asset.prototype.material.map.gold.gravel = {
 Asset.prototype.material.map.gold.dandelion = {
   name: "map.gold.dandelion",
   shader: "goldmask",
-  shadow: false,
+  shadow: "mask",
   texture0: "map/gold/flower_dandelion",
 };
 
@@ -848,7 +1774,7 @@ Asset.prototype.material.map.gold.dandelion = {
 Asset.prototype.material.map.gold.bedrock = {
   name: "map.gold.bedrock",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/bedrock",
 };
 
@@ -856,7 +1782,7 @@ Asset.prototype.material.map.gold.bedrock = {
 Asset.prototype.material.map.gold.wood = {
   name: "map.gold.wood",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/planks_oak",
 };
 
@@ -864,7 +1790,7 @@ Asset.prototype.material.map.gold.wood = {
 Asset.prototype.material.map.gold.slab = {
   name: "map.gold.slab",
   shader: "gold2x",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/slab",
 };
 
@@ -872,7 +1798,7 @@ Asset.prototype.material.map.gold.slab = {
 Asset.prototype.material.map.gold.sand = {
   name: "map.gold.sand",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/sand",
 };
 
@@ -880,7 +1806,7 @@ Asset.prototype.material.map.gold.sand = {
 Asset.prototype.material.map.gold.sapling = {
   name: "map.gold.sapling",
   shader: "goldmask",
-  shadow: false,
+  shadow: "mask",
   texture0: "map/gold/sapling_oak",
 };
 
@@ -888,7 +1814,7 @@ Asset.prototype.material.map.gold.sapling = {
 Asset.prototype.material.map.gold.grass = {
   name: "map.gold.grass",
   shader: "gold2x",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/grass",
 };
 
@@ -896,7 +1822,7 @@ Asset.prototype.material.map.gold.grass = {
 Asset.prototype.material.map.gold.reed = {
   name: "map.gold.reed",
   shader: "goldmask",
-  shadow: false,
+  shadow: "mask",
   texture0: "map/gold/reeds",
 };
 
@@ -904,7 +1830,7 @@ Asset.prototype.material.map.gold.reed = {
 Asset.prototype.material.map.gold.leaves = {
   name: "map.gold.leaves",
   shader: "goldmask",
-  shadow: true,
+  shadow: "mask",
   texture0: "map/gold/leaves",
 };
 
@@ -912,7 +1838,7 @@ Asset.prototype.material.map.gold.leaves = {
 Asset.prototype.material.map.gold.lily = {
   name: "map.gold.lily",
   shader: "goldmask",
-  shadow: true,
+  shadow: "mask",
   texture0: "map/gold/lily",
 };
 
@@ -920,7 +1846,7 @@ Asset.prototype.material.map.gold.lily = {
 Asset.prototype.material.map.gold.lamp = {
   name: "map.gold.lamp",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/redstone_lamp_on",
 };
 
@@ -928,7 +1854,7 @@ Asset.prototype.material.map.gold.lamp = {
 Asset.prototype.material.map.gold.farm = {
   name: "map.gold.farm",
   shader: "gold2x",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/farm",
 };
 
@@ -936,7 +1862,7 @@ Asset.prototype.material.map.gold.farm = {
 Asset.prototype.material.map.gold.wheat = {
   name: "map.gold.wheat",
   shader: "goldmask",
-  shadow: false,
+  shadow: "mask",
   texture0: "map/gold/wheat_stage_7",
 };
 
@@ -944,7 +1870,7 @@ Asset.prototype.material.map.gold.wheat = {
 Asset.prototype.material.map.gold.gold = {
   name: "map.gold.gold",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/gold_ore",
 };
 
@@ -952,7 +1878,7 @@ Asset.prototype.material.map.gold.gold = {
 Asset.prototype.material.map.gold.lava = {
   name: "map.gold.lava",
   shader: "goldlava",
-  shadow: false,
+  shadow: "true",
   texture0: "map/gold/lava",
 };
 
@@ -960,7 +1886,7 @@ Asset.prototype.material.map.gold.lava = {
 Asset.prototype.material.map.gold.path = {
   name: "map.gold.path",
   shader: "gold2x",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/path",
 };
 
@@ -968,15 +1894,23 @@ Asset.prototype.material.map.gold.path = {
 Asset.prototype.material.map.gold.coal = {
   name: "map.gold.coal",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/coal_ore",
+};
+
+/* Source File: pimp.mat */
+Asset.prototype.material.map.gold.pimp = {
+  name: "map.gold.pimp",
+  shader: "gold",
+  shadow: "true",
+  texture0: "map/gold/gold_block",
 };
 
 /* Source File: iron.mat */
 Asset.prototype.material.map.gold.iron = {
   name: "map.gold.iron",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/iron_ore",
 };
 
@@ -984,7 +1918,7 @@ Asset.prototype.material.map.gold.iron = {
 Asset.prototype.material.map.gold.carved = {
   name: "map.gold.carved",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/stonebrick_carved",
 };
 
@@ -992,7 +1926,7 @@ Asset.prototype.material.map.gold.carved = {
 Asset.prototype.material.map.gold.stone = {
   name: "map.gold.stone",
   shader: "gold",
-  shadow: true,
+  shadow: "true",
   texture0: "map/gold/stone",
 };
 
@@ -1000,7 +1934,7 @@ Asset.prototype.material.map.gold.stone = {
 Asset.prototype.material.map.iron.metal_rough = {
   name: "map.iron.metal_rough",
   shader: "tin",
-  shadow: true,
+  shadow: "true",
   texture0: "map/iron/metal_rough",
   texture1: "map/iron/metal_rough_normal",
   texture2: "map/iron/edge_color",
@@ -1011,7 +1945,7 @@ Asset.prototype.material.map.iron.metal_rough = {
 Asset.prototype.material.map.iron.grid = {
   name: "map.iron.grid",
   shader: "tin_grid",
-  shadow: true,
+  shadow: "true",
   texture0: "map/iron/grid",
   texture1: "map/iron/flat_normal",
   texture2: "map/iron/edge_color",
@@ -1023,7 +1957,7 @@ Asset.prototype.material.map.iron.grid = {
 Asset.prototype.material.map.iron.light = {
   name: "map.iron.light",
   shader: "glow",
-  shadow: true,
+  shadow: "true",
   texture0: "map/iron/light",
 };
 
@@ -1031,7 +1965,7 @@ Asset.prototype.material.map.iron.light = {
 Asset.prototype.material.map.iron.metal_dark = {
   name: "map.iron.metal_dark",
   shader: "tin",
-  shadow: true,
+  shadow: "true",
   texture0: "map/iron/metal_dark",
   texture1: "map/iron/flat_normal",
   texture2: "map/iron/edge_color",
@@ -1042,7 +1976,7 @@ Asset.prototype.material.map.iron.metal_dark = {
 Asset.prototype.material.map.iron.plasma = {
   name: "map.iron.plasma",
   shader: "ironplasma",
-  shadow: false,
+  shadow: "false",
   texture0: "map/iron/edge_color",
   texture1: "multi/multi_dif",
   texture2: "map/iron/plasma_mask",
@@ -1052,7 +1986,7 @@ Asset.prototype.material.map.iron.plasma = {
 Asset.prototype.material.map.iron.orb = {
   name: "map.iron.orb",
   shader: "orb",
-  shadow: false,
+  shadow: "false",
   texture0: "multi/multi_dif",
 };
 
@@ -1060,7 +1994,7 @@ Asset.prototype.material.map.iron.orb = {
 Asset.prototype.material.map.iron.metal_light = {
   name: "map.iron.metal_light",
   shader: "tin",
-  shadow: true,
+  shadow: "true",
   texture0: "map/iron/metal",
   texture1: "map/iron/flat_normal",
   texture2: "map/iron/edge_color",

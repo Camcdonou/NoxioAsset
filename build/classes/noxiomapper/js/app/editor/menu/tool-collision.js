@@ -70,7 +70,7 @@ function EditorToolCollision(editor, index) {
 EditorToolCollision.prototype.handleMouse = function(mouse, selection) {
   if(mouse.lmb) {
     if(this.selection.point) {
-      if(this.editor.input.keyboard.keys[16]) { if(!this.lmbimp) {
+      if(this.editor.input.keyboard.keys[17]) { if(!this.lmbimp) {
           this.editor.map.collision[this.index][this.selection.sind].splice(this.selection.pind, 0, selection);
           this.selection = {point: this.editor.map.collision[this.index][this.selection.sind][this.selection.pind], shape: this.editor.map.collision[this.index][this.selection.sind], sind: this.selection.sind, pind: this.selection.pind};
           main.editor.selection = this.selection.point;
@@ -80,7 +80,7 @@ EditorToolCollision.prototype.handleMouse = function(mouse, selection) {
     this.lmbimp = true;
   }
   else if(mouse.rmb) {
-    if(this.editor.input.keyboard.keys[16]) {
+    if(this.editor.input.keyboard.keys[17]) {
       if(!this.rmbimp) { this.editor.map.collision[this.index].push( [ {x: selection.x, y: selection.y}, {x: selection.x+1.0, y: selection.y}, {x: selection.x+1.0, y: selection.y+1.0}, {x: selection.x, y: selection.y+1.0} ] ); }
     }
     else {
@@ -106,7 +106,7 @@ EditorToolCollision.prototype.handleKeyboard = function(keyboard, imp) {
     switch(imp[i]) {
       case 46 : {
           if(this.selection.shape) {
-            if(this.editor.input.keyboard.keys[16]) { this.editor.map.collision[this.index].splice(this.selection.sind, 1); }
+            if(this.editor.input.keyboard.keys[17]) { this.editor.map.collision[this.index].splice(this.selection.sind, 1); }
             else {
               this.editor.map.collision[this.index][this.selection.sind].splice(this.selection.pind, 1);
               if(this.editor.map.collision[this.index][this.selection.sind].length < 3) {

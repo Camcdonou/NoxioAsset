@@ -108,6 +108,12 @@ NoxioEditor.prototype.step = function() {
       case 67 : { this.settings.collision.draw = !this.settings.collision.draw; break; }
       case 68 : { this.settings.doodad = !this.settings.doodad; break; }
       case 83 : { this.settings.spawn = !this.settings.spawn; break; }
+      case 36 : {
+          this.display.camera.setPos(util.vec3.make(this.map.size.x*-.5, this.map.size.y*-.4, 0.));
+          this.display.camera.zoom = 60.;
+          this.settings.grid = false; this.settings.collision.draw = false; this.settings.doodad = false; this.settings.spawn = false;
+          break;
+      }
       default : { break; }
     }
   }
@@ -122,6 +128,8 @@ NoxioEditor.prototype.compile = function() {
   for(var i=0;i<this.map.gametypes.length;i++) {
     data += this.map.gametypes[i] + (i+1<this.map.gametypes.length?",":"");
   }
+  data += "|\n";
+  data += this.map.sky;
   data += "|\n";
   for(var i=0;i<this.map.pallete.length;i++) {
     data += this.map.pallete[i].model.name + "," + this.map.pallete[i].material.name + (i+1<this.map.pallete.length?";\n":"");

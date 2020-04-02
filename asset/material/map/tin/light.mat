@@ -1,4 +1,5 @@
 ## Noxio Material Source
 shader=glow
 shadow=true
+bloom=glow
 texture0=map/tin/light

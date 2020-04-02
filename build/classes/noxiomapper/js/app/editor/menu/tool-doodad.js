@@ -91,7 +91,7 @@ function EditorToolDoodad(editor, menu, index) {
 EditorToolDoodad.prototype.handleMouse = function(mouse, selection) {
   if(mouse.lmb) {
     if(this.selection) {
-      if(this.editor.input.keyboard.keys[16]) { if(!this.lmbimp) {
+      if(this.editor.input.keyboard.keys[17]) { if(!this.lmbimp) {
           
       }}
       else { this.selection.pos.x = selection.x; this.selection.pos.y = selection.y; }
@@ -99,7 +99,7 @@ EditorToolDoodad.prototype.handleMouse = function(mouse, selection) {
     this.lmbimp = true;
   }
   else if(mouse.rmb) {
-    if(this.editor.input.keyboard.keys[16]) {
+    if(this.editor.input.keyboard.keys[17]) {
       if(!this.rmbimp) {
         var zval = this.selection?this.selection.pos.z:0;
         this.editor.map.doodads.push({doodad: this.index, pos: util.vec2.toVec3(selection, zval), rot: 0.0, scale: 1.0}); 

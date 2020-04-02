@@ -8,9 +8,9 @@ uniform mat4 Vmatrix;
 
 uniform vec3 transform;
 
-uniform vec3 textureProp[3]; //Proportions relative to FBO texture size
+uniform vec3 textureProp[4]; //Proportions relative to FBO texture size
 uniform vec2 resolution;
-uniform float upscale[3];
+uniform float upscale[4];
 
 varying vec2 vUVworld[3];
 varying vec2 vUVui;

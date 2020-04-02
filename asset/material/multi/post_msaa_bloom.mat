@@ -1,0 +1,3 @@
+## Noxio Material Source
+shader=post_msaa_bloom
+shadow=false

@@ -52,18 +52,18 @@
           </div>
           <div id="tool-doodad">
             <div class='tool-header' id="tool-doodad-nam">Selected: </div>
-            <div><span style='float: left'>Index</span> <span><input type="text" id="tool-doodad-ind" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
-            <div><span style='float: left'>Position</span> <span><input type="text" id="tool-doodad-pos" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
-            <div><span style='float: left'>Rotation</span> <span><input type="text" id="tool-doodad-rot" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
-            <div><span style='float: left'>Scale</span> <span><input type="text" id="tool-doodad-scale" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Index</span> <span><input type="text" id="tool-doodad-ind" class="unstyle-inp" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Position</span> <span><input type="text" id="tool-doodad-pos" class="unstyle-inp" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Rotation</span> <span><input type="text" id="tool-doodad-rot" class="unstyle-inp" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Scale</span> <span><input type="text" id="tool-doodad-scale" class="unstyle-inp" onchange="main.menu.editor.doodad.update()" style='float: right; width: 100px'/></span></div><br/>
             <div class="tool-button" style="margin-top: 3px;" onclick="main.menu.editor.doodad.update()">Apply</div>
             <div id="tool-doodad-block"></div>
           </div>
           <div id="tool-spawn">
             <div class='tool-header' id="tool-spawn-name">Selected: </div>
-            <div><span style='float: left'>Type</span> <span><input type="text" id="tool-spawn-type" onchange="main.menu.editor.spawn.update()" style='float: right; width: 100px'/></span></div><br/>
-            <div><span style='float: left'>Team</span> <span><input type="text" id="tool-spawn-team" onchange="main.menu.editor.spawn.update()" style='float: right; width: 100px'/></span></div><br/>
-            <div><span style='float: left'>Position</span> <span><input type="text" id="tool-spawn-pos" onchange="main.menu.editor.spawn.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Type</span> <span><input type="text" id="tool-spawn-type" class="unstyle-inp" onchange="main.menu.editor.spawn.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Team</span> <span><input type="text" id="tool-spawn-team" class="unstyle-inp" onchange="main.menu.editor.spawn.update()" style='float: right; width: 100px'/></span></div><br/>
+            <div><span style='float: left'>Position</span> <span><input type="text" id="tool-spawn-pos" class="unstyle-inp" onchange="main.menu.editor.spawn.update()" style='float: right; width: 100px'/></span></div><br/>
             <textarea class="tool-block short" id="tool-spawn-block"></textarea>
             <div class="tool-button" onclick="main.menu.editor.spawn.update()">Apply</div>
           </div>
@@ -79,7 +79,7 @@
           </div>
           <div id="tool-options">
             <div class="tool-header">Grid Snap</div>
-            <input type="text" id="tool-options-snap" onchange="main.menu.editor.options.update()"/>
+            <input type="text" id="tool-options-snap" class="unstyle-inp" onchange="main.menu.editor.options.update()"/>
           </div>
           <div id="tool-about">
             <div class="tool-header">About</div>
@@ -93,28 +93,28 @@
             Collision Hotkeys <br/>
             rmb - Select Point <br/>
             lmb - Move Point <br/>
-            shift+rmb - Create Collision <br/>
-            shift+lmb - Add Point <br/>
+            ctrl+rmb - Create Collision <br/>
+            ctrl+lmb - Add Point <br/>
             del - Delete Point <br/>
-            shift+del - Delete Collision <br/>
+            ctrl+del - Delete Collision <br/>
             <br/>
             Doodad Hotkeys <br/>
             rmb - Select Doodad <br/>
             lmb - Move Doodad <br/>
-            shift+rmb - Create Doodad <br/>
-            shift+lmb - Rotate Doodad <br/>
+            ctrl+rmb - Create Doodad <br/>
+            ctrl+lmb - Rotate Doodad <br/>
             del - Delete Doodad <br/>
             pgup/pgdwn - Raise / Lower<br/>
             <br/>
             Spawn Hotkeys <br/>
             rmb - Select Spawn <br/>
             lmb - Move Spawn <br/>
-            shift+rmb - Create Spawn <br/>
-            shift+lmb - Rotate Spawn <br/>
+            ctrl+rmb - Create Spawn <br/>
+            ctrl+lmb - Rotate Spawn <br/>
             del - Delete Spawn <br/>
           </div>
         </div>
-        <div id="canvas-container" class="editor-window" oncontextmenu="return false">
+        <div id="canvas-container" class="editor-window unselectable" oncontextmenu="return false">
           <canvas id="canvas" width="320" height="240">
             Your browser doesn't appear to support the <code>&lt;canvas&gt;</code> element.
           </canvas>

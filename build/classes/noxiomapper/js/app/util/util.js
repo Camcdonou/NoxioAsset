@@ -263,6 +263,10 @@ util.vec4.multiply = function(a, b) {
   return {x: a.x*b.x, y: a.y*b.y, z: a.z*b.z, w: a.w*b.w};
 };
 
+util.vec4.toVec3 = function(a) {
+  return [a.x, a.y, a.z];
+};
+
 util.vec4.toArray = function(a) {
   return [a.x, a.y, a.z, a.w];
 };

@@ -1,6 +1,7 @@
 ## Noxio Material Source
 shader=tin_grid
 shadow=true
+bloom=mapbloom_negx
 texture0=map/iron/grid
 texture1=map/iron/flat_normal
 texture2=map/iron/edge_color

@@ -9,6 +9,7 @@ function Map(display, data) {
   this.gametypes = data.gametypes;
   this.pallete = this.loadPallete(display, data.tileSet);
   this.size = {x: data.bounds[0], y: data.bounds[1]};
+  this.sky = data.sky;
   this.data = data.map;
   this.CONST_ROT = [
     0.0,
