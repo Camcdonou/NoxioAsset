@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=simpletrans
+shadow=false
+texture0=character/generic/ui/alt_voice
