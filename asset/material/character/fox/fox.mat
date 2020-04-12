@@ -1,5 +1,0 @@
-## Noxio Material Source
-shader=player
-shadow=true
-texture0=character/fox/fox
-texture1=character/fox/fox_normal

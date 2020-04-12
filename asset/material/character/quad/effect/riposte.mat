@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=effect_slash
+shadow=false
+texture0=character/quad/effect/ripostemask
+texture1=character/quad/effect/slashgrad

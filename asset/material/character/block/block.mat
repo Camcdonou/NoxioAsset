@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=player
+shadow=true
+texture0=character/block/block
+texture1=character/block/block_normal

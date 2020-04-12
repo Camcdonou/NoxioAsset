@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=decal_glow
+shadow=false
+texture0=character/cargo/decal/indicator

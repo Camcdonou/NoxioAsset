@@ -1,0 +1,6 @@
+## Noxio Material Source
+shader=effectRB
+shadow=false
+texture0=character/cargo/effect/shockwave
+texture1=multi/rainbow_low
+texture2=multi/rainbow_high

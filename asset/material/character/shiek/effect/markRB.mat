@@ -1,6 +1,0 @@
-## Noxio Material Source
-shader=effectRB
-shadow=false
-texture0=character/shiek/effect/mark
-texture1=multi/rainbow_low
-texture2=multi/rainbow_high

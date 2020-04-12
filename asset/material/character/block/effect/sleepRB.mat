@@ -1,0 +1,6 @@
+## Noxio Material Source
+shader=particleRB
+shadow=false
+texture0=character/block/effect/z
+texture1=multi/red_low
+texture2=multi/red_high

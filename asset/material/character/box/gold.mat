@@ -1,0 +1,12 @@
+## Noxio Material Source
+shader=playershiny
+shadow=true
+texture0=character/box/box
+texture1=character/box/box_normal
+texture2=character/box/gold
+cube0=multi/reflect/space0
+cube1=multi/reflect/space1
+cube2=multi/reflect/space2
+cube3=multi/reflect/space3
+cube4=multi/reflect/space4
+cube5=multi/reflect/space5

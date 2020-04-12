@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=player
+shadow=true
+texture0=character/voxel/reverse
+texture1=character/voxel/voxel_normal

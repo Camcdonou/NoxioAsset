@@ -1,5 +1,0 @@
-## Noxio Material Source
-shader=player
-shadow=true
-texture0=character/puff/puff
-texture1=character/puff/puff_normal

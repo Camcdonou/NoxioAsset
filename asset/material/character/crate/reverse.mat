@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=player
+shadow=true
+texture0=character/crate/reverse
+texture1=character/crate/crate_normal

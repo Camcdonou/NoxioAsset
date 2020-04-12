@@ -1,5 +1,0 @@
-## Noxio Material Source
-shader=player
-shadow=true
-texture0=character/captain/reverse
-texture1=character/captain/captain_normal

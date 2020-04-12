@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=particle
+shadow=false
+texture0=character/block/effect/smoke
