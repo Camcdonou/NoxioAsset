@@ -50,7 +50,7 @@ void main(void) {
   vec3 color = vec3((world.a*world.rgb)+((1.-world.a)*sky.rgb));
 
   // + Bloom
-  color += bloom.rgb*bloom.a;
+  color = clamp(color + (bloom.rgb*bloom.a), vec3(0.), vec3(1.));
 
   // + UI
   color = ((1. - ui.a) * color) + (ui.rgb * ui.a);

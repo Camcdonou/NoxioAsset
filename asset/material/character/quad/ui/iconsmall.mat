@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=simpletrans
 shadow=false
-texture0=character/cargo/ui/meterkick
+texture0=character/quad/ui/icon_sm

@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=simpletrans
 shadow=false
-texture0=character/crate/ui/meterdash
+texture0=character/generic/ui/alt_round

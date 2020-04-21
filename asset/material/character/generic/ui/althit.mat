@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=simpletrans
 shadow=false
-texture0=character/cargo/ui/meterpunch
+texture0=character/generic/ui/alt_hit
