@@ -328,5 +328,6 @@ flag,0,33.5,33.5,rabbit;
 flag,0,14,34,rabbit;
 flag,0,34,14,rabbit|
 multi.box,multi.sheet,map.tin.floor,map.tin.cham,map.tin.slant,map.tin.edge,map.tin.edgeC,map.tin.edgeP,map.tin.edgeU,map.tin.edgeA,map.tin.bit,map.tin.bitS,map.tin.lowFloor,map.tin.lowCham,map.tin.lowEdge,map.tin.lowEdgeC,map.tin.lowEdgeP,map.tin.lowEdgeU,map.tin.lowEdgeA,map.tin.pillar,map.tin.pillarLow,map.tin.orb,map.tin.arrow,map.tin.stand,map.tin.light,map.tin.lightLong,map.tin.lightSq,map.tin.block,map.tin.blockTall,map.tin.blockLong,map.tin.blockDouble,map.tin.teleporter,map.tin.beam;
-multi.debug,multi.default,multi.shadow,multi.post_msaa,map.tin.metal_light,map.tin.metal_dark,map.tin.grid,map.tin.metal_rough,map.tin.orb,map.tin.light,sky.final.sky;
+multi.debug,multi.default,multi.shadow,multi.post_msaa,map.tin.metal_light,map.tin.metal_dark,map.tin.grid,map.tin.metal_rough,map.tin.orb,map.tin.light;
 multi/default.wav
+
