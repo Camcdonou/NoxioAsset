@@ -1,4 +1,4 @@
 ## Noxio Material Source
 shader=particle
 shadow=false
-texture0=character/block/effect/hit
+texture0=character/block/effect/cross

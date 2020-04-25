@@ -256,8 +256,8 @@ player,1,23.25,12.25,teamdeathmatch,teamelimination,capturetheflag,freestyleflag
 player,1,19.75,8.75,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 player,1,19,8.75,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 player,1,23.25,13,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
-flag,0,10.5,21.5,capturetheflag,freestyleflag,asssault;
-flag,1,21.5,10.5,capturetheflag,freestyleflag,asssault;
+flag,0,10.5,21.5,capturetheflag,freestyleflag,assault;
+flag,1,21.5,10.5,capturetheflag,freestyleflag,assault;
 bomb,1,21.5,10.5,bomb;
 bomb,0,10.5,21.5,bomb;
 flag,0,16,16,rabbit;
