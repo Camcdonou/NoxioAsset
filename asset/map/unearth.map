@@ -297,8 +297,8 @@ flag,0,16,14,rabbit;
 flag,0,14,16,rabbit;
 flag,0,16,18,rabbit;
 flag,0,18,16,rabbit;
-hill,6,5,5,king;
-hill,6,27,27,king;
+hill,6,5,5,king,teamking;
+hill,6,27,27,king,teamking;
 hill,6,27,5,king;
 hill,6,5,27,king;
 camera,0,16,15.75,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
