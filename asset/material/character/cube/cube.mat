@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=player
+shadow=true
+texture0=character/cube/cube
+texture1=character/cube/cube_normal
