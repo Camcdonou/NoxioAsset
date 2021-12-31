@@ -1,0 +1,4 @@
+## Noxio Material Source
+shader=decal_glow_noneg
+shadow=false
+texture0=object/generic/decal/targetcircle-sm

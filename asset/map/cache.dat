@@ -163,7 +163,14 @@ character.cargo.effect.rayRB,
 character.cargo.gold,
 character.cargo.delta,
 character.inferno.inferno,
-character.inferno.ui.iconsmall;
+character.inferno.ui.iconsmall,
+character.poly.decal.targetcircle,
+character.poly.ui.iconsmall,
+character.xob.xob,
+character.xob.ui.iconsmall,
+character.xob.decal.rewindpoint,
+object.hill.hill,
+character.cube.ui.iconsmall;
 
 multi/hit/critical0.wav,
 multi/hit/fire1.wav,
@@ -360,4 +367,8 @@ character/inferno/voice/hit2.wav,
 character/inferno/voice/jump2.wav,
 character/inferno/voice/impact0.wav,
 character/inferno/voice/jump0.wav,
-character/inferno/voice/fall0.wav;
+character/inferno/voice/fall0.wav,
+character/generic/recover0.wav,
+character/poly/blip0.wav,
+character/poly/dash0.wav,
+character/xob/rewind0.wav;

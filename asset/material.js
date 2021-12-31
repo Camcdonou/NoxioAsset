@@ -15,6 +15,9 @@ Asset.prototype.material.character.block.ui = {};
 Asset.prototype.material.character.block.effect = {};
 Asset.prototype.material.character.cube = {};
 Asset.prototype.material.character.cube.ui = {};
+Asset.prototype.material.character.poly = {};
+Asset.prototype.material.character.poly.decal = {};
+Asset.prototype.material.character.poly.ui = {};
 Asset.prototype.material.character.voxel = {};
 Asset.prototype.material.character.voxel.ui = {};
 Asset.prototype.material.character.voxel.effect = {};
@@ -24,6 +27,9 @@ Asset.prototype.material.character.quad.effect = {};
 Asset.prototype.material.character.box = {};
 Asset.prototype.material.character.box.ui = {};
 Asset.prototype.material.character.box.effect = {};
+Asset.prototype.material.character.xob = {};
+Asset.prototype.material.character.xob.decal = {};
+Asset.prototype.material.character.xob.ui = {};
 Asset.prototype.material.character.crate = {};
 Asset.prototype.material.character.crate.ui = {};
 Asset.prototype.material.character.crate.effect = {};
@@ -47,9 +53,10 @@ Asset.prototype.material.map.tin = {};
 Asset.prototype.material.object = {};
 Asset.prototype.material.object.bomb = {};
 Asset.prototype.material.object.zone = {};
-Asset.prototype.material.object.target = {};
 Asset.prototype.material.object.flag = {};
 Asset.prototype.material.object.hill = {};
+Asset.prototype.material.object.generic = {};
+Asset.prototype.material.object.generic.decal = {};
 
 /* Source File: default.mat */
 Asset.prototype.material.multi.default = {
@@ -623,6 +630,33 @@ Asset.prototype.material.character.cube.cube = {
   texture1: "character/cube/cube_normal",
 };
 
+/* Source File: targetcircle.mat */
+Asset.prototype.material.character.poly.decal.targetcircle = {
+  name: "character.poly.decal.targetcircle",
+  shader: "decal_glow_noneg",
+  shadow: "false",
+  bloom: "false",
+  texture0: "character/poly/decal/targetdecal",
+};
+
+/* Source File: iconsmall.mat */
+Asset.prototype.material.character.poly.ui.iconsmall = {
+  name: "character.poly.ui.iconsmall",
+  shader: "simpletrans",
+  shadow: "false",
+  bloom: "false",
+  texture0: "character/poly/ui/icon_sm",
+};
+
+/* Source File: iconlarge.mat */
+Asset.prototype.material.character.poly.ui.iconlarge = {
+  name: "character.poly.ui.iconlarge",
+  shader: "simpletrans",
+  shadow: "false",
+  bloom: "false",
+  texture0: "character/poly/ui/icon_lg",
+};
+
 /* Source File: voxel.mat */
 Asset.prototype.material.character.voxel.voxel = {
   name: "character.voxel.voxel",
@@ -1157,6 +1191,43 @@ Asset.prototype.material.character.box.effect.flash = {
   shadow: "false",
   bloom: "false",
   texture0: "character/box/effect/flash",
+};
+
+/* Source File: rewindpoint.mat */
+Asset.prototype.material.character.xob.decal.rewindpoint = {
+  name: "character.xob.decal.rewindpoint",
+  shader: "decal_glow_noneg",
+  shadow: "false",
+  bloom: "false",
+  texture0: "character/xob/decal/rewindpoint",
+};
+
+/* Source File: xob.mat */
+Asset.prototype.material.character.xob.xob = {
+  name: "character.xob.xob",
+  shader: "player",
+  shadow: "true",
+  bloom: "false",
+  texture0: "character/xob/xob",
+  texture1: "character/xob/xob_normal",
+};
+
+/* Source File: iconsmall.mat */
+Asset.prototype.material.character.xob.ui.iconsmall = {
+  name: "character.xob.ui.iconsmall",
+  shader: "simpletrans",
+  shadow: "false",
+  bloom: "false",
+  texture0: "character/xob/ui/icon_sm",
+};
+
+/* Source File: iconlarge.mat */
+Asset.prototype.material.character.xob.ui.iconlarge = {
+  name: "character.xob.ui.iconlarge",
+  shader: "simpletrans",
+  shadow: "false",
+  bloom: "false",
+  texture0: "character/xob/ui/icon_lg",
 };
 
 /* Source File: crate.mat */
@@ -2249,15 +2320,6 @@ Asset.prototype.material.object.zone.zone = {
   texture1: "object/zone/gradient",
 };
 
-/* Source File: targetcircle.mat */
-Asset.prototype.material.object.target.targetcircle = {
-  name: "object.target.targetcircle",
-  shader: "decal_glow_noneg",
-  shadow: "false",
-  bloom: "false",
-  texture0: "object/target/targetdecal",
-};
-
 /* Source File: flag.mat */
 Asset.prototype.material.object.flag.flag = {
   name: "object.flag.flag",
@@ -2276,5 +2338,23 @@ Asset.prototype.material.object.hill.hill = {
   bloom: "false",
   texture0: "multi/default",
   texture1: "object/hill/gradient",
+};
+
+/* Source File: targetcircle.mat */
+Asset.prototype.material.object.generic.decal.targetcircle = {
+  name: "object.generic.decal.targetcircle",
+  shader: "decal_glow_noneg",
+  shadow: "false",
+  bloom: "false",
+  texture0: "object/generic/decal/targetcircle",
+};
+
+/* Source File: targetcirclesm.mat */
+Asset.prototype.material.object.generic.decal.targetcirclesm = {
+  name: "object.generic.decal.targetcirclesm",
+  shader: "decal_glow_noneg",
+  shadow: "false",
+  bloom: "false",
+  texture0: "object/generic/decal/targetcircle-sm",
 };
 
