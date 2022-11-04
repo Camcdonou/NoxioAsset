@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=mapobjpulse
+shadow=false
+texture0=multi/default
+texture1=object/tele/telenter
