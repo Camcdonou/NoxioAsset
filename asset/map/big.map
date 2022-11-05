@@ -52,8 +52,8 @@ map.copper.edgeCbitSpecial,map.copper.metal_dark|
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,2,2,2,2,2,2,2,2,2,2,2,2,12,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,2,2,2,2,2,13,13,2,2,2,2,2,12,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,40,20,20,20,20,20,20,20,20,20,20,20,20,20,20,40,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,
@@ -81,8 +81,8 @@ map.copper.edgeCbitSpecial,map.copper.metal_dark|
 0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,40,20,20,20,20,20,20,20,20,20,20,20,20,20,20,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,12,2,2,2,2,2,2,2,2,2,2,2,2,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,12,2,2,2,2,2,13,13,2,2,2,2,2,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -99,8 +99,8 @@ map.copper.edgeCbitSpecial,map.copper.metal_dark|
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,2,2,2,2,2,2,2,2,2,2,2,2,2,2,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,
@@ -128,8 +128,8 @@ map.copper.edgeCbitSpecial,map.copper.metal_dark|
 0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
-0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,2,2,2,2,2,2,2,1,2,2,2,2,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
@@ -146,7 +146,6 @@ map.copper.lightL,map.copper.light;
 map.copper.lightC,map.copper.light;
 map.copper.box,map.copper.box;
 map.copper.blockBig,map.copper.metal_rough|
-7,23.5,22.5,0,0,1.5;
 3,10,19.5,0.01,0,2;
 3,37,25.5,0.01,0,2;
 1,8.5,20.5,0,0,1;
@@ -527,7 +526,9 @@ map.copper.blockBig,map.copper.metal_rough|
 19,18,22,18,22,27,19,27;
 22,24,25,24,25,27,22,27;
 22,18,25,18,25,21,22,21;
-25,18,28,18,28,27,25,27|
+25,18,28,18,28,27,25,27;
+15,7,17,7,17,8,15,8;
+30,37,32,37,32,38,30,38|
 30.5,17.5,32,17.5,32,18,30.5,18;
 30.5,18,31,18,31,19,30.5,19;
 35.5,18,36,18,36,20,35.5,20;
@@ -607,7 +608,7 @@ map.copper.blockBig,map.copper.metal_rough|
 8,18,9,18,9,19,8,19;
 8,20,9,20,9,21,8,21;
 8,19,8.5,19,8.5,20,8,20|
-camera,0,23.5,22.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+camera,0,23.25,22.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 player,0,32.5,19.5,deathmatch,elimination,king,ultimate,rabbit,tag;
 player,0,32.5,31.5,deathmatch,elimination,king,ultimate,rabbit,tag;
 player,0,37,19,deathmatch,elimination,king,ultimate,rabbit,tag;
@@ -668,8 +669,13 @@ flag,0,19.5,22.5,rabbit;
 flag,0,27.5,22.5,rabbit;
 flag,0,32.5,25.5,rabbit;
 flag,0,14.5,19.5,rabbit;
-hill,9,23.5,22.5,king,teamking|
-multi.box,multi.sheet,map.copper.floor,map.copper.edgeF,map.copper.edgeC,map.copper.edgeP,map.copper.edgeU,map.copper.edgeA,map.copper.kinkF,map.copper.kinkC,map.copper.kinkU,map.copper.slantF,map.copper.bit,map.copper.bitF,map.copper.bitFC,map.copper.bitS,map.copper.low,map.copper.lowEdge,map.copper.block,map.copper.blockSm,map.copper.lightS,map.copper.lightM,map.copper.lightL,map.copper.lightC,map.copper.box,map.copper.blockBig,map.copper.bitDouble,map.copper.bitDoubleEdge,map.copper.bitSpecialA,map.copper.bitSpecialB,map.copper.edgeCbitSpecial;
+hill,9,23.5,22.5,king,teamking;
+telenter,0,8.5,28.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+telenter,1,38.5,16.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+telexit,0,16,8,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+telexit,1,31,37,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+bumper,2,23.5,22.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
+multi.box,multi.sheet,map.copper.floor,map.copper.edgeF,map.copper.edgeC,map.copper.edgeP,map.copper.edgeU,map.copper.edgeA,map.copper.kinkF,map.copper.kinkC,map.copper.kinkU,map.copper.slantF,map.copper.bit,map.copper.bitF,map.copper.bitFC,map.copper.bitS,map.copper.low,map.copper.lowEdge,map.copper.bitDouble,map.copper.bitDoubleEdge,map.copper.bitSpecialA,map.copper.bitSpecialB,map.copper.edgeCbitSpecial,map.copper.block,map.copper.blockSm,map.copper.lightS,map.copper.lightM,map.copper.lightL,map.copper.lightC,map.copper.box,map.copper.blockBig;
 multi.debug,multi.default,multi.shadow,multi.post_msaa,map.copper.metal_light,map.copper.metal_dark,map.copper.field,map.copper.metal_rough,map.copper.light,map.copper.box;
 multi/default.wav
 

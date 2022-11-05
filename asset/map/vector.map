@@ -106,7 +106,6 @@ map.tin.lightSq,map.tin.light;
 map.tin.blockTall,map.tin.metal_rough;
 map.tin.blockLong,map.tin.metal_rough;
 map.tin.blockDouble,map.tin.metal_rough|
-5,16,16,0,0,2;
 9,13.5,23.5,0,0,1;
 9,13.5,23.5,-2,0,1;
 3,14.5,23.5,-1,0,1;
@@ -252,7 +251,8 @@ flag,0,20,20,rabbit;
 hill,4,11.5,20.5,king;
 hill,4,20.5,11.5,king;
 hill,4,20.5,20.5,king,teamking;
-hill,4,11.5,11.5,king,teamking|
+hill,4,11.5,11.5,king,teamking;
+bumper,3,16,16,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
 multi.box,multi.sheet,map.tin.floor,map.tin.cham,map.tin.slant,map.tin.edge,map.tin.edgeC,map.tin.edgeP,map.tin.edgeU,map.tin.edgeA,map.tin.bit,map.tin.lowFloor,map.tin.lowCham,map.tin.lowEdge,map.tin.lowEdgeC,map.tin.lowEdgeP,map.tin.lowEdgeU,map.tin.lowEdgeA,map.tin.pillar,map.tin.pillarLow,map.tin.bitS,map.tin.lowBit,map.tin.arrow,map.tin.stand,map.tin.block,map.tin.orb,map.tin.light,map.tin.lightLong,map.tin.lightSq,map.tin.blockTall,map.tin.blockLong,map.tin.blockDouble;
 multi.debug,multi.default,multi.shadow,multi.post_msaa,map.tin.metal_light,map.tin.metal_dark,map.tin.grid,map.tin.metal_rough,map.tin.light,map.tin.orb;
 multi/default.wav

@@ -192,8 +192,6 @@ map.copper.box,map.copper.box|
 2,14.25,18.75,0.5,0,1;
 2,12.25,11.25,0.5,0,1;
 2,19.75,20.75,0.5,0,1;
-7,16,10,0.25,0,1;
-7,16,22,0.25,0,1;
 3,21.5,10.5,0.01,0,2;
 3,10.5,21.5,0.01,0,2|
 15,12,17,12,17,20,15,20;
@@ -235,7 +233,7 @@ map.copper.box,map.copper.box|
 19.5,20.5,20,20.5,20,21,19.5,21;
 20,20,20.5,20,20.5,20.5,20,20.5;
 20.5,19.5,21,19.5,21,20,20.5,20|
-camera,0,16,16,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+camera,0,16,15.75,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 player,0,11.5,23.25,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 player,0,18,23.25,deathmatch,elimination,king,ultimate,rabbit,tag;
 player,0,14,8.75,deathmatch,elimination,king,ultimate,rabbit,tag;
@@ -263,7 +261,9 @@ bomb,0,10.5,21.5,bomb;
 flag,0,16,16,rabbit;
 hill,4,16,16,king,teamking;
 hill,3,11.5,20.5,king;
-hill,3,20.5,11.5,king|
+hill,3,20.5,11.5,king;
+bumper,1,16,22,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+bumper,1,16,10,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
 multi.box,multi.sheet,map.copper.floor,map.copper.edgeF,map.copper.edgeC,map.copper.edgeP,map.copper.edgeU,map.copper.edgeA,map.copper.kinkF,map.copper.kinkC,map.copper.kinkU,map.copper.slantF,map.copper.bit,map.copper.bitF,map.copper.bitFC,map.copper.bitS,map.copper.low,map.copper.lowEdge,map.copper.block,map.copper.blockSm,map.copper.lightS,map.copper.lightM,map.copper.lightL,map.copper.lightC,map.copper.box;
 multi.debug,multi.default,multi.shadow,multi.post_msaa,map.copper.metal_light,map.copper.metal_dark,map.copper.field,map.copper.metal_rough,map.copper.light,map.copper.box;
 multi/default.wav

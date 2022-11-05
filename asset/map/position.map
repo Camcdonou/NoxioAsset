@@ -166,8 +166,6 @@ map.iron.orb,map.iron.orb|
 1,27.5,15.5,0.01,0,1;
 1,15.5,27.5,0.01,0,1;
 1,15.5,3.5,0.01,0,1;
-1,15.5,6.5,0.01,0,1;
-1,15.5,24.5,0.01,0,1;
 1,24.5,15.5,0.01,0,1;
 1,6.5,15.5,0.01,0,1;
 1,13.25,13.25,0.01,0,1;
@@ -286,8 +284,12 @@ hill,6,15.5,15.5,king,teamking;
 hill,4,15.5,24.5,king,teamking;
 hill,4,15.5,6.5,king,teamking;
 hill,4,6.5,15.5,king;
-hill,4,24.5,15.5,king|
-multi.box,multi.sheet,map.iron.floor,map.iron.floorTiled,map.iron.floorTiledLow,map.iron.cham,map.iron.slant,map.iron.edge,map.iron.edgeC,map.iron.edgeP,map.iron.edgeU,map.iron.edgeA,map.iron.bit,map.iron.bitS,map.iron.lowFloor,map.iron.lowCham,map.iron.lowEdge,map.iron.lowEdgeC,map.iron.lowEdgeP,map.iron.lowEdgeU,map.iron.lowEdgeA,map.iron.pillar,map.iron.pillarLow,map.copper.bitDouble,map.copper.edgeCbitSpecial,map.copper.bitDoubleEdge,map.iron.light,map.iron.lightLong,map.iron.lightSquare,map.iron.lightArrow,map.iron.block,map.iron.blockPost,map.iron.blockTall,map.iron.screen,map.iron.screenCorner,map.iron.orb,map.iron.bitDouble,map.iron.bitEdgeC,map.iron.bitDoubleEdge,map.iron.bitQuad;
+hill,4,24.5,15.5,king;
+telenter,0,15.5,2.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+telenter,1,15.5,28.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+telexit,1,15.5,6.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
+telexit,0,15.5,24.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
+multi.box,multi.sheet,map.iron.floor,map.iron.floorTiled,map.iron.floorTiledLow,map.iron.cham,map.iron.slant,map.iron.edge,map.iron.edgeC,map.iron.edgeP,map.iron.edgeU,map.iron.edgeA,map.iron.bit,map.iron.bitS,map.iron.lowFloor,map.iron.lowCham,map.iron.lowEdge,map.iron.lowEdgeC,map.iron.lowEdgeP,map.iron.lowEdgeU,map.iron.lowEdgeA,map.iron.pillar,map.iron.pillarLow,map.iron.bitDoubleEdge,map.iron.bitEdgeC,map.iron.bitDouble,map.iron.bitQuad,map.iron.light,map.iron.lightLong,map.iron.lightSquare,map.iron.lightArrow,map.iron.block,map.iron.blockPost,map.iron.blockTall,map.iron.screen,map.iron.screenCorner,map.iron.orb;
 multi.debug,multi.default,multi.shadow,multi.post_msaa,map.iron.metal_light,map.iron.metal_dark,map.iron.grid,map.iron.metal_rough,map.iron.light,map.iron.plasma,map.iron.orb;
 multi/default.wav
 
