@@ -1,0 +1,5 @@
+## Noxio Material Source
+shader=ball
+shadow=false
+bloom=orb
+texture0=multi/multi_dif
