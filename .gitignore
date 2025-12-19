@@ -1,0 +1,76 @@
+# Compiled class files
+*.class
+
+# Package Files
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Build directories
+build/
+dist/
+target/
+out/
+
+# NetBeans specific
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+nbactions.xml
+nb-configuration.xml
+
+# NetBeans build properties (contains local paths)
+nbproject/private/private.properties
+build/built-jar.properties
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Java crash logs
+hs_err_pid*
+replay_pid*
+
+# Asset compiler output (if large binary files)
+*.o
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Large compiled asset packages (adjust based on your needs)
+# Uncomment if you don't want to commit large compiled maps
+# *.nxmap
+# *.nxasset
