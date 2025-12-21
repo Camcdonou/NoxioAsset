@@ -481,7 +481,8 @@ map.copper.blockBig,map.copper.metal_rough|
 8,17,16,0,0,1;
 8,30,29,0,0,1;
 1,8.5,19.5,-1,0,1;
-1,38.5,25.5,-1,0,1|
+1,38.5,25.5,-1,0,1;
+7,23.5,22.5,0,0,2|
 8,9,24,9,24,10,8,10;
 8,10,9,10,9,12,8,12;
 6,12,11,12,11,18,6,18,5,17,5,13;
@@ -673,8 +674,7 @@ hill,9,23.5,22.5,king,teamking;
 telenter,0,8.5,28.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 telenter,1,38.5,16.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
 telexit,0,16,8,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
-telexit,1,31,37,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
-bumper,2,23.5,22.5,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
+telexit,1,31,37,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
 multi.box,multi.sheet,map.copper.floor,map.copper.edgeF,map.copper.edgeC,map.copper.edgeP,map.copper.edgeU,map.copper.edgeA,map.copper.kinkF,map.copper.kinkC,map.copper.kinkU,map.copper.slantF,map.copper.bit,map.copper.bitF,map.copper.bitFC,map.copper.bitS,map.copper.low,map.copper.lowEdge,map.copper.bitDouble,map.copper.bitDoubleEdge,map.copper.bitSpecialA,map.copper.bitSpecialB,map.copper.edgeCbitSpecial,map.copper.block,map.copper.blockSm,map.copper.lightS,map.copper.lightM,map.copper.lightL,map.copper.lightC,map.copper.box,map.copper.blockBig;
 multi.debug,multi.default,multi.shadow,multi.post_msaa,map.copper.metal_light,map.copper.metal_dark,map.copper.field,map.copper.metal_rough,map.copper.light,map.copper.box;
 multi/default.wav
