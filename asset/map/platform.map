@@ -219,6 +219,8 @@ map.copper.box,map.copper.box|
 6,10.25,13.25,0.01,0,0.75;
 6,37.75,14.75,0.01,3.14159,0.75;
 3,37,14,0.01,0,2;
+7,16,14,0,0,1.5;
+7,32,14,0,1.3,1.5;
 2,39.75,11.75,0,0,1;
 2,39.25,11.25,0,0,1;
 2,39.75,20.25,0,0,1;
@@ -387,9 +389,7 @@ bomb,1,37,14,bomb;
 flag,0,24,14,rabbit;
 hill,4,24,14,king,teamking;
 hill,3,37,14,king;
-hill,3,11,14,king;
-bumper,1,16,14,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking;
-bumper,1,32,14,deathmatch,elimination,king,ultimate,rabbit,tag,teamdeathmatch,teamelimination,capturetheflag,freestyleflag,assault,bomb,teamking|
+hill,3,11,14,king|
 multi.box,multi.sheet,map.copper.floor,map.copper.edgeF,map.copper.edgeC,map.copper.edgeP,map.copper.edgeU,map.copper.edgeA,map.copper.kinkF,map.copper.kinkC,map.copper.kinkU,map.copper.slantE,map.copper.slantF,map.copper.bit,map.copper.bitF,map.copper.bitFC,map.copper.bitS,map.copper.low,map.copper.lowEdge,map.copper.block,map.copper.blockSm,map.copper.lightS,map.copper.lightM,map.copper.lightL,map.copper.lightC,map.copper.box;
 multi.debug,multi.default,multi.shadow,multi.post_msaa,map.copper.metal_light,map.copper.metal_dark,map.copper.field,map.copper.metal_rough,map.copper.light,map.copper.box;
 multi/default.wav
