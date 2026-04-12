@@ -12,7 +12,7 @@ rm -r /home/inferno/dev/NoxioAsset/src/noxiomapper/audio/*
 cd /home/inferno/dev/NoxioAsset/asset/texture/
 find . -iname '*.png' | cpio -pdm /home/inferno/dev/NoxioAsset/src/noxiomapper/img/game
 cd /home/inferno/dev/NoxioAsset/asset/audio/
-find . -iname '*.wav' | cpio -pdm /home/inferno/dev/NoxioAsset/src/noxiomapper/audio
+find . -iname '*.mp3' | cpio -pdm /home/inferno/dev/NoxioAsset/src/noxiomapper/audio
 cd /home/inferno/dev/NoxioAsset
 cp /home/inferno/dev/NoxioAsset/asset/shader.js /home/inferno/dev/NoxioAsset/src/noxiomapper/js/app/editor/asset/shader.js
 cp /home/inferno/dev/NoxioAsset/asset/material.js /home/inferno/dev/NoxioAsset/src/noxiomapper/js/app/editor/asset/material.js

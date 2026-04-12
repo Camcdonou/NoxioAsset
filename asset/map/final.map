@@ -266,5 +266,5 @@ hill,3,16,11.5,teamking;
 hill,3,16,20.5,teamking|
 multi.box,multi.sheet,map.tin.floor,map.tin.cham,map.tin.slant,map.tin.edge,map.tin.edgeC,map.tin.edgeP,map.tin.edgeU,map.tin.edgeA,map.tin.lowFloor,map.tin.lowCham,map.tin.lowEdge,map.tin.lowEdgeC,map.tin.lowEdgeP,map.tin.lowEdgeU,map.tin.lowEdgeA,map.tin.pillar,map.tin.pillarLow,map.tin.bit,map.tin.arrow,map.tin.stand,map.tin.block,map.tin.teleporter,map.tin.beam,map.tin.orb,map.tin.light,map.tin.lightLong,map.tin.lightSq,map.tin.blockTall,map.tin.blockLong,map.tin.blockDouble;
 multi.debug,multi.default,multi.shadow,multi.post_msaa,map.tin.metal_light,map.tin.metal_dark,map.tin.grid,map.tin.metal_rough,map.tin.light,map.tin.orb;
-multi/default.wav
+multi/default.mp3
 
